@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-what-basis-means">
+  <title>What Does a Basis Really Mean?</title>
+
+  <p>
+    At this point, we know the definition of a basis and how to find it. But why do we care? Any vector in a subspace can be written <em>uniquely</em> as a linear combination of
+    the basis vectors. We are essentially creating a <q>coordinate system</q> for the subspace!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-what-basis-means">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="f6Hk4H2G3m8" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <theorem xml:id="thm-unique-combination">
+    <title>What is a Basis, Really?</title>
+    <statement><p>
+        Suppose <m>\{\vec{v}_1, \ldots, \vec{v}_p\}</m> is linearly independent, and therefore forms a basis for
+        <m>\operatorname{span}\{\vec{v}_1, \ldots, \vec{v}_p\}</m>. Then every vector in <m>\operatorname{span}\{\vec{v}_1, \ldots, \vec{v}_p\}</m> can be written <alert>uniquely</alert> as a linear
+        combination of the vectors in <m>\{\vec{v}_1, \ldots, \vec{v}_p\}</m>.
+      </p></statement>
+  </theorem>
+
+  <p>
+    Let's put this another way:<ul><li><p>The span consists of all vectors <m>\vec{y}</m> in the form
+    <me>\vec{y} = a_1\vec{v}_1 + a_2\vec{v}_2 + \cdots + a_p\vec{v}_p.</me>
+    If you forget why, this is just the definition of span!</p></li><li><p>Because <m>\{\vec{v}_1, \ldots, \vec{v}_p\}</m> is linearly independent, the weights <m>a_1, a_2, \ldots, a_p</m> are <alert>unique</alert> for any given <m>\vec{y}</m>. There is
+    only one choice that works!</p></li></ul>
+  </p>
+
+  <example xml:id="ex-why-unique">
+    <title>Why are the Weights Unique?</title>
+    <statement>
+      <p>
+        Checking this is pretty quick, so it's a really good exercise to try! Suppose we could write <m>\vec{y}</m> in two ways:
+        <me>\vec{y} = a_1\vec{v}_1 + \cdots + a_p\vec{v}_p \quad \text{and} \quad \vec{y} = b_1\vec{v}_1 + \cdots + b_p\vec{v}_p.</me>
+        Why do the weights have to be the same?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Subtract the second equation from the first:
+        <me>\vec{0} = (a_1 - b_1)\vec{v}_1 + \cdots + (a_p - b_p)\vec{v}_p</me>
+        The vectors are linearly independent, so the only way to get <m>\vec{0}</m> is if all of the weights are zero. That means <m>a_1 - b_1 = 0</m>, all the way through
+        <m>a_p - b_p = 0</m>. So <m>a_1 = b_1</m>, all the way through <m>a_p = b_p</m>. They were the same weights all along!
+      </p>
+    </solution>
+  </example>
+
+  <definition xml:id="def-standard-basis">
+    <title>The Standard Basis</title>
+    <statement><p>
+        The <term>standard basis</term> for <m>\R^n</m> consists of the <m>n</m> vectors
+        <me>\vec{e}_1 = \begin{bmatrix} 1 \\ 0 \\ 0 \\ \vdots \\ 0 \end{bmatrix}, \quad \vec{e}_2 = \begin{bmatrix} 0 \\ 1 \\ 0 \\ \vdots \\ 0 \end{bmatrix}, \quad \ldots, \quad \vec{e}_n = \begin{bmatrix} 0 \\ 0 \\ 0 \\ \vdots \\ 1 \end{bmatrix}.</me>
+        The vector <m>\vec{e}_i</m> has a <m>1</m> in the <m>i</m>th component and zeros everywhere else.
+      </p></statement>
+  </definition>
+
+  <p>
+    For example:<ul><li><p>The standard basis for <m>\R^2</m> is <m>\left\{ \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \end{bmatrix} \right\}</m>. The first vector lies along the <m>x</m>-axis, and the second lies along the
+    <m>y</m>-axis. They are two vectors that are not on the same line, so they span all of <m>\R^2</m>.</p></li><li><p>The standard basis for <m>\R^3</m> is <m>\left\{ \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \right\}</m>. These go along the <m>x</m>-axis,
+    the <m>y</m>-axis, and the <m>z</m>-axis.</p></li></ul>
+  </p>
+
+  <p>
+    If you think of <m>\R^n</m> as having <m>n</m> axes, you can think of each of these vectors as lying on a different axis.
+  </p>
+
+  <example xml:id="ex-standard-basis">
+    <title>Using the Standard Basis</title>
+    <statement>
+      <p>
+        The vector <m>\begin{bmatrix} 2 \\ 4 \\ 3 \end{bmatrix}</m> is in <m>\R^3</m>, which is the span of the standard basis vectors. Write it as a linear combination of the standard basis vectors. Is
+        there more than one way to do it?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        We need weights so that
+        <me>\begin{bmatrix} 2 \\ 4 \\ 3 \end{bmatrix} = a_1\begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} + a_2\begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} + a_3\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}.</me>
+        How do we get a <m>2</m> in the first component? The second and third vectors have zero there, so the only thing that matters is the first vector. So
+        <m>a_1 = 2</m>. In the same way, <m>a_2 = 4</m> and <m>a_3 = 3</m>:
+        <me>\begin{aligned} \begin{bmatrix} 2 \\ 4 \\ 3 \end{bmatrix} \amp = 2\begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} + 4\begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} + 3\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \\[6pt] \amp = 2\vec{e}_1 + 4\vec{e}_2 + 3\vec{e}_3 \end{aligned}</me>
+        The numbers <m>2, 4, 3</m> are the only choice for <m>a_1, a_2, a_3</m>. That's the uniqueness!
+      </p>
+    </solution>
+  </example>
+
+  <p>
+    Those weights are just the coordinates you already know! If we pick a <em>different</em> basis for <m>\R^3</m>, then the same vector gets different weights, so it has
+    different coordinates. You will try this in the homework.
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-what-basis-means">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>If a set of vectors is a basis, then every vector in the span is a linear combination of them in exactly one way.</p></li>
+        <li><p>So a basis works like a coordinate system, and the weights are the coordinates!</p></li>
+        <li><p>The standard basis <m>\{\vec{e}_1, \ldots, \vec{e}_n\}</m> is the simplest basis for <m>\R^n</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-what-basis-means" iframe="question-form.html?page=What+Does+a+Basis+Really+Mean%3F" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

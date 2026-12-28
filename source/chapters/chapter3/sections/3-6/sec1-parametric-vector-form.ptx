@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-parametric-vector-form">
+  <title>Parametric Vector Form</title>
+
+  <p>
+    We see how to write a solution set as a linear combination of vectors, where the weights are the free variables. In this example, we solve a system in the form <m>A\vec{x} = \vec{0}</m>. In a few videos from now, we
+    do this for any system <m>A\vec{x} = \vec{b}</m>.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-parametric-vector-form">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="kZf7VIL3J3w" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-parametric">
+    <title>Solving a System with the Zero Vector</title>
+    <introduction>
+      <p>
+        Suppose <m>A = \begin{bmatrix} 1 \amp -2 \amp 1 \amp -1 \\ 2 \amp -3 \amp 4 \amp -3 \\ 3 \amp -5 \amp 5 \amp -4 \\ -1 \amp 1 \amp -3 \amp 2 \end{bmatrix}</m>. Solve <m>A\vec{x} = \vec{0}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Row reduce</title>
+      <statement><p>Write the augmented matrix, and get it into reduced echelon form.</p></statement>
+      <solution><p>
+          The right side is the zero vector, so we put four zeros after the bar:
+          <me>\left[\begin{array}{rrrr|r} 1 \amp -2 \amp 1 \amp -1 \amp 0 \\ 2 \amp -3 \amp 4 \amp -3 \amp 0 \\ 3 \amp -5 \amp 5 \amp -4 \amp 0 \\ -1 \amp 1 \amp -3 \amp 2 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>, <m>\Ro{3} \to \Ro{3} - 3\Ro{1}</m>, and <m>\Ro{4} \to \Ro{4} + \Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rrrr|r} 1 \amp -2 \amp 1 \amp -1 \amp 0 \\ 0 \amp 1 \amp 2 \amp -1 \amp 0 \\ 0 \amp 1 \amp 2 \amp -1 \amp 0 \\ 0 \amp -1 \amp -2 \amp 1 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{3} \to \Ro{3} - \Ro{2}</m> and <m>\Ro{4} \to \Ro{4} + \Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrrr|r} 1 \amp -2 \amp 1 \amp -1 \amp 0 \\ 0 \amp 1 \amp 2 \amp -1 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{1} \to \Ro{1} + 2\Ro{2}</m>, we get reduced echelon form:
+          <me>\leadsto \left[\begin{array}{rrrr|r} \boxed{1} \amp 0 \amp 5 \amp -3 \amp 0 \\ 0 \amp \boxed{1} \amp 2 \amp -1 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \end{array}\right]</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Solve for the basic variables</title>
+      <statement><p>Solve for the basic variables in terms of the free variables.</p></statement>
+      <solution><p>
+          The pivots are in columns 1 and 2, so <m>x_1, x_2</m> are basic variables, and <m>x_3, x_4</m> are free.
+          <ul>
+            <li><p><m>x_1 + 5x_3 - 3x_4 = 0</m>, so <m>x_1 = -5x_3 + 3x_4</m>.</p></li>
+            <li><p><m>x_2 + 2x_3 - x_4 = 0</m>, so <m>x_2 = -2x_3 + x_4</m>.</p></li>
+          </ul>
+          In tuple notation, the solution is <m>(-5x_3 + 3x_4,\; -2x_3 + x_4,\; x_3,\; x_4)</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    None of that is new. Now let's rewrite the solution in a more useful way!
+  </p>
+
+  <example xml:id="ex-parametric-rewrite">
+    <title>Rewriting the Solution</title>
+    <introduction>
+      <p>
+        Write the solution <m>(-5x_3 + 3x_4,\; -2x_3 + x_4,\; x_3,\; x_4)</m> as a linear combination of vectors.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Put it in a column</title>
+      <statement><p>Write it as a column vector, with <em>every</em> free variable in every component.</p></statement>
+      <solution><p>
+          There is no <m>x_4</m> in the third component, so we artificially put it in as <m>0x_4</m>. We do the same thing with <m>0x_3</m> in the fourth component:
+          <me>\begin{aligned} \vec{x} \amp = \begin{bmatrix} -5x_3 + 3x_4 \\ -2x_3 + x_4 \\ x_3 \\ x_4 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} -5x_3 + 3x_4 \\ -2x_3 + 1x_4 \\ 1x_3 + 0x_4 \\ 0x_3 + 1x_4 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Split it into a sum</title>
+      <statement><p>Make one vector for each free variable.</p></statement>
+      <solution><p>
+          <me>\vec{x} = \begin{bmatrix} -5x_3 \\ -2x_3 \\ 1x_3 \\ 0x_3 \end{bmatrix} + \begin{bmatrix} 3x_4 \\ 1x_4 \\ 0x_4 \\ 1x_4 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Factor out the free variables</title>
+      <statement><p>Pull the free variable out of each vector.</p></statement>
+      <solution><p>
+          <me>\vec{x} = x_3\begin{bmatrix} -5 \\ -2 \\ 1 \\ 0 \end{bmatrix} + x_4\begin{bmatrix} 3 \\ 1 \\ 0 \\ 1 \end{bmatrix}</me>
+          This is <alert>parametric vector form</alert>! For each free variable, there is a vector that goes with it.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    So the solution set is all linear combinations of these two vectors. In other words, the solution set is <m>\operatorname{span}\left\{ \begin{bmatrix} -5 \\ -2 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 3 \\ 1 \\ 0 \\ 1 \end{bmatrix} \right\}</m>!!
+  </p>
+
+  <algorithm xml:id="alg-parametric-vector-form">
+    <title>Parametric Vector Form</title>
+    <statement><p>To express a solution set in <term>parametric vector form</term>:
+        <ol><li><p>Row reduce the augmented matrix to reduced echelon form.</p></li><li><p>Express each basic variable in terms of any free variables appearing in the equation.</p></li><li><p>Write a typical solution <m>\vec{x}</m> as a vector whose entries depend on the free variables. Then <alert>decompose it into a linear combination</alert>, using the free variables as parameters.</p></li></ol></p></statement>
+  </algorithm>
+
+  <p>
+    Steps 1 and 2 are just like you would always do. Step 3 is what's new! Sometimes the solution also has a constant vector, without any free variable in front. We will see an example of that in a few videos.
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-parametric-vector-form">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>In parametric vector form, the solution is a linear combination of vectors, and the weights are the free variables.</p></li>
+        <li><p>There is one vector for each free variable.</p></li>
+        <li><p>If a free variable is missing from a component, put it in with a <m>0</m>. This makes it a lot easier to split up!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-parametric-vector-form" iframe="question-form.html?page=Parametric+Vector+Form" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

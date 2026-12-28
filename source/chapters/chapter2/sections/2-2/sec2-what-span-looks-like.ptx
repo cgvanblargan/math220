@@ -91,8 +91,8 @@
     </paragraphs>
 
     <p>
-      <alert>Try it!</alert> In this graph, <m>\vec{w}</m> can only slide along the line through <m>\vec{v}</m>. Change <m>t</m> and <m>s</m>, and watch where
-      <m>t\vec{v} + s\vec{w}</m> goes. You can drag the round handles, or use the number boxes and sliders.
+      <alert>Try it!</alert> In this graph, <m>\vec{w}</m> can only slide along the line through <m>\vec{v}</m>. Drag <m>t\vec{v} + s\vec{w}</m> or change <m>t</m> and <m>s</m>, and it will
+      color in everywhere you've been. Can you get it to leave the line? You can drag the round handles, or use the number boxes and sliders.
     </p>
     <interactive xml:id="interactive-span-collinear" iframe="interactive-span-r2.html?case=collinear" width="100%" aspect="3:4">
       <shortdescription>Graph of two collinear vectors v and w and the combination tv + sw. Controls change v, w, t, and s, and text below the graph describes the span.</shortdescription>
@@ -111,8 +111,8 @@
     </paragraphs>
 
     <p>
-      <alert>Try it!</alert> Pick any point on the graph. Can you find a <m>t</m> and <m>s</m> that get you close to it? Then try moving <m>\vec{w}</m> onto the
-      same line as <m>\vec{v}</m>, and see what happens to the span. You can drag the round handles, or use the number boxes and sliders.
+      <alert>Try it!</alert> Drag <m>t\vec{v} + s\vec{w}</m> around, and it will color in everywhere you've been. Is there anywhere you can't reach? Then try moving <m>\vec{w}</m> onto the
+      same line as <m>\vec{v}</m>, and see what happens to the span. You can drag the round handles, or use the number boxes and sliders. Or press Sweep, and watch the lines fill in the plane!
     </p>
     <interactive xml:id="interactive-span-two" iframe="interactive-span-r2.html?case=two" width="100%" aspect="3:4">
       <shortdescription>Graph of two vectors v and w and the combination tv + sw. Controls change v, w, t, and s, and text below the graph describes the span.</shortdescription>
@@ -255,12 +255,8 @@
         </p>
       </introduction>
     <task>
-      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \end{bmatrix} \right\}</m></p></statement>
-      <solution><p>A line in <m>\R^2</m>. It is the span of one nonzero vector that lives in <m>\R^2</m>.</p></solution>
-    </task>
-    <task>
       <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \end{bmatrix}, \begin{bmatrix} 6 \\ -2 \end{bmatrix} \right\}</m></p></statement>
-      <solution><p>A line in <m>\R^2</m>. The vector <m>\begin{bmatrix} 6 \\ -2 \end{bmatrix}</m> is a multiple of <m>\begin{bmatrix} 3 \\ -1 \end{bmatrix}</m>, so it is redundant. Another way to say this
+      <solution><p>A line in <m>\R^2</m>. One nonzero vector gives us a line, and the second one doesn't add to it. The vector <m>\begin{bmatrix} 6 \\ -2 \end{bmatrix}</m> is a multiple of <m>\begin{bmatrix} 3 \\ -1 \end{bmatrix}</m>, so it is redundant. Another way to say this
         is that <m>\begin{bmatrix} 6 \\ -2 \end{bmatrix}</m> is already in <m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \end{bmatrix} \right\}</m>.</p></solution>
     </task>
     <task>
@@ -287,10 +283,6 @@
         </p>
       </introduction>
     <task>
-      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 0 \end{bmatrix} \right\}</m></p></statement>
-      <solution><p>A line in <m>\R^3</m>. It is the span of one nonzero vector that lives in <m>\R^3</m>.</p></solution>
-    </task>
-    <task>
       <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 0 \end{bmatrix}, \begin{bmatrix} 6 \\ -2 \\ 0 \end{bmatrix} \right\}</m></p></statement>
       <solution><p>A line in <m>\R^3</m>. The vector <m>\begin{bmatrix} 6 \\ -2 \\ 0 \end{bmatrix}</m> is <m>2\begin{bmatrix} 3 \\ -1 \\ 0 \end{bmatrix}</m>, so it is already on the line, and it does not change
         the span.</p></solution>
@@ -314,16 +306,11 @@
       </solution>
     </task>
     <task>
-      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ -2 \\ 0 \end{bmatrix}, \begin{bmatrix} 6 \\ -2 \\ 2 \end{bmatrix} \right\}</m></p></statement>
-      <solution><p>A plane in <m>\R^3</m>. The vector <m>\begin{bmatrix} 6 \\ -2 \\ 2 \end{bmatrix}</m> is a multiple of <m>\begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix}</m>, so it is redundant. After we remove it, we have the
-        two vectors from the last part.</p></solution>
-    </task>
-    <task>
       <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ -2 \\ 0 \end{bmatrix}, \begin{bmatrix} 10 \\ -4 \\ 2 \end{bmatrix} \right\}</m></p></statement>
       <solution>
         <p>
-          A plane in <m>\R^3</m>. This is similar to the last part, but it takes more work to see that the third vector does not add to the span. It is not a multiple
-          of either of the other two, but it <em>is</em> a linear combination of them:
+          A plane in <m>\R^3</m>. The first two vectors are the ones from the last part, so they give us a plane. It takes some work to see that the third vector does
+          not add to the span! It is not a multiple of either of the other two, but it <em>is</em> a linear combination of them:
           <me>\begin{bmatrix} 10 \\ -4 \\ 2 \end{bmatrix} = 2\begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix} + \begin{bmatrix} 4 \\ -2 \\ 0 \end{bmatrix}</me>
           So it is on the same plane as the first two vectors, and it is redundant!
         </p>
@@ -333,17 +320,13 @@
       </solution>
     </task>
     <task>
-      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ -2 \\ 0 \end{bmatrix}, \begin{bmatrix} 10 \\ -4 \\ 2 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}</m></p></statement>
-      <solution><p>A plane in <m>\R^3</m>. This is the last part with <m>\vec{0}</m> added in, and <m>\vec{0}</m> never adds to the span.</p></solution>
-    </task>
-    <task>
       <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ -2 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \right\}</m></p></statement>
       <solution>
         <p>
           All of <m>\R^3</m>!! The first two vectors give us a plane, so we need to check whether <m>\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}</m> is on it.
         </p>
         <p>
-          From part (d), the points on the plane are in the form <m>(3s + 4t,\; -s - 2t,\; s)</m>. To get <m>(0, 0, 1)</m>, the last component says
+          From part (c), the points on the plane are in the form <m>(3s + 4t,\; -s - 2t,\; s)</m>. To get <m>(0, 0, 1)</m>, the last component says
           <m>s = 1</m>. Then the second component says <m>-1 - 2t = 0</m>, so <m>t = -\frac{1}{2}</m>. But then the first component is
           <m>3(1) + 4\left(-\frac{1}{2}\right) = 1</m>, not <m>0</m>. So <m>\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}</m> is not on the plane, and with three vectors that don't lie on the same
           plane, we get all of <m>\R^3</m>.
@@ -356,14 +339,24 @@
     <assemblage xml:id="summary-subsec-what-span-looks-like">
       <title>Summary of Main Ideas</title>
       <p>
-        <ul>
-          <li><p><alert>A point:</alert> only <m>\operatorname{span}\{\vec{0}\}</m>.</p></li>
-          <li><p><alert>A line:</alert> one nonzero vector, or several vectors that are all on the same line.</p></li>
-          <li><p><alert>A plane:</alert> two vectors not on the same line, or more vectors that are all on the same plane. In <m>\R^2</m>, this is all of
-          <m>\R^2</m>.</p></li>
-          <li><p><alert>All of <m>\R^3</m>:</alert> three vectors in <m>\R^3</m> that are not on the same plane.</p></li>
-        </ul>
-        Redundant vectors never change the span, so remove those first!
+        To describe a span:
+        <ol>
+          <li><p><alert>Remove any redundant vectors.</alert> These are the vectors that don't add anything new to the span.</p></li>
+          <li>
+            <p>
+              <alert>Count how many vectors are left.</alert>
+              <ul>
+                <li><p>None (we only had the zero vector): a point</p></li>
+                <li><p>One: a line</p></li>
+                <li><p>Two: a plane</p></li>
+                <li><p>Three: 3D space</p></li>
+              </ul>
+            </p>
+          </li>
+          <li><p><alert>Say where it lives.</alert> This is the number of components in each vector. For example, <q>a line in <m>\R^2</m></q> or <q>a plane in
+          <m>\R^3</m>.</q></p></li>
+        </ol>
+        A plane in <m>\R^2</m> is all of <m>\R^2</m>, and 3D space in <m>\R^3</m> is all of <m>\R^3</m>. You can't get any bigger than that!
       </p>
     </assemblage>
 

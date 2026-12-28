@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-4">
+  <title>Practice Problems 4</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-4-both-spaces">
+    <title>Column Space and Null Space</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} 1 \amp 2 \amp 3 \\ 2 \amp 4 \amp 6 \\ 3 \amp 6 \amp 9 \end{bmatrix}</m>. The reduced echelon form of <m>A</m> is <m>\begin{bmatrix} \boxed{1} \amp 2 \amp 3 \\ 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find a basis for the column space.</p></statement>
+      <solution><p>The only pivot is in column 1, so we use column 1 of the original matrix. A basis for <m>\operatorname{Col}(A)</m> is <m>\left\{ \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} \right\}</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Find a basis for the null space.</p></statement>
+      <solution><p>
+          We need to solve <m>A\vec{x} = \vec{0}</m>. The variables <m>x_2, x_3</m> are free, and the first row says <m>x_1 + 2x_2 + 3x_3 = 0</m>, so <m>x_1 = -2x_2 - 3x_3</m>. Then
+          <me>\begin{aligned} \vec{x} \amp = \begin{bmatrix} -2x_2 - 3x_3 \\ x_2 \\ x_3 \end{bmatrix} \\[6pt] \amp = x_2\begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix} + x_3\begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix}. \end{aligned}</me>
+          So a basis for <m>\operatorname{Nul}(A)</m> is <m>\left\{ \begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix} \right\}</m>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Find the rank and nullity from your previous answers.</p></statement>
+      <solution><p>The rank is <m>1</m>, and the nullity is <m>2</m>. They add up to <m>3</m>, which is the number of columns!</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-4-seven">
+    <title>Linearly Independent Columns</title>
+    <introduction>
+      <p>
+        Suppose <m>A</m> is a <m>7 \times 7</m> matrix such that the columns are linearly independent.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Give a geometric description of the column space of <m>A</m>. What is the rank of <m>A</m>?</p></statement>
+      <solution><p>There are <m>7</m> linearly independent columns, so the rank is <m>7</m>. The columns have <m>7</m> components. So <m>\operatorname{Col}(A)</m> is a <m>7</m>-dimensional space living in <m>\R^7</m>, which is all of <m>\R^7</m>!</p></solution>
+    </task>
+    <task>
+      <statement><p>Suppose <m>\vec{b}</m> is any vector in <m>\R^7</m>. Is the matrix equation <m>A\vec{x} = \vec{b}</m> always consistent? Use your answer in part (a) to justify your response.</p></statement>
+      <solution><p>Yes! Every <m>\vec{b}</m> in <m>\R^7</m> is in <m>\operatorname{Col}(A)</m>, so <m>A\vec{x} = \vec{b}</m> is always consistent.</p></solution>
+    </task>
+    <task>
+      <statement><p>What is the nullity of <m>A</m>?</p></statement>
+      <solution><p>The rank plus the nullity is <m>7</m>, and the rank is <m>7</m>. So the nullity is <m>0</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Give a geometric description of the solution set to the matrix equation <m>A\vec{x} = \vec{0}</m>.</p></statement>
+      <solution><p>It is a point (just the zero vector) living in <m>\R^7</m>.</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-4-from-null">
+    <title>Working Backwards from the Null Space</title>
+    <introduction>
+      <p>
+        Suppose <m>A</m> is a <m>5 \times 7</m> matrix such that the solution set to the matrix equation <m>A\vec{x} = \vec{0}</m> consists of vectors in the form
+        <me>\vec{x} = s\begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \\ 5 \\ 6 \\ 7 \end{bmatrix} + t\begin{bmatrix} 2 \\ 0 \\ 3 \\ 3 \\ 2 \\ 1 \\ 0 \end{bmatrix}</me>
+        for any real numbers <m>s, t</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>What is the nullity of <m>A</m>? What is the rank of <m>A</m>?</p></statement>
+      <solution><p>The null space is a plane in <m>\R^7</m>, so the nullity is <m>2</m>. There are <m>7</m> columns, so <m>\operatorname{rank}(A) + 2 = 7</m>, and the rank is <m>5</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Are the columns of <m>A</m> linearly independent or linearly dependent?</p></statement>
+      <solution><p>Linearly dependent. The dimension of the column space is only <m>5</m>, but there are <m>7</m> columns. So there are <m>2</m> redundant vectors.</p></solution>
+    </task>
+    <task>
+      <statement><p>Give a geometric description of the column space of <m>A</m>.</p></statement>
+      <solution><p>It is a <m>5</m>-dimensional space living in <m>\R^5</m>, which is all of <m>\R^5</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Suppose <m>\vec{b}</m> is any vector in <m>\R^5</m>. Is the matrix equation <m>A\vec{x} = \vec{b}</m> always consistent?</p></statement>
+      <solution><p>Yes, because every <m>\vec{b}</m> in <m>\R^5</m> is in <m>\operatorname{Col}(A)</m>.</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-4-one-more">
+    <title>What if There is One More Vector?</title>
+    <introduction>
+      <p>
+        Now suppose <m>A</m> is a <m>5 \times 7</m> matrix, but this time the solution set to <m>A\vec{x} = \vec{0}</m> consists of vectors in the form
+        <me>\vec{x} = s\begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \\ 5 \\ 6 \\ 7 \end{bmatrix} + t\begin{bmatrix} 2 \\ 0 \\ 3 \\ 3 \\ 2 \\ 1 \\ 0 \end{bmatrix} + r\begin{bmatrix} 1 \\ 1 \\ 1 \\ 1 \\ 1 \\ 1 \\ 1 \end{bmatrix}</me>
+        for any real numbers <m>s, t, r</m>. These three vectors are linearly independent. What changes?
+      </p>
+    </introduction>
+    <task>
+      <statement><p>What is the nullity of <m>A</m>? What is the rank of <m>A</m>?</p></statement>
+      <solution><p>The null space is a <m>3</m>-dimensional space in <m>\R^7</m>, so the nullity is <m>3</m>. Then <m>\operatorname{rank}(A) + 3 = 7</m>, so the rank is <m>4</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Are the columns of <m>A</m> linearly independent or linearly dependent?</p></statement>
+      <solution><p>Still linearly dependent, because the rank is less than the number of columns.</p></solution>
+    </task>
+    <task>
+      <statement><p>Give a geometric description of the column space of <m>A</m>.</p></statement>
+      <solution><p>It is a <m>4</m>-dimensional space living in <m>\R^5</m>. This time, it does not fill up <m>\R^5</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Suppose <m>\vec{b}</m> is any vector in <m>\R^5</m>. Is the matrix equation <m>A\vec{x} = \vec{b}</m> always consistent?</p></statement>
+      <solution><p>No! <m>\operatorname{Col}(A)</m> is not all of <m>\R^5</m>, so there are some vectors <m>\vec{b}</m> that are not in it.</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-4-inconsistent">
+    <title>What Can the Rank Be?</title>
+    <statement>
+      <p>
+        Let <m>A</m> be a <m>2 \times 4</m> matrix and <m>\vec{b}</m> a vector in <m>\R^2</m> such that <m>A\vec{x} = \vec{b}</m> is inconsistent. What are all the possible values for the rank of <m>A</m>? What are the possible values for the nullity of <m>A</m>?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        First, think about the opposite situation. The equation is <em>always</em> consistent when <m>\operatorname{Col}(A)</m> is all of <m>\R^2</m>, which happens when the rank is <m>2</m>.
+      </p>
+      <p>
+        Here, there is a <m>\vec{b}</m> that makes it inconsistent. So the rank must be less than <m>2</m>, which means the rank is <alert><m>0</m> or <m>1</m></alert>.
+      </p>
+      <p>
+        There are <m>4</m> columns, so the rank plus the nullity is <m>4</m>. If the rank is <m>0</m>, the nullity is <m>4</m>. If the rank is <m>1</m>, the nullity is <m>3</m>. So the nullity is <alert><m>3</m> or <m>4</m></alert>.
+      </p>
+    </solution>
+  </exercise>
+
+</exercises>

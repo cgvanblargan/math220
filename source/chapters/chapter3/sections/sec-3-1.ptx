@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-3-1" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>The Matrix-Vector Product and Matrix Equations</title>
+
+  <introduction>
+    <p>
+      We learn how to multiply a matrix by a vector. Then we use it to write an entire linear system as one short equation!
+    </p>
+  </introduction>
+
+  <xi:include href="./3-1/sec1-matrix-vector-product.ptx"/>
+  <xi:include href="./3-1/sec2-properties.ptx"/>
+  <xi:include href="./3-1/sec3-matrix-equation.ptx"/>
+</section>

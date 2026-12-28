@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-pivots-describe-span">
+  <title>Using Pivots to Describe a Span</title>
+
+  <p>
+    The span of <m>2</m> linearly independent vectors is a plane, which is <m>2</m>-dimensional. But what does something like a <m>4</m>-dimensional subspace really mean? We
+    define dimension by how many vectors are in a basis, and that means we can find it by counting pivots!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-pivots-describe-span">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="ReXL4xF4QZI" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-basis-and-geometry">
+    <title>Find a Basis, and Describe the Span</title>
+    <introduction>
+      <p>
+        Find a basis for the span, and then give a geometric description of the span.
+        <me>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}, \begin{bmatrix} 3 \\ 3 \\ 4 \end{bmatrix}, \begin{bmatrix} 2 \\ 1 \\ 3 \end{bmatrix}, \begin{bmatrix} -1 \\ 1 \\ -2 \end{bmatrix} \right\}</me>
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Find the pivots</title>
+      <statement><p>Put the vectors in the columns of a matrix, and get it into echelon form.</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 1 \amp 3 \amp 2 \amp -1 \\ 2 \amp 3 \amp 1 \amp 1 \\ 1 \amp 4 \amp 3 \amp -2 \end{bmatrix}</me>
+          Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m> and <m>\Ro{3} \to \Ro{3} - \Ro{1}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 3 \amp 2 \amp -1 \\ 0 \amp -3 \amp -3 \amp 3 \\ 0 \amp 1 \amp 1 \amp -1 \end{bmatrix}</me>
+          Using <m>\Ro{3} \to \Ro{3} + \tfrac{1}{3}\Ro{2}</m>, we get echelon form:
+          <me>\leadsto \begin{bmatrix} \boxed{1} \amp 3 \amp 2 \amp -1 \\ 0 \amp \boxed{-3} \amp -3 \amp 3 \\ 0 \amp 0 \amp 0 \amp 0 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Write the basis</title>
+      <statement><p>Which vectors are in the basis?</p></statement>
+      <solution><p>
+          The pivots are in columns 1 and 2. So we go back to columns 1 and 2 of the <em>original</em> matrix, and a basis is
+          <me>\left\{ \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}, \begin{bmatrix} 3 \\ 3 \\ 4 \end{bmatrix} \right\}.</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Describe the span</title>
+      <statement><p>What is the dimension, and where does the span live?</p></statement>
+      <solution><p>
+          There are <m>2</m> vectors in the basis, so the span is <m>2</m>-dimensional. In other words, it is a plane. The original vectors all have three components, so they
+          live in <m>\R^3</m>, and the span also lives in <m>\R^3</m>. So the span is <alert>a plane living in <m>\R^3</m></alert>.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    We can summarize what we just did:
+  </p>
+
+  <theorem xml:id="thm-pivot-test-span">
+    <title>Pivot Test for a Geometric Description of a Span</title>
+    <statement><p>
+        Suppose <m>\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p</m> are vectors living in <m>\R^n</m>. To give a geometric description of
+        <m>\operatorname{span}\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m>, consider the matrix
+        <me>A = \begin{bmatrix} \vec{v}_1 \amp \vec{v}_2 \amp \cdots \amp \vec{v}_p \end{bmatrix}.</me>
+        Get <m>A</m> into echelon form to identify how many pivot columns there are. If there are <m>m</m> pivots, then <m>\operatorname{span}\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m> is an
+        <alert><m>m</m>-dimensional space living in <m>\R^n</m></alert>.
+      </p></statement>
+  </theorem>
+
+  <p>
+    Why is this true? See if you can figure it out before you read on. Here's a hint: it's related to the basis!<ul><li><p>If there are <m>m</m> pivots, then the basis for the span has <m>m</m> vectors.</p></li><li><p>The number of vectors in a basis is the dimension, so the span is <m>m</m>-dimensional.</p></li><li><p>The span lives in <m>\R^n</m>, because the vectors themselves live in <m>\R^n</m>.</p></li></ul>
+  </p>
+
+  <p>
+    At the end of the day, it's all about counting the pivots in a matrix! We have words for the small ones: a <m>1</m>-dimensional space is a line, and a
+    <m>2</m>-dimensional space is a plane. For anything bigger than <m>3</m>, we just say the number, like <q>a <m>4</m>-dimensional space living in <m>\R^6</m>.</q>
+  </p>
+
+  <example xml:id="ex-pivot-test-span">
+    <title>Using the Pivot Test for Span</title>
+    <introduction>
+      <p>
+        Use the pivot test for span to give a geometric description of the span of the vectors.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 4 \end{bmatrix}, \begin{bmatrix} -2 \\ 7 \end{bmatrix}, \begin{bmatrix} 3 \\ -3 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 1 \amp -2 \amp 3 \\ 4 \amp 7 \amp -3 \end{bmatrix}</me>
+          Using <m>\Ro{2} \to \Ro{2} - 4\Ro{1}</m>, we get echelon form:
+          <me>\leadsto \begin{bmatrix} \boxed{1} \amp -2 \amp 3 \\ 0 \amp \boxed{15} \amp -15 \end{bmatrix}</me>
+          There are <m>2</m> pivots, and the vectors have <m>2</m> components. So the span is <alert>a plane living in <m>\R^2</m></alert>, which is all of <m>\R^2</m>!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 8 \\ 2 \\ -6 \end{bmatrix}, \begin{bmatrix} 12 \\ 3 \\ -9 \end{bmatrix}, \begin{bmatrix} 4 \\ 1 \\ -3 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 8 \amp 12 \amp 4 \\ 2 \amp 3 \amp 1 \\ -6 \amp -9 \amp -3 \end{bmatrix}</me>
+          To make the arithmetic easier, let's make <m>2</m> the pivot. Using <m>\Ro{1} \leftrightarrow \Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} 2 \amp 3 \amp 1 \\ 8 \amp 12 \amp 4 \\ -6 \amp -9 \amp -3 \end{bmatrix}</me>
+          Using <m>\Ro{2} \to \Ro{2} - 4\Ro{1}</m> and <m>\Ro{3} \to \Ro{3} + 3\Ro{1}</m>, we get echelon form:
+          <me>\leadsto \begin{bmatrix} \boxed{2} \amp 3 \amp 1 \\ 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \end{bmatrix}</me>
+          There is only <m>1</m> pivot, and the vectors have <m>3</m> components. So the span is <alert>a line living in <m>\R^3</m></alert>.
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-pivots-describe-span">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>The dimension of a span is the number of vectors in a basis, which is the number of pivots.</p></li>
+        <li><p>The span lives wherever the vectors live. Count the components!</p></li>
+        <li><p>So <m>m</m> pivots means an <m>m</m>-dimensional space living in <m>\R^n</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-pivots-describe-span" iframe="question-form.html?page=Using+Pivots+to+Describe+a+Span" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

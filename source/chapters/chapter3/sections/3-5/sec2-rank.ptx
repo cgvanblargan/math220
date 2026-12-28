@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-rank">
+  <title>Rank of a Matrix</title>
+
+  <p>
+    The rank of <m>A</m> is simply the dimension of the column space of <m>A</m>. In other words, it is how many linearly independent columns <m>A</m> has, which is the number of pivots! In a lot
+    of the homework questions, we relate the rank of a matrix to the solutions of <m>A\vec{x} = \vec{b}</m>.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-rank">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="nQCuIKPUois" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    Let's go back to the matrix from the last page, <m>A = \begin{bmatrix} 1 \amp 2 \amp -1 \\ 0 \amp -5 \amp 15 \end{bmatrix}</m>. Its column space is <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ -5 \end{bmatrix}, \begin{bmatrix} -1 \\ 15 \end{bmatrix} \right\}</m>. What does this span look like? Are any of these vectors redundant?
+  </p>
+
+  <example xml:id="ex-dimension-column-space">
+    <title>How Big is the Column Space?</title>
+    <statement>
+      <p>
+        What is the dimension of the column space of <m>A = \begin{bmatrix} 1 \amp 2 \amp -1 \\ 0 \amp -5 \amp 15 \end{bmatrix}</m>?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Remember how we find a basis. The matrix is already in echelon form, with pivots <m>1</m> and <m>-5</m>:
+        <me>\begin{bmatrix} \boxed{1} \amp 2 \amp -1 \\ 0 \amp \boxed{-5} \amp 15 \end{bmatrix}</me>
+        The third column is pivot-free, so it is redundant. The first two columns form a basis, so the dimension is <alert><m>2</m></alert>.
+      </p>
+    </solution>
+  </example>
+
+  <definition xml:id="def-rank">
+    <title>Rank</title>
+    <statement><p>
+        The <term>rank</term> of a matrix <m>A</m> is the dimension of the column space of <m>A</m>.
+      </p></statement>
+  </definition>
+
+  <p>
+    So the rank of the matrix above is <m>2</m>. There are also <m>2</m> pivots. Is that a coincidence? No! The number of pivots tells us how many vectors are in the basis. So
+    <alert>the rank is the number of pivots</alert>, once we get the matrix into echelon form.
+  </p>
+
+  <paragraphs>
+    <title>What space does everything live in?</title>
+    <p>
+      Before the next theorem, let's think about sizes. Suppose <m>A</m> is an <m>m \times n</m> matrix, so it has <m>m</m> rows and <m>n</m> columns. In the equation <m>A\vec{x} = \vec{b}</m>:
+      <ul>
+        <li><p><m>\vec{x}</m> has one component for each <em>column</em>, so <m>\vec{x}</m> lives in <m>\R^n</m>.</p></li>
+        <li><p><m>\vec{b}</m> has one component for each <em>row</em>, so <m>\vec{b}</m> lives in <m>\R^m</m>.</p></li>
+      </ul>
+    </p>
+  </paragraphs>
+
+  <p>
+    In linear algebra, you see a lot of these long lists of equivalent statements. They can be difficult to process the first time you see them. But they are equivalent because they're all saying the same
+    thing in different notation!
+  </p>
+
+  <theorem xml:id="thm-rank-m">
+    <title>Always Consistent</title>
+    <statement><p>Suppose <m>A</m> is an <m>m \times n</m> matrix. The following are <alert>equivalent</alert>:
+        <ol><li><p>The columns of <m>A</m> span <m>\R^m</m>.</p></li><li><p>The rank of <m>A</m> is equal to <m>m</m>.</p></li><li><p>Each <m>\vec{b}</m> in <m>\R^m</m> is in the column space of <m>A</m> (it is a linear combination of the columns of <m>A</m>).</p></li><li><p>For each <m>\vec{b}</m> in <m>\R^m</m>, the matrix equation <m>A\vec{x} = \vec{b}</m> is consistent.</p></li><li><p><m>A</m> has a pivot position in every row.</p></li></ol></p></statement>
+  </theorem>
+
+  <example xml:id="ex-why-rank-equivalent">
+    <title>Why Do These All Say the Same Thing?</title>
+    <introduction>
+      <p>
+        Try to think through each one on your own before you look!
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Why are statements 1 and 2 the same?</p></statement>
+      <solution><p>
+          If the columns span <m>\R^m</m>, then the column space <em>is</em> <m>\R^m</m>, which has dimension <m>m</m>. So the rank is <m>m</m>.
+        </p>
+        <p>
+          Going the other way, if the rank is <m>m</m>, then the column space is <m>m</m>-dimensional. It also lives in <m>\R^m</m>. An <m>m</m>-dimensional space living in <m>\R^m</m> has to be all of
+          <m>\R^m</m>!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Why are statements 1, 3, and 4 the same?</p></statement>
+      <solution><p>The columns span <m>\R^m</m> when every <m>\vec{b}</m> in <m>\R^m</m> is in the column space. And <m>\vec{b}</m> is in the column space exactly when <m>A\vec{x} = \vec{b}</m> has a solution. So this just says that every <m>\vec{b}</m> gives us
+        a consistent system.</p></solution>
+    </task>
+    <task>
+      <statement><p>Why are statements 2 and 5 the same?</p></statement>
+      <solution><p>The rank is the number of pivots, so rank <m>m</m> means there are <m>m</m> pivots. There are <m>m</m> rows, and each row can have at most one pivot. So there has to be a pivot in every row.</p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-rank">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>The rank of a matrix is the dimension of the column space, which is the number of pivots.</p></li>
+        <li><p>If <m>A</m> has <m>m</m> rows and rank <m>m</m>, then the columns span all of <m>\R^m</m>, and <m>A\vec{x} = \vec{b}</m> is <em>always</em> consistent.</p></li>
+        <li><p>If the rank is less than the number of rows, then <m>A\vec{x} = \vec{b}</m> is inconsistent for some <m>\vec{b}</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-rank" iframe="question-form.html?page=Rank+of+a+Matrix" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

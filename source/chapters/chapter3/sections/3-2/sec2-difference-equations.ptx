@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-difference-equations">
+  <title>Linear Difference Equations</title>
+
+  <p>
+    A dynamical system is a system that is changing over time. When we measure it at fixed intervals and the system is linear, we can model it with a <em>transition matrix</em>. We take a second look at the
+    caterpillars and butterflies to see how this works in general.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-difference-equations">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="TSWeRDNpCq8" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    Let's rewrite what we did for the caterpillars (C) and butterflies (B). This time, we call the starting vector <m>\vec{x}_0</m>, and we call the vector after one month
+    <m>\vec{x}_1</m>:
+    <me>\begin{bmatrix} 0 \amp 500 \\ 0.05 \amp 0.4 \end{bmatrix}\underbrace{\begin{bmatrix} \text{initial C} \\ \text{initial B} \end{bmatrix}}_{\vec{x}_0} = \underbrace{\begin{bmatrix} \text{C after one month} \\ \text{B after one month} \end{bmatrix}}_{\vec{x}_1}</me>
+  </p>
+
+  <paragraphs>
+    <title>What does each entry of the matrix mean?</title>
+    <p>
+      Let's label the columns and the rows with C and B, in the same order as the vectors:
+      <me>\begin{array}{c|rr}  \amp C \amp B \\ \hline C \amp 0 \amp 500 \\ B \amp 0.05 \amp 0.4 \end{array}</me>
+      The <alert>column</alert> tells you where they came <alert>from</alert>, and the <alert>row</alert> tells you what they turned <alert>into</alert>:
+      <ul>
+        <li><p>Column C, row C is <m>0</m>: no caterpillars turn into caterpillars.</p></li>
+        <li><p>Column C, row B is <m>0.05</m>: <m>5\%</m> of caterpillars turn into butterflies.</p></li>
+        <li><p>Column B, row C is <m>500</m>: each butterfly gives us <m>500</m> new caterpillars.</p></li>
+        <li><p>Column B, row B is <m>0.4</m>: <m>40\%</m> of butterflies stay butterflies.</p></li>
+      </ul>
+      Each entry gets multiplied by the previous amount. We call this matrix a <term>population transition matrix</term>, and it will basically always work the same way!
+    </p>
+  </paragraphs>
+
+  <p>
+    In many fields, such as ecology, economics, and engineering, we need to model a dynamic system that changes over time. Here is the vocabulary for what we've been doing. It makes much more
+    sense in context, so keep the caterpillars and butterflies in mind as you read it!
+  </p>
+
+  <definition xml:id="def-linear-difference-equation">
+    <title>Modelling a Linear Dynamical System</title>
+    <statement><p><ul><li><p>The initial state of the system is described by the vector <m>\vec{x}_0</m>.</p></li><li><p>Features of the system are measured at fixed time intervals, which gives a sequence of vectors <m>\vec{x}_0, \vec{x}_1, \vec{x}_2, \ldots</m> The entries in <m>\vec{x}_k</m> tell us about the system at the <m>k</m>th time measurement.</p></li><li><p>Given <m>\vec{x}_k</m>, we can determine what happens at the next time interval with the <term>linear difference equation</term>
+        <me>\vec{x}_{k+1} = A\vec{x}_k.</me>
+        Here <m>A</m> is the <term>population transition matrix</term>.</p></li></ul></p></statement>
+  </definition>
+
+  <p>
+    For the caterpillars and butterflies, the difference equation is
+    <me>\vec{x}_{k+1} = \begin{bmatrix} 0 \amp 500 \\ 0.05 \amp 0.4 \end{bmatrix}\vec{x}_k.</me>
+    So <m>\vec{x}_1 = A\vec{x}_0</m> gives us one month, <m>\vec{x}_2 = A\vec{x}_1</m> gives us two months, and we can keep on going!
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-difference-equations">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>\vec{x}_0</m> is where we start, and <m>\vec{x}_k</m> is the state of the system after <m>k</m> time intervals.</p></li>
+        <li><p>The linear difference equation <m>\vec{x}_{k+1} = A\vec{x}_k</m> takes us forward one step at a time.</p></li>
+        <li><p>In the population transition matrix, the column is where they came <em>from</em>, and the row is what they turned <em>into</em>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-difference-equations" iframe="question-form.html?page=Linear+Difference+Equations" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

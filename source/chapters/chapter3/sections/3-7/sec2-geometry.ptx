@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-geometry-solutions">
+  <title>The Geometry of Solution Sets</title>
+
+  <p>
+    We continue the example from the last page to get a geometric description of the solution set. If a non-homogeneous system <m>A\vec{x} = \vec{b}</m> is consistent, then its solution set is a <em>translation</em> of the null space of
+    <m>A</m>. In other words, it's the null space, just shifted over!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-geometry-solutions">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="iXbhjHBW0mo" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-describe-solution-sets">
+    <title>Describing Both Solution Sets</title>
+    <introduction>
+      <p>
+        On the last page, we found both solution sets. Give a geometric description of each one.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>The homogeneous case: <m>\vec{x} = x_2\begin{bmatrix} -3 \\ 1 \\ 0 \\ 0 \end{bmatrix} + x_4\begin{bmatrix} -2 \\ 0 \\ -4 \\ 1 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          This is every linear combination of two vectors, so it is a span:
+          <me>\operatorname{Nul}(A) = \operatorname{span}\left\{ \begin{bmatrix} -3 \\ 1 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} -2 \\ 0 \\ -4 \\ 1 \end{bmatrix} \right\}</me>
+          The two vectors are linearly independent, so it is <alert>a plane through the origin living in <m>\R^4</m></alert>. It is a subspace, and all subspaces go through the origin.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>The non-homogeneous case: <m>\vec{x} = \begin{bmatrix} 1 \\ 0 \\ 6 \\ 0 \end{bmatrix} + x_2\begin{bmatrix} -3 \\ 1 \\ 0 \\ 0 \end{bmatrix} + x_4\begin{bmatrix} -2 \\ 0 \\ -4 \\ 1 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          The part with <m>x_2</m> and <m>x_4</m> is everything in the null space. Then we add the constant vector to it:
+          <me>\begin{bmatrix} 1 \\ 0 \\ 6 \\ 0 \end{bmatrix} + \operatorname{Nul}(A)</me>
+          You can think of this vector as shifting the original plane over. So it is <alert>a plane through the point <m>(1, 0, 6, 0)</m> living in <m>\R^4</m></alert>. It does not go through the origin, so it is <em>not</em> a subspace!
+        </p></solution>
+    </task>
+  </example>
+
+  <theorem xml:id="thm-solution-set-translation">
+    <title>Solution Set to <m>A\vec{x} = \vec{b}</m></title>
+    <statement><p>
+        Suppose <m>A</m> is an <m>m \times n</m> matrix, <m>\vec{b}</m> is non-zero, and <m>A\vec{x} = \vec{b}</m> is <alert>consistent</alert>. Let <m>S</m> be the solution set. Then <m>S</m> is <em>not</em> a subspace of <m>\R^n</m>. However, there is a vector
+        <m>\vec{w}</m> so that
+        <me>S = \operatorname{Nul}(A) + \vec{w}.</me>
+        That is, <m>S</m> is a <term>translation</term> of the solution set to <m>A\vec{x} = \vec{0}</m>.
+      </p></statement>
+  </theorem>
+
+  <p>
+    Why do we need the system to be consistent? If it's not, then there are no solutions in <m>S</m>, so there's nothing to describe!
+  </p>
+
+  <p>
+    Here is how to visualize it when the null space is a plane in <m>\R^3</m>. On the left, the plane goes through the origin, so it could be the null space of some matrix. On the right, the same plane is shifted over by <m>\vec{w}</m>.
+  </p>
+
+  <image source="solution-set-translation" width="95%">
+      <shortdescription>Two planes in three dimensions that are parallel to each other. The first plane, Nul(A), goes through the origin. The second plane, Nul(A) + w, is the first plane shifted by the vector w, which starts at the origin and ends on the second plane.</shortdescription>
+    </image>
+
+  <p>
+    <alert>Try it!</alert> Here is a smaller example that you can move around. The matrix is <m>A = \begin{bmatrix} 1 \amp -2 \end{bmatrix}</m>, so the null space is the line <m>x_1 - 2x_2 = 0</m>. Drag <m>\vec{w}</m>, or type in its entries, and watch the solution set move. What stays the same? What
+    happens when you bring <m>\vec{w}</m> back to the origin?
+  </p>
+
+  <interactive xml:id="interactive-translation" iframe="interactive-translation.html" width="100%" aspect="3:4">
+    <shortdescription>Graph of the null space, a line through the origin, and the solution set, which is that line shifted by a vector w. Controls change w, and text below the graph describes the solution set.</shortdescription>
+  </interactive>
+
+  <p>
+    Of course, solution sets can have different dimensions. They're not always planes! You could have a <m>4</m>-dimensional solution set living in <m>\R^6</m>. We just draw planes in <m>\R^3</m> because they give us a nice picture.
+  </p>
+
+  <remark xml:id="rem-unique-solutions">
+    <title>What if the Null Space is Just a Point?</title>
+    <p>
+      If <m>\operatorname{Nul}(A) = \{\vec{0}\}</m>, then <m>S = \{\vec{0}\} + \vec{w}</m>, which is just the one vector <m>\vec{w}</m>. So if <m>A\vec{x} = \vec{b}</m> is consistent, the solution is <alert>unique</alert>!!
+    </p>
+  </remark>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-geometry-solutions">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>The solution set to <m>A\vec{x} = \vec{0}</m> is the null space. It goes through the origin, and it is a subspace.</p></li>
+        <li><p>If <m>A\vec{x} = \vec{b}</m> is consistent, its solution set is the null space shifted over by a vector <m>\vec{w}</m>. If <m>\vec{b} \neq \vec{0}</m>, it misses the origin, so it is not a subspace.</p></li>
+        <li><p>The two solution sets have the same dimension, and they are parallel to each other.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-geometry-solutions" iframe="question-form.html?page=The+Geometry+of+Solution+Sets" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

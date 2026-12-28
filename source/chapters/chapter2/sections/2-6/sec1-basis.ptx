@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-basis">
+  <title>Basis for Subspaces</title>
+
+  <p>
+    We want to get rid of redundant vectors when we take a span. A <em>basis</em> is a set of linearly independent vectors that spans a subspace. Basically, it doesn't
+    contain any redundant vectors! In this video, we see what a basis is, and a way to always find one.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-basis">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="WKpp2n_CHcU" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <paragraphs>
+    <title>Can we get rid of redundant vectors?</title>
+    <p>
+      Let's recall an example. The vector <m>\begin{bmatrix} 4 \\ 2 \\ 1 \end{bmatrix}</m> is in the span of two other vectors, because
+      <me>\begin{bmatrix} 4 \\ 2 \\ 1 \end{bmatrix} = 2\begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} + \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix}.</me>
+      So <m>\begin{bmatrix} 4 \\ 2 \\ 1 \end{bmatrix}</m> is redundant, and it does not add to the span:
+      <me>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ 2 \\ 1 \end{bmatrix} \right\} = \operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix} \right\}</me>
+      Even though we started with three vectors, the span is only a plane in <m>\R^3</m>. The two vectors that are left are linearly independent, and a plane is
+      <m>2</m>-dimensional.
+    </p>
+  </paragraphs>
+
+  <p>
+    In general, if <m>\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m> is a linearly independent set, then the <term>dimension</term> of
+    <m>\operatorname{span}\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m> is equal to <m>p</m>. Removing any of the vectors makes the span smaller! For example, if you remove one of the two
+    vectors above, the span becomes a line.
+  </p>
+
+  <p>
+    <alert>Our goal:</alert> If <m>\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m> is linearly <em>dependent</em>, can we figure out how to remove redundant vectors, so that the span
+    stays the same and the set is linearly independent?
+  </p>
+
+  <definition xml:id="def-basis">
+    <title>Basis</title>
+    <statement><p>
+        If <m>\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m> is a linearly independent set, then we call <m>\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m> a <term>basis</term> for
+        <m>\operatorname{span}\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m>.
+      </p></statement>
+  </definition>
+
+  <p>
+    So in the example we just discussed, <m>\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix} \right\}</m> is a basis for <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ 2 \\ 1 \end{bmatrix} \right\}</m>.
+  </p>
+
+  <example xml:id="ex-basis-exploration">
+    <title>Exploration: Finding a Basis</title>
+    <introduction>
+      <p>
+        Can we find a basis for the span of these vectors? That is, can we remove all of the redundant vectors?
+        <me>\vec{v}_1 = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}, \quad \vec{v}_2 = \begin{bmatrix} 3 \\ 3 \\ 4 \end{bmatrix}, \quad \vec{v}_3 = \begin{bmatrix} 2 \\ 1 \\ 3 \end{bmatrix}, \quad \vec{v}_4 = \begin{bmatrix} -1 \\ 1 \\ -2 \end{bmatrix}</me>
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Write the vector equation</title>
+      <statement><p>What does it mean for these vectors to be linearly dependent?</p></statement>
+      <solution><p>
+          It means that there are nonzero solutions to
+          <me>c_1\begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix} + c_2\begin{bmatrix} 3 \\ 3 \\ 4 \end{bmatrix} + c_3\begin{bmatrix} 2 \\ 1 \\ 3 \end{bmatrix} + c_4\begin{bmatrix} -1 \\ 1 \\ -2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}.</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Solve it</title>
+      <statement><p>Put the vectors into an augmented matrix, and get it into reduced echelon form.</p></statement>
+      <solution><p>
+          The columns go with <m>c_1, c_2, c_3, c_4</m>:
+          <me>\left[\begin{array}{rrrr|r} 1 \amp 3 \amp 2 \amp -1 \amp 0 \\ 2 \amp 3 \amp 1 \amp 1 \amp 0 \\ 1 \amp 4 \amp 3 \amp -2 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m> and <m>\Ro{3} \to \Ro{3} - \Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rrrr|r} 1 \amp 3 \amp 2 \amp -1 \amp 0 \\ 0 \amp -3 \amp -3 \amp 3 \amp 0 \\ 0 \amp 1 \amp 1 \amp -1 \amp 0 \end{array}\right]</me>
+          Using <m>-\tfrac{1}{3}\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrrr|r} 1 \amp 3 \amp 2 \amp -1 \amp 0 \\ 0 \amp 1 \amp 1 \amp -1 \amp 0 \\ 0 \amp 1 \amp 1 \amp -1 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{3} \to \Ro{3} - \Ro{2}</m> and <m>\Ro{1} \to \Ro{1} - 3\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrrr|r} \boxed{1} \amp 0 \amp -1 \amp 2 \amp 0 \\ 0 \amp \boxed{1} \amp 1 \amp -1 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \end{array}\right]</me>
+          There are pivots in columns 1 and 2, so <m>c_3</m> and <m>c_4</m> are free. Solving for the basic variables, we get <m>c_1 = c_3 - 2c_4</m> and
+          <m>c_2 = -c_3 + c_4</m>. The general solution is <m>(c_3 - 2c_4,\; -c_3 + c_4,\; c_3,\; c_4)</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Ignore the fourth vector</title>
+      <statement><p>Setting <m>c_4 = 0</m> is the same as ignoring <m>\vec{v}_4</m>. What happens if we do that?</p></statement>
+      <solution><p>
+          The general solution becomes <m>(c_3,\; -c_3,\; c_3,\; 0)</m>, so
+          <me>c_3\begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix} - c_3\begin{bmatrix} 3 \\ 3 \\ 4 \end{bmatrix} + c_3\begin{bmatrix} 2 \\ 1 \\ 3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}.</me>
+          We can still make <m>c_3</m> anything, so there are still nonzero solutions! That means <m>\{\vec{v}_1, \vec{v}_2, \vec{v}_3\}</m> is still linearly dependent. We're not done yet.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 4: Ignore the third vector</title>
+      <statement><p>Now set <m>c_3 = 0</m> too, so we ignore <m>\vec{v}_3</m> and <m>\vec{v}_4</m>.</p></statement>
+      <solution><p>
+          Now <m>c_1 = 0</m> and <m>c_2 = 0</m>, so the only solution is the trivial one. That means <m>\{\vec{v}_1, \vec{v}_2\}</m> is linearly independent! It's also a pretty easy check
+          that removing <m>\vec{v}_3</m> and <m>\vec{v}_4</m> does not make the span smaller. So <m>\{\vec{v}_1, \vec{v}_2\}</m> is a <alert>basis</alert>!
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 5: Check that the span stays the same</title>
+      <statement><p>Why didn't removing <m>\vec{v}_3</m> and <m>\vec{v}_4</m> make the span smaller?</p></statement>
+      <solution><p>
+          We can use the general solution. If <m>c_3 = 1</m> and <m>c_4 = 0</m>, we get <m>\vec{v}_1 - \vec{v}_2 + \vec{v}_3 = \vec{0}</m>, so <m>\vec{v}_3 = -\vec{v}_1 + \vec{v}_2</m>. If <m>c_3 = 0</m> and
+          <m>c_4 = 1</m>, we get <m>-2\vec{v}_1 + \vec{v}_2 + \vec{v}_4 = \vec{0}</m>, so <m>\vec{v}_4 = 2\vec{v}_1 - \vec{v}_2</m>. Both of them are already in <m>\operatorname{span}\{\vec{v}_1, \vec{v}_2\}</m>, so they are redundant.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    What was really going on here? Look back at the matrix. Columns 3 and 4 did not have pivots, and those are exactly the vectors we removed! This always works.
+  </p>
+
+  <theorem xml:id="thm-find-basis">
+    <title>Finding a Basis</title>
+    <statement><p>
+        To find a basis for <m>\operatorname{span}\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m>, consider the matrix
+        <me>A = \begin{bmatrix} \vec{v}_1 \amp \vec{v}_2 \amp \cdots \amp \vec{v}_p \end{bmatrix}.</me>
+        The vectors corresponding to <alert>pivot columns</alert> form a basis for <m>\operatorname{span}\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m>. The pivot-free columns are redundant.
+      </p></statement>
+  </theorem>
+
+  <warning xml:id="warn-original-columns">
+    <title>Use the Original Vectors!!</title>
+    <p>
+      Putting the matrix in echelon form helps to identify the pivot columns, but row operations change the span of the columns. You must use the column vectors in the
+      <em>original</em> matrix, before any row operations were done.
+    </p>
+    <p>
+      In our example, the pivots were in columns 1 and 2. So we go back to the original matrix, and the basis is <m>\left\{ \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}, \begin{bmatrix} 3 \\ 3 \\ 4 \end{bmatrix} \right\}</m>. If we took the first two columns
+      of the <em>reduced</em> matrix instead, we would get <m>\left\{ \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} \right\}</m>, which is <em>not</em> a basis for our span. It gives us a completely different plane!
+    </p>
+  </warning>
+
+  <p>
+    It's also good to note that a basis is not unique. This is just one way of finding a basis!
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-basis">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>A basis is a set of linearly independent vectors that spans a subspace. It has no redundant vectors!</p></li>
+        <li><p>To find a basis, put the vectors into the columns of a matrix, get it into echelon form, and find the pivot columns.</p></li>
+        <li><p>The pivot columns tell you <em>which</em> vectors to use, but you must take them from the original set!!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-basis" iframe="question-form.html?page=Basis+for+Subspaces" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

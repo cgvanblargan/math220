@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-transition-matrix">
+  <title>Setting Up a Population Transition Matrix</title>
+
+  <p>
+    We now have a systematic way of setting up the population transition matrix. This time, we go directly into building the matrix, using an example with the spread of
+    disease called the SIR model.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-transition-matrix">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="Obs9OgkbpX0" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-sir">
+    <title>The SIR Model</title>
+    <introduction>
+      <p>
+        During an epidemic, the population is classified as <alert>S</alert>usceptible, <alert>I</alert>nfected, or <alert>R</alert>ecovered. For a particular strain of the flu, it is found
+        that over each one-week period:
+        <ul><li><p><m>5\%</m> of the susceptible population becomes infected with the flu, and the rest remain susceptible.</p></li><li><p><m>40\%</m> of the infected population recovers, and the rest remain infected.</p></li><li><p><m>15\%</m> of the recovered population becomes susceptible, and the rest remain recovered.</p></li></ul>
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Label the matrix</title>
+      <statement><p>Pick an order for the states, and label the columns and rows.</p></statement>
+      <solution><p>
+          Let's use S, then I, then R. The rows need to be in the same order as the columns:
+          <me>\begin{array}{c|rrr}  \amp S \amp I \amp R \\ \hline S \amp ? \amp ? \amp ? \\ I \amp ? \amp ? \amp ? \\ R \amp ? \amp ? \amp ? \end{array}</me>
+          The entry in column <m>j</m> and row <m>i</m>, which is <m>a_{ij}</m>, is the proportion of the population that moves <em>from</em> state <m>j</m> <em>to</em> state <m>i</m> over one time period.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Fill in the S column</title>
+      <statement><p>What happens to the susceptible population?</p></statement>
+      <solution><p>
+          Look at the first bullet point.
+          <ul>
+            <li><p>S to S: the rest remain susceptible, which is <m>95\%</m>. We write <m>0.95</m>.</p></li>
+            <li><p>S to I: <m>5\%</m> becomes infected. We write <m>0.05</m>.</p></li>
+            <li><p>S to R: none of them recover the next week, so we write <m>0</m>.</p></li>
+          </ul>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Fill in the I column</title>
+      <statement><p>What happens to the infected population?</p></statement>
+      <solution><p>
+          Look at the second bullet point.
+          <ul>
+            <li><p>I to S: nobody becomes susceptible right after being infected, so we write <m>0</m>.</p></li>
+            <li><p>I to I: the rest remain infected, which is <m>60\%</m>. We write <m>0.6</m>.</p></li>
+            <li><p>I to R: <m>40\%</m> recovers. We write <m>0.4</m>.</p></li>
+          </ul>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 4: Fill in the R column</title>
+      <statement><p>Try the last column on your own! What happens to the recovered population?</p></statement>
+      <solution><p>
+          <m>15\%</m> becomes susceptible, none become infected, and the rest (<m>85\%</m>) remain recovered. So the full matrix is
+          <me>\begin{array}{c|rrr}  \amp S \amp I \amp R \\ \hline S \amp 0.95 \amp 0 \amp 0.15 \\ I \amp 0.05 \amp 0.6 \amp 0 \\ R \amp 0 \amp 0.4 \amp 0.85 \end{array}</me>
+          <me>A = \begin{bmatrix} 0.95 \amp 0 \amp 0.15 \\ 0.05 \amp 0.6 \amp 0 \\ 0 \amp 0.4 \amp 0.85 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <remark xml:id="rem-columns-add-to-one">
+    <title>A Quick Way to Check Your Matrix</title>
+    <p>
+      In this example, each column adds up to <m>1</m>. That's because everyone in each group has to go <em>somewhere</em>, and nobody new shows up. If your column doesn't
+      add up to <m>1</m>, check it again!
+    </p>
+    <p>
+      But be careful. This does not work when there are births or deaths, like with the caterpillars and butterflies.
+    </p>
+  </remark>
+
+  <example xml:id="ex-sir-campus">
+    <title>The Flu on Campus</title>
+    <introduction>
+      <p>
+        A college campus houses <m>1{,}001</m> students. After Thanksgiving break, one student returns to campus infected with the flu. At this time, everyone else on campus is
+        considered susceptible to the flu. Use the matrix <m>A</m> from the last example.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find an initial vector <m>\vec{x}_0</m> for the student population.</p></statement>
+      <solution><p>
+          Use the same order as the matrix: S, then I, then R.
+          <me>\begin{aligned} \vec{x}_0 \amp = \begin{bmatrix} \text{initial S} \\ \text{initial I} \\ \text{initial R} \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 1000 \\ 1 \\ 0 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Use a difference equation to determine how many students are infected with the flu <m>1</m> week after their return from break.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \vec{x}_1 \amp = A\vec{x}_0 \\[6pt] \amp = \begin{bmatrix} 0.95 \amp 0 \amp 0.15 \\ 0.05 \amp 0.6 \amp 0 \\ 0 \amp 0.4 \amp 0.85 \end{bmatrix}\begin{bmatrix} 1000 \\ 1 \\ 0 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 950 \\ 50.6 \\ 0.4 \end{bmatrix} \end{aligned}</me>
+          The infected population is the second component, <m>50.6</m>. So about <alert><m>51</m> students</alert> are infected after one week.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Use a computer algebra system (like Wolfram Alpha) to determine how many students are infected <m>2</m> weeks after break.</p></statement>
+      <solution><p>
+          The matrix stays the same, and now we use <m>\vec{x}_1</m>:
+          <me>\begin{aligned} \vec{x}_2 \amp = A\vec{x}_1 \\[6pt] \amp = \begin{bmatrix} 0.95 \amp 0 \amp 0.15 \\ 0.05 \amp 0.6 \amp 0 \\ 0 \amp 0.4 \amp 0.85 \end{bmatrix}\begin{bmatrix} 950 \\ 50.6 \\ 0.4 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 902.56 \\ 77.86 \\ 20.58 \end{bmatrix} \end{aligned}</me>
+          About <alert><m>78</m> students</alert> are infected two weeks after break.
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-transition-matrix">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Pick an order for the groups. Use the same order for the columns, the rows, and the vectors.</p></li>
+        <li><p>Fill in one column at a time. The column is where they start, and the rows are where they go.</p></li>
+        <li><p>Watch for the word <q>rest</q>! You usually have to figure out that number yourself.</p></li>
+        <li><p>Then use <m>\vec{x}_1 = A\vec{x}_0</m>, <m>\vec{x}_2 = A\vec{x}_1</m>, and so on.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-transition-matrix" iframe="question-form.html?page=Setting+Up+a+Population+Transition+Matrix" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

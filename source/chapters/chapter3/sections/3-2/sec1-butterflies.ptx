@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-butterflies">
+  <title>A Linear Population Model</title>
+
+  <p>
+    We see a fun application of the matrix-vector product! In this example, there are two sub-populations (caterpillars and butterflies) that change every month. After this, we
+    will learn a more systematic way of setting these up.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-butterflies">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="nJZbDLkWCN4" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-butterflies">
+    <title>Caterpillars and Butterflies</title>
+    <introduction>
+      <p>
+        In the Amazon rainforest, each month:
+        <ul><li><p><m>5\%</m> of caterpillars survive and mature into butterflies.</p></li><li><p>Each butterfly lays <m>500</m> eggs that hatch and become caterpillars.</p></li><li><p><m>40\%</m> of butterflies survive (and stay butterflies).</p></li><li><p>Caterpillars do not lay eggs.</p></li></ul>
+        Suppose we start with <m>x_1</m> caterpillars and <m>x_2</m> butterflies.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Caterpillars after one month</title>
+      <statement><p>Write an equation for <m>b_1</m>, the number of caterpillars after 1 month. How many come from the previous caterpillars? How many come from the previous butterflies?</p></statement>
+      <solution><p><ul>
+          <li><p><em>From caterpillars:</em> none! Caterpillars do not lay eggs. They either die or become butterflies.</p></li>
+          <li><p><em>From butterflies:</em> each one lays <m>500</m> eggs that become caterpillars, so we get <m>500x_2</m>.</p></li>
+        </ul> So <m>b_1 = 0x_1 + 500x_2</m>.</p></solution>
+    </task>
+    <task>
+      <title>Step 2: Butterflies after one month</title>
+      <statement><p>Write an equation for <m>b_2</m>, the number of butterflies after 1 month.</p></statement>
+      <solution><p><ul>
+          <li><p><em>From caterpillars:</em> <m>5\%</m> of them become butterflies, so we get <m>0.05x_1</m>.</p></li>
+          <li><p><em>From butterflies:</em> <m>40\%</m> of them survive and stay butterflies, so we get <m>0.4x_2</m>.</p></li>
+        </ul> So <m>b_2 = 0.05x_1 + 0.4x_2</m>.</p></solution>
+    </task>
+    <task>
+      <title>Step 3: Write the matrix equation</title>
+      <statement><p>Find the matrix equation that corresponds to your linear system.</p></statement>
+      <solution><p>
+          This is a good review! We have <m>A\vec{x} = \vec{b}</m>, where <m>A</m> is the coefficient matrix:
+          <me>\begin{bmatrix} 0 \amp 500 \\ 0.05 \amp 0.4 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} b_1 \\ b_2 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 4: One month later</title>
+      <statement><p>Initially, there are <m>200</m> caterpillars and <m>100</m> butterflies. Find the number of each one month later.</p></statement>
+      <solution><p>
+          Plug in <m>x_1 = 200</m> and <m>x_2 = 100</m>:
+          <me>\begin{aligned} \begin{bmatrix} b_1 \\ b_2 \end{bmatrix} \amp = \begin{bmatrix} 0 \amp 500 \\ 0.05 \amp 0.4 \end{bmatrix}\begin{bmatrix} 200 \\ 100 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 0(200) + 500(100) \\ 0.05(200) + 0.4(100) \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 50{,}000 \\ 50 \end{bmatrix} \end{aligned}</me>
+          One month later, there are <alert><m>50{,}000</m> caterpillars and <m>50</m> butterflies</alert>. That's a lot of caterpillars!!
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 5: Two months later</title>
+      <statement><p>Suppose the trend continues. How many caterpillars and butterflies are there after two months?</p></statement>
+      <solution><p>
+          The matrix stays the same. All that changes is what we start with, which is now the number of each after one month:
+          <me>\begin{aligned} \begin{bmatrix} b_1 \\ b_2 \end{bmatrix} \amp = \begin{bmatrix} 0 \amp 500 \\ 0.05 \amp 0.4 \end{bmatrix}\begin{bmatrix} 50{,}000 \\ 50 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 0(50{,}000) + 500(50) \\ 0.05(50{,}000) + 0.4(50) \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 25{,}000 \\ 2{,}520 \end{bmatrix} \end{aligned}</me>
+          After two months, there are <alert><m>25{,}000</m> caterpillars and <m>2{,}520</m> butterflies</alert>.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    What's nice about this model is that the matrix <m>A</m> stays the same the entire time! We just keep multiplying by <m>A</m>, using the vector from the month before. If we did it
+    again with the two-month vector, we would find out what happens after three months, and so on.
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-butterflies">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>To find each new amount, ask how many come from each of the previous groups.</p></li>
+        <li><p>These equations are linear, so we can write them as <m>A\vec{x} = \vec{b}</m>.</p></li>
+        <li><p>To go forward one more month, multiply the newest vector by the same matrix <m>A</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-butterflies" iframe="question-form.html?page=A+Linear+Population+Model" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

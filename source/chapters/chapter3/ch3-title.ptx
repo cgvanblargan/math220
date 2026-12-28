@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-matrix-equations" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Matrix Equations</title>
+
+  <introduction>
+    <p>
+      In this chapter, we learn how to multiply a matrix by a vector, and we use it to write a linear system as one short equation, <m>A\vec{x} = \vec{b}</m>. This leads to some fun applications! Then we use it to understand solution sets much better
+      than we did in Chapter 1.
+    </p>
+  </introduction>
+
+  <!-- Week 3 -->
+  <xi:include href="./sections/sec-3-1.ptx" />
+  <xi:include href="./sections/sec-3-2.ptx" />
+  <xi:include href="./sections/practice-3.ptx" />
+  <xi:include href="./sections/homework-3.ptx" />
+
+  <!-- Week 4 -->
+  <xi:include href="./sections/sec-3-5.ptx" />
+  <xi:include href="./sections/sec-3-6.ptx" />
+  <xi:include href="./sections/sec-3-7.ptx" />
+  <xi:include href="./sections/practice-4.ptx" />
+  <xi:include href="./sections/homework-4.ptx" />
+</chapter>

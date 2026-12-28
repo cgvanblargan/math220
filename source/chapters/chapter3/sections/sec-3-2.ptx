@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-3-2" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Population Models</title>
+
+  <introduction>
+    <p>
+      We see a fun application of the matrix-vector product: predicting how populations change over time. We will understand this even better much later in the course!
+    </p>
+  </introduction>
+
+  <xi:include href="./3-2/sec1-butterflies.ptx"/>
+  <xi:include href="./3-2/sec2-difference-equations.ptx"/>
+  <xi:include href="./3-2/sec3-transition-matrix.ptx"/>
+</section>

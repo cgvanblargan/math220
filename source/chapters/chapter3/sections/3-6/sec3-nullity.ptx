@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-nullity">
+  <title>Nullity and the Rank-Nullity Theorem</title>
+
+  <p>
+    The nullity is just the dimension of the null space, which is the number of free variables. We also learn one of the most fundamental linear algebra theorems, the rank-nullity theorem! If you know the rank,
+    then you know the nullity, and vice versa.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-nullity">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="Q3ZIThoiNiY" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    On the last page, we solved <m>A\vec{x} = \vec{0}</m> with <m>2</m> free variables, and the null space was the span of <m>2</m> vectors:
+    <me>\operatorname{Nul}(A) = \operatorname{span}\left\{ \begin{bmatrix} -5 \\ -2 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 3 \\ 1 \\ 0 \\ 1 \end{bmatrix} \right\}</me>
+    That's not a coincidence, because each vector came from one of the free variables. But for the dimension to be <m>2</m>, the vectors also have to be linearly independent.
+  </p>
+
+  <example xml:id="ex-null-vectors-independent">
+    <title>Why are They Linearly Independent?</title>
+    <statement>
+      <p>
+        Look at the third and fourth components of these vectors. They go with the free variables, <m>x_3</m> and <m>x_4</m>:
+        <me>\begin{bmatrix} -5 \\ -2 \\ \boxed{1} \\ 0 \end{bmatrix}, \quad \begin{bmatrix} 3 \\ 1 \\ 0 \\ \boxed{1} \end{bmatrix}</me>
+        Why do these components automatically make the vectors linearly independent? This is a really good exercise to think through!
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Suppose
+        <me>c_1\begin{bmatrix} -5 \\ -2 \\ 1 \\ 0 \end{bmatrix} + c_2\begin{bmatrix} 3 \\ 1 \\ 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \\ 0 \end{bmatrix}.</me>
+        The third component says <m>1c_1 + 0c_2 = 0</m>, so <m>c_1 = 0</m>. The fourth component says <m>0c_1 + 1c_2 = 0</m>, so <m>c_2 = 0</m>. The only solution is the trivial one, so the vectors are linearly
+        independent!
+      </p>
+      <p>
+        This will always happen, even with more vectors. Each vector has a <m>1</m> in the spot for its own free variable, and all of the other vectors have a <m>0</m> there.
+      </p>
+    </solution>
+  </example>
+
+  <fact xml:id="fact-dimension-null-space">
+    <title>Dimension of the Solution Set</title>
+    <statement><p>
+        When solving <m>A\vec{x} = \vec{0}</m>, the number of free variables is the dimension of the solution set.
+      </p></statement>
+  </fact>
+
+  <p>
+    Let's compare the two dimensions we've talked about:<ul><li><p><em>The dimension of the column space of <m>A</m></em> is the number of linearly independent columns, which is the number of <alert>pivot columns</alert>.</p></li><li><p><em>The dimension of the solution set to <m>A\vec{x} = \vec{0}</m></em> is the number of free variables, which is the number of <alert>pivot-free columns</alert>.</p></li></ul>
+    We already have a name for the first one. Let's name the second one too!
+  </p>
+
+  <definition xml:id="def-nullity">
+    <title>Rank and Nullity</title>
+    <statement><p><ul><li><p>The <term>rank</term> of <m>A</m> is the dimension of the column space of <m>A</m>.</p></li><li><p>The <term>nullity</term> of <m>A</m> is the dimension of the null space of <m>A</m>.</p></li></ul></p></statement>
+  </definition>
+
+  <example xml:id="ex-rank-nullity">
+    <title>Finding the Rank and Nullity</title>
+    <statement>
+      <p>
+        Find the rank and nullity of <m>A = \begin{bmatrix} 1 \amp -2 \amp 1 \amp -1 \\ 2 \amp -3 \amp 4 \amp -3 \\ 3 \amp -5 \amp 5 \amp -4 \\ -1 \amp 1 \amp -3 \amp 2 \end{bmatrix}</m>. An echelon form of <m>A</m> is <m>\begin{bmatrix} \boxed{1} \amp -2 \amp 1 \amp -1 \\ 0 \amp \boxed{1} \amp 2 \amp -1 \\ 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \end{bmatrix}</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ul>
+          <li><p>There are <m>2</m> pivot columns (columns 1 and 2), so the rank is <m>2</m>.</p></li>
+          <li><p>There are <m>2</m> pivot-free columns (columns 3 and 4), so the nullity is <m>2</m>.</p></li>
+        </ul>
+        It's just a coincidence that they're both <m>2</m>!
+      </p>
+    </solution>
+  </example>
+
+  <p>
+    Now we can make a really big observation. What do you get if you add the rank and the nullity?
+    <me>\begin{aligned} \amp \operatorname{rank}(A) + \operatorname{nullity}(A) \\ \amp = (\text{pivot columns}) + (\text{pivot-free columns}) \\ \amp = \text{number of columns} \end{aligned}</me>
+    A column either has a pivot or it doesn't, so together that's all of the columns! It seems kind of obvious when we say it this way, but it took a lot of work to get here.
+  </p>
+
+  <theorem xml:id="thm-rank-nullity">
+    <title>The Rank-Nullity Theorem</title>
+    <statement><p>
+        Suppose <m>A</m> is an <m>m \times n</m> matrix. Then
+        <me>\operatorname{rank}(A) + \operatorname{nullity}(A) = n.</me>
+        Here <m>n</m> is the number of <alert>columns</alert> of <m>A</m>.
+      </p></statement>
+  </theorem>
+
+  <example xml:id="ex-rank-nullity-combinations">
+    <title>Possible Ranks and Nullities</title>
+    <introduction>
+      <p>
+        Suppose <m>A</m> is a <m>5 \times 4</m> matrix. What are the possible combinations of rank and nullity of <m>A</m>?
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Use the theorem</title>
+      <statement><p>What does the rank-nullity theorem say here?</p></statement>
+      <solution><p>There are <m>4</m> columns, so <m>\operatorname{rank}(A) + \operatorname{nullity}(A) = 4</m>.</p></solution>
+    </task>
+    <task>
+      <title>Step 2: List the combinations</title>
+      <statement><p>List every combination that adds up to <m>4</m>.</p></statement>
+      <solution><table xml:id="table-rank-nullity">
+          <title>Possible combinations for a <m>5 \times 4</m> matrix</title>
+          <tabular halign="center" top="minor" bottom="minor">
+            <row header="yes" bottom="minor"><cell>Rank</cell><cell>Nullity</cell></row>
+            <row><cell><m>0</m></cell><cell><m>4</m></cell></row>
+            <row><cell><m>1</m></cell><cell><m>3</m></cell></row>
+            <row><cell><m>2</m></cell><cell><m>2</m></cell></row>
+            <row><cell><m>3</m></cell><cell><m>1</m></cell></row>
+            <row><cell><m>4</m></cell><cell><m>0</m></cell></row>
+          </tabular>
+        </table>
+        <p>
+          None of these numbers can be negative, so that's all of them.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Think about the smallest one</title>
+      <statement><p>If the rank is <m>0</m>, what does <m>A</m> look like?</p></statement>
+      <solution><p>If the rank is <m>0</m>, then the column space is only the zero vector. So every column of <m>A</m> is the zero vector, which means <m>A</m> is all zeros!</p></solution>
+    </task>
+  </example>
+
+  <warning xml:id="warn-rank-rows">
+    <title>Don't Forget About the Rows!</title>
+    <p>
+      The rank also can't be bigger than the number of <alert>rows</alert>, because each row has at most one pivot. That didn't come up in this example, because we have <m>5</m> rows and only <m>4</m> columns.
+      But for a <m>2 \times 4</m> matrix, the rank can only be <m>0</m>, <m>1</m>, or <m>2</m>.
+    </p>
+  </warning>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-nullity">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Rank is the number of pivot columns, and nullity is the number of pivot-free columns.</p></li>
+        <li><p>Rank plus nullity is the number of columns. So if you know one, you know the other!</p></li>
+        <li><p>The rank can't be bigger than the number of rows or the number of columns.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-nullity" iframe="question-form.html?page=Nullity+and+the+Rank-Nullity+Theorem" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

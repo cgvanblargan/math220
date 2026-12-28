@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-3-7" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Non-Homogeneous Systems</title>
+
+  <introduction>
+    <p>
+      Now we solve systems where the right side is not the zero vector, and we see how the solution sets are related to the null space.
+    </p>
+  </introduction>
+
+  <xi:include href="./3-7/sec1-non-homogeneous.ptx"/>
+  <xi:include href="./3-7/sec2-geometry.ptx"/>
+</section>

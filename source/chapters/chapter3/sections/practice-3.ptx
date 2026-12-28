@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-3">
+  <title>Practice Problems 3</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-3-basis">
+    <title>Finding a Basis</title>
+    <introduction>
+      <p>
+        Suppose <m>W</m> is a subspace of <m>\R^4</m> so that
+        <me>W = \operatorname{span}\left\{ \begin{bmatrix} 1 \\ 2 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 3 \\ 2 \\ -4 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 3 \\ 3 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 0 \\ 0 \end{bmatrix} \right\}.</me>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find a basis for <m>W</m>.</p></statement>
+      <solution><p>
+          Put the vectors in the columns of a matrix, and get it into echelon form:
+          <me>\begin{bmatrix} 1 \amp 3 \amp 0 \amp 0 \amp 0 \\ 2 \amp 2 \amp 3 \amp 0 \amp 0 \\ 0 \amp -4 \amp 3 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \amp 0 \end{bmatrix}</me>
+          Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 3 \amp 0 \amp 0 \amp 0 \\ 0 \amp -4 \amp 3 \amp 0 \amp 0 \\ 0 \amp -4 \amp 3 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \amp 0 \end{bmatrix}</me>
+          Using <m>\Ro{3} \to \Ro{3} - \Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 3 \amp 0 \amp 0 \amp 0 \\ 0 \amp -4 \amp 3 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \amp 0 \end{bmatrix}</me>
+          Using <m>\Ro{3} \leftrightarrow \Ro{4}</m>, we get echelon form:
+          <me>\leadsto \begin{bmatrix} \boxed{1} \amp 3 \amp 0 \amp 0 \amp 0 \\ 0 \amp \boxed{-4} \amp 3 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp \boxed{1} \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \end{bmatrix}</me>
+          The pivots are in columns 1, 2, and 4. Use the <em>original</em> columns!!
+          <me>\text{basis} = \left\{ \begin{bmatrix} 1 \\ 2 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 3 \\ 2 \\ -4 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 0 \\ 1 \end{bmatrix} \right\}</me>
+          Remember, row operations change the span, but they don't change <em>where</em> the pivot columns are.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Give a geometric description of <m>W</m>.</p></statement>
+      <solution><p>There are <m>3</m> vectors in the basis, and the vectors have <m>4</m> components. So <m>W</m> is a <m>3</m>-dimensional space living in <m>\R^4</m>.</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-3-product">
+    <title>The Same Product, Two Ways</title>
+    <introduction>
+      <p>
+        Compute <m>\begin{bmatrix} 1 \amp 4 \\ 2 \amp 5 \\ 3 \amp 6 \end{bmatrix}\begin{bmatrix} 7 \\ 8 \end{bmatrix}</m> in two ways.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Use dot products.</p></statement>
+      <solution><p>
+          The matrix is <m>3 \times 2</m> and the vector is <m>2 \times 1</m>, so it is defined, and the answer is in <m>\R^3</m>:
+          <me>\begin{bmatrix} 1 \cdot 7 + 4 \cdot 8 \\ 2 \cdot 7 + 5 \cdot 8 \\ 3 \cdot 7 + 6 \cdot 8 \end{bmatrix} = \begin{bmatrix} 39 \\ 54 \\ 69 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Write it as a linear combination of the columns.</p></statement>
+      <solution><p>
+          The weights come from the vector:
+          <me>\begin{aligned} 7\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} + 8\begin{bmatrix} 4 \\ 5 \\ 6 \end{bmatrix} \amp = \begin{bmatrix} 7 \\ 14 \\ 21 \end{bmatrix} + \begin{bmatrix} 32 \\ 40 \\ 48 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 39 \\ 54 \\ 69 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-3-equations">
+    <title>Vector Equation and Matrix Equation</title>
+    <statement>
+      <p>
+        Consider the linear system
+        <me>\begin{aligned} 2x_1 - x_2 + x_3 \amp = 0 \\ x_1 + x_2 + x_3 \amp = 1. \end{aligned}</me>
+        Write the corresponding vector equation and matrix equation.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        The vector equation is
+        <me>x_1\begin{bmatrix} 2 \\ 1 \end{bmatrix} + x_2\begin{bmatrix} -1 \\ 1 \end{bmatrix} + x_3\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}.</me>
+        The matrix equation <m>A\vec{x} = \vec{b}</m> is
+        <me>\begin{bmatrix} 2 \amp -1 \amp 1 \\ 1 \amp 1 \amp 1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}.</me>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="prac-3-which-b">
+    <title>When is It Consistent?</title>
+    <statement>
+      <p>
+        Let <m>A = \begin{bmatrix} 1 \amp 2 \\ -3 \amp -6 \end{bmatrix}</m> and <m>\vec{b} = \begin{bmatrix} b_1 \\ b_2 \end{bmatrix}</m>. Describe all <m>\vec{b}</m> for which <m>A\vec{x} = \vec{b}</m> has a solution.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        We leave <m>b_1</m> and <m>b_2</m> as letters. The augmented matrix is
+        <me>\left[\begin{array}{rr|r} 1 \amp 2 \amp b_1 \\ -3 \amp -6 \amp b_2 \end{array}\right].</me>
+        Using <m>\Ro{2} \to \Ro{2} + 3\Ro{1}</m>:
+        <me>\leadsto \left[\begin{array}{rr|c} \boxed{1} \amp 2 \amp b_1 \\ 0 \amp 0 \amp b_2 + 3b_1 \end{array}\right]</me>
+        The last row is all zeros before the bar. So the system is consistent only when <m>3b_1 + b_2 = 0</m>. For example, <m>\vec{b} = \begin{bmatrix} 1 \\ -3 \end{bmatrix}</m> works, but
+        <m>\vec{b} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}</m> does not!
+      </p>
+      <p>
+        Here is another way to see it. The product <m>A\vec{x}</m> is a linear combination of the columns, and both columns are on the same line. So <m>\vec{b}</m> has to be on that line
+        too, which means it is a multiple of <m>\begin{bmatrix} 1 \\ -3 \end{bmatrix}</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="prac-3-pivot-every-column">
+    <title>A Pivot in Every Column</title>
+    <introduction>
+      <p>
+        Suppose <m>A</m> is a <m>3 \times 3</m> matrix with a pivot in every column. Fix any vector <m>\vec{b}</m> in <m>\R^3</m>. What can we conclude about the solutions to
+        <m>A\vec{x} = \vec{b}</m>? There are multiple explanations! We will say more about this next week.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Explain it with the augmented matrix.</p></statement>
+      <solution><p>
+          After row operations, the augmented matrix looks like this, where each boxed star is a pivot, and the other stars can be any number:
+          <me>\left[\begin{array}{ccc|c} \boxed{*} \amp * \amp * \amp * \\ 0 \amp \boxed{*} \amp * \amp * \\ 0 \amp 0 \amp \boxed{*} \amp * \end{array}\right]</me>
+          There is no row that is all zeros before the bar, so the system is always <alert>consistent</alert>. There is a pivot in every column before the bar, so there are no free variables, and
+          the solution is <alert>unique</alert>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Explain it with a basis.</p></statement>
+      <solution><p>
+          Let <m>\vec{a}_1, \vec{a}_2, \vec{a}_3</m> be the columns of <m>A</m>. There is a pivot in every column, so they are linearly independent. Three linearly independent vectors in
+          <m>\R^3</m> form a basis for <m>\R^3</m>.
+        </p>
+        <p>
+          The equation <m>A\vec{x} = \vec{b}</m> is the same as <m>x_1\vec{a}_1 + x_2\vec{a}_2 + x_3\vec{a}_3 = \vec{b}</m>. Since we have a basis, every vector <m>\vec{b}</m> can be written this way, and the weights
+          are unique. So the solution always exists, and it is unique!
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-3-gym">
+    <title>A Population Model at the Gym</title>
+    <introduction>
+      <p>
+        A group of physical fitness devotees works out every day.
+        <ul><li><p>Of the people who work out <alert>strenuously</alert> (S) on a given day, <m>40\%</m> will work out strenuously the next day, and <m>60\%</m> will work out moderately.</p></li><li><p>Of those who work out <alert>moderately</alert> (M), <m>50\%</m> will work out strenuously the next day, and <m>50\%</m> will work out lightly.</p></li><li><p>Of those who work out <alert>lightly</alert> (L), <m>30\%</m> will work out strenuously the next day, <m>20\%</m> will work out moderately, and the rest will work out lightly again.</p></li></ul>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Set up a matrix <m>A</m> that describes how the gym's population transitions with time.</p></statement>
+      <solution><p>
+          Use the order S, M, L. Fill in one column at a time. For the L column, the <q>rest</q> is <m>100\% - 30\% - 20\% = 50\%</m>.
+          <me>\begin{array}{c|rrr}  \amp S \amp M \amp L \\ \hline S \amp 0.4 \amp 0.5 \amp 0.3 \\ M \amp 0.6 \amp 0 \amp 0.2 \\ L \amp 0 \amp 0.5 \amp 0.5 \end{array}</me>
+          <me>A = \begin{bmatrix} 0.4 \amp 0.5 \amp 0.3 \\ 0.6 \amp 0 \amp 0.2 \\ 0 \amp 0.5 \amp 0.5 \end{bmatrix}</me>
+          Each column adds up to <m>1</m>, which is a good sign!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Suppose that on Monday, <m>80</m> gym-goers work out strenuously, <m>10</m> moderately, and <m>10</m> lightly. How many people are in each workout level on Tuesday?</p></statement>
+      <solution><p>
+          Use the same order for the vector:
+          <me>\begin{aligned} \begin{bmatrix} 0.4 \amp 0.5 \amp 0.3 \\ 0.6 \amp 0 \amp 0.2 \\ 0 \amp 0.5 \amp 0.5 \end{bmatrix}\begin{bmatrix} 80 \\ 10 \\ 10 \end{bmatrix} \amp = \begin{bmatrix} 32 + 5 + 3 \\ 48 + 0 + 2 \\ 0 + 5 + 5 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 40 \\ 50 \\ 10 \end{bmatrix} \end{aligned}</me>
+          On Tuesday, <m>40</m> people work out strenuously, <m>50</m> moderately, and <m>10</m> lightly.
+        </p></solution>
+    </task>
+  </exercise>
+
+</exercises>

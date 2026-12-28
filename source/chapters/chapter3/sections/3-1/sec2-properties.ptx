@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-product-properties">
+  <title>More Practice and Properties of the Matrix-Vector Product</title>
+
+  <p>
+    We get some more practice with the matrix-vector product here. Try each example <em>before</em> you open the solution! Then we discuss some algebraic properties. Just like
+    with the vector properties, you will probably use them automatically.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-product-properties">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="o8cUsRPGQS0" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-product-practice-1">
+    <title>A Matrix with 2 Rows and 4 Columns</title>
+    <introduction>
+      <p>
+        Compute the product <m>\begin{bmatrix} 5 \amp 1 \amp -8 \amp 4 \\ -2 \amp -7 \amp 3 \amp -5 \end{bmatrix}\begin{bmatrix} 5 \\ -1 \\ 3 \\ -2 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Check the sizes</title>
+      <statement><p>Is the product defined? If it is, where does the answer live?</p></statement>
+      <solution><p>The matrix is <m>2 \times 4</m>, and the vector is <m>4 \times 1</m>. The number of columns in the matrix lines up with the number of components in the vector, so it
+        is defined! The matrix has two rows, so the answer will be a vector in <m>\R^2</m>.</p></solution>
+    </task>
+    <task>
+      <title>Step 2: Compute</title>
+      <statement><p>Take the dot product of each row with the vector.</p></statement>
+      <solution><p>
+          The first component is
+          <me>\begin{aligned} \amp (5)(5) + (1)(-1) + (-8)(3) + (4)(-2) \\[6pt] \amp = 25 - 1 - 24 - 8 \\[6pt] \amp = -8. \end{aligned}</me>
+          The second component is
+          <me>\begin{aligned} \amp (-2)(5) + (-7)(-1) + (3)(3) + (-5)(-2) \\[6pt] \amp = -10 + 7 + 9 + 10 \\[6pt] \amp = 16. \end{aligned}</me>
+          So the product is <m>\begin{bmatrix} -8 \\ 16 \end{bmatrix}</m>, which is a vector in <m>\R^2</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <note xml:id="note-video-sign">
+    <title>A Correction to the Video</title>
+    <p>
+      In the video, the last component of the vector accidentally turns into a positive <m>2</m> partway through this example. The work above is the correct version. It's really
+      easy to drop a minus sign, so go slowly!
+    </p>
+  </note>
+
+  <example xml:id="ex-product-practice-2">
+    <title>Two More Products</title>
+    <introduction>
+      <p>
+        Compute each product, if you can.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{bmatrix} 5 \amp 1 \amp -8 \\ -2 \amp -7 \amp 3 \end{bmatrix}\begin{bmatrix} 5 \\ -1 \end{bmatrix}</m></p></statement>
+      <solution><p>Let's try it. The first component would be <m>5 \cdot 5 + 1 \cdot (-1) + (-8) \cdot \,?</m> There's nothing there to multiply the <m>-8</m> by! The matrix is <m>2 \times 3</m>,
+        and the vector is <m>2 \times 1</m>. The number of columns doesn't match the number of components, so the product is <alert>not defined</alert>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 1 \cdot 1 + 0 \cdot 2 + 0 \cdot 3 \\ 0 \cdot 1 + 1 \cdot 2 + 0 \cdot 3 \\ 0 \cdot 1 + 0 \cdot 2 + 1 \cdot 3 \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}</me>
+          The vector stays the same! Take a moment to convince yourself that this would happen with any other vector.
+        </p></solution>
+    </task>
+  </example>
+
+  <definition xml:id="def-identity-matrix">
+    <title>Identity Matrix</title>
+    <statement><p>
+        A square matrix with ones down the main diagonal and zeros everywhere else is called an <term>identity matrix</term>. The <m>n \times n</m> identity matrix is written <m>I_n</m>. For
+        example:
+        <me>I_2 = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \end{bmatrix}, \quad I_3 = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}, \quad I_4 = \begin{bmatrix} 1 \amp 0 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \end{bmatrix}</me>
+      </p></statement>
+  </definition>
+
+  <p>
+    When you multiply a vector by an identity matrix, you get the same vector back:
+    <me>I_2\vec{x} = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \vec{x}</me>
+  </p>
+
+  <fact xml:id="fact-product-properties">
+    <title>Properties of the Matrix-Vector Product</title>
+    <statement><p>Suppose <m>A</m> is an <m>m \times n</m> matrix, <m>\vec{x}</m> and <m>\vec{y}</m> are <m>n</m>-dimensional vectors, and <m>c</m> is a scalar. Then:
+        <ol><li><p><m>I_n\vec{x} = \vec{x}</m></p></li><li><p><m>A(\vec{x} + \vec{y}) = A\vec{x} + A\vec{y}</m></p></li><li><p><m>A(c\vec{x}) = c(A\vec{x})</m></p></li></ol></p></statement>
+  </fact>
+
+  <example xml:id="ex-product-properties">
+    <title>Using the Properties</title>
+    <introduction>
+      <p>
+        Simplify this really messy expression. Try to do it without computing two separate matrix-vector products!
+        <me>2\begin{bmatrix} -1 \amp 3 \\ 0 \amp 4 \end{bmatrix}\begin{bmatrix} 3 \\ -1 \end{bmatrix} + \begin{bmatrix} -1 \amp 3 \\ 0 \amp 4 \end{bmatrix}\left(6\begin{bmatrix} 1 \\ \frac{1}{2} \end{bmatrix}\right)</me>
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Factor out the matrix</title>
+      <statement><p>What do the two terms have in common?</p></statement>
+      <solution><p>
+          Both terms have the same matrix, so we can factor it out:
+          <me>\begin{bmatrix} -1 \amp 3 \\ 0 \amp 4 \end{bmatrix}\left(2\begin{bmatrix} 3 \\ -1 \end{bmatrix} + 6\begin{bmatrix} 1 \\ \frac{1}{2} \end{bmatrix}\right)</me>
+          This is properties 2 and 3!
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Simplify the vector</title>
+      <statement><p>Combine everything inside the parentheses.</p></statement>
+      <solution><p>
+          <me>2\begin{bmatrix} 3 \\ -1 \end{bmatrix} + 6\begin{bmatrix} 1 \\ \frac{1}{2} \end{bmatrix} = \begin{bmatrix} 6 \\ -2 \end{bmatrix} + \begin{bmatrix} 6 \\ 3 \end{bmatrix} = \begin{bmatrix} 12 \\ 1 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Multiply</title>
+      <statement><p>Now there is only one product to do.</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} -1 \amp 3 \\ 0 \amp 4 \end{bmatrix}\begin{bmatrix} 12 \\ 1 \end{bmatrix} = \begin{bmatrix} -12 + 3 \\ 0 + 4 \end{bmatrix} = \begin{bmatrix} -9 \\ 4 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-product-properties">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>The number of columns in the matrix must match the number of components in the vector. If not, the product is not defined.</p></li>
+        <li><p>The identity matrix <m>I_n</m> doesn't change the vector: <m>I_n\vec{x} = \vec{x}</m>.</p></li>
+        <li><p>You can distribute a matrix, and you can pull scalars out to the front.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-product-properties" iframe="question-form.html?page=More+Practice+and+Properties+of+the+Matrix-Vector+Product" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>
