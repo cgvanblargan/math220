@@ -26,7 +26,8 @@
   </definition>
 
   <p>
-    For example, the leading entries are boxed here. There is no leading entry in the 3rd row.
+    To find the leading entry of a row, go from left to right and skip over any zeros. For example, the leading entries are boxed here. There
+    is no leading entry in the 3rd row, since it is all zeros.
     <me>\begin{bmatrix} \boxed{1} \amp 2 \amp 3 \\ 0 \amp 0 \amp \boxed{4} \\ 0 \amp 0 \amp 0 \end{bmatrix}</me>
   </p>
 
@@ -44,9 +45,17 @@
   </definition>
 
   <p>
-    Here is what the second property looks like, where the boxed leading entries are nonzero and <m>*</m> can be any number.
-    The leading entries move to the right as we go down:
-    <me>\begin{bmatrix} \boxed{*} \amp * \amp * \amp * \\ 0 \amp \boxed{*} \amp * \amp * \\ 0 \amp 0 \amp 0 \amp \boxed{*} \end{bmatrix}</me>
+    Here is what each property looks like. The boxed leading entries are nonzero, and a <m>*</m> can be any number.
+    <ol marker="1.">
+      <li><p>
+        The row of all zeros has to be at the very bottom:
+        <me>\begin{bmatrix} \boxed{*} \amp * \\ 0 \amp \boxed{*} \\ 0 \amp 0 \end{bmatrix}</me>
+      </p></li>
+      <li><p>
+        As we go down the rows, the leading entries move to the right:
+        <me>\begin{bmatrix} \boxed{*} \amp * \amp * \amp * \\ 0 \amp \boxed{*} \amp * \amp * \\ 0 \amp 0 \amp 0 \amp \boxed{*} \end{bmatrix}</me>
+      </p></li>
+    </ol>
   </p>
 
   <example xml:id="ex-echelon-form">
@@ -73,8 +82,8 @@
     <task>
       <statement><p><me>\begin{bmatrix} 1 \amp -2 \amp 3 \\ 0 \amp 4 \amp 5 \\ 1 \amp 2 \amp 7 \end{bmatrix}</me></p></statement>
       <solution><p>
-        No. Property 2 fails in the 3rd row: its leading entry <m>1</m> is in column 1, which is not to the right of the
-        <m>4</m> above it.
+        No. Property 2 fails in the 3rd row: its leading entry <m>1</m> is in column 1, but the leading entry
+        above it is in column 2. The leading entry went to the <em>left</em> instead of to the right.
       </p></solution>
     </task>
   </example>
@@ -94,8 +103,19 @@
   </definition>
 
   <p>
-    For example, these are both in reduced echelon form. Each leading <m>1</m> is boxed, and everything else in its column is
-    <m>0</m>:
+    The entries <em>below</em> a leading entry are already <m>0</m> in echelon form. In reduced echelon form, the entries <em>above</em> it have
+    to be <m>0</m>, too:
+    <me>\begin{bmatrix} \boxed{1} \amp 0 \amp * \amp * \\ 0 \amp \boxed{1} \amp * \amp * \end{bmatrix}</me>
+  </p>
+
+  <p>
+    So to check if a matrix is in reduced echelon form, ask:
+    <ol marker="1.">
+      <li><p>Is it in echelon form?</p></li>
+      <li><p>Is every leading entry a <m>1</m>?</p></li>
+      <li><p>Are all of the other entries in those columns <m>0</m>?</p></li>
+    </ol>
+    These are both in reduced echelon form. Each leading <m>1</m> is boxed, and everything else in its column is <m>0</m>:
     <me>\begin{bmatrix} \boxed{1} \amp 0 \amp 3 \\ 0 \amp \boxed{1} \amp 1 \end{bmatrix} \qquad \begin{bmatrix} \boxed{1} \amp 0 \amp 0 \amp 1 \\ 0 \amp \boxed{1} \amp 0 \amp 0 \\ 0 \amp 0 \amp \boxed{1} \amp -1 \end{bmatrix}</me>
   </p>
 
@@ -103,7 +123,7 @@
     <title>Not in Reduced Echelon Form</title>
     <introduction>
       <p>
-        Why are these <em>not</em> in reduced echelon form?
+        Why are these <em>not</em> in reduced echelon form? Try to figure it out before you look.
       </p>
     </introduction>
     <task>
@@ -131,7 +151,7 @@
       But no matter which row operations we use, we always end up at the same reduced echelon form:
       <me>\left[\begin{array}{rr|r} 1 \amp 0 \amp -8 \\ 0 \amp 1 \amp 3 \end{array}\right]</me>
       So if you and a classmate get different echelon forms, you could both be right. If you get different reduced echelon
-      forms, someone made a mistake!
+      forms, someone made a mistake!!
     </p>
   </remark>
 
@@ -141,7 +161,7 @@
     <p>
       <ul>
         <li><p><em>Echelon form:</em> rows of all zeros are at the bottom, and the leading entries move to the right as we go down.</p></li>
-        <li><p><em>Reduced echelon form:</em> also, every leading entry is a <m>1</m>, and it is the only nonzero entry in its column.</p></li>
+        <li><p><em>Reduced echelon form:</em> also, every leading entry is a <m>1</m>, and it is the only nonzero entry in its column. So there are zeros below <em>and</em> above it.</p></li>
         <li><p>Every matrix has just one reduced echelon form.</p></li>
       </ul>
     </p>

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-linear-independence">
+  <title>Linear Independence</title>
+
+  <p>
+    In our quest to get rid of <q>redundant</q> vectors in a spanning set, we define what it means for a set of vectors to be linearly independent or
+    linearly dependent. If the set is linearly dependent, then we know there are redundant vectors that don't add to the span and can be removed. (But we
+    have to be careful about which vector we remove!)
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-linear-independence">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="Tq9k3YW6P04" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <fact xml:id="fact-redundant">
+    <title>Redundant Vectors</title>
+    <statement>
+      <p>
+        If a vector <m>\vec{v}_p</m> can be written as a linear combination of <m>\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_{p-1}</m>, then
+        <me>\operatorname{span}\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_{p-1}, \vec{v}_p\} = \operatorname{span}\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_{p-1}\}.</me>
+        In other words, <m>\vec{v}_p</m> is redundant and does not add to the span.
+      </p>
+    </statement>
+  </fact>
+
+  <example xml:id="ex-redundant">
+    <title>Finding a Redundant Vector</title>
+    <introduction>
+      <p>
+        Describe <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ 2 \\ 1 \end{bmatrix} \right\}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Look at the first two vectors</title>
+      <statement><p>What is the span of just the first two vectors?</p></statement>
+      <solution>
+        <p>
+          The first two vectors don't lie on the same line, because they are not scalar multiples of each other. So their span is a plane in <m>\R^3</m>.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <title>Step 2: Check if the third vector adds anything</title>
+      <statement><p>Can you write the third vector as a linear combination of the first two?</p></statement>
+      <solution>
+        <p>
+          We could solve the vector equation, but we can just eyeball this one:
+          <me>\begin{bmatrix} 4 \\ 2 \\ 1 \end{bmatrix} = 2\begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} + 1\begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix}</me>
+          So the third vector is already in the span of the first two. It is redundant! Therefore
+          <me>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ 2 \\ 1 \end{bmatrix} \right\} = \operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix} \right\},</me>
+          which is a plane in <m>\R^3</m>.
+        </p>
+      </solution>
+    </task>
+  </example>
+
+  <p>
+    This idea of a redundant vector naturally leads to our next definition.
+  </p>
+
+  <definition xml:id="def-linear-dependence">
+    <title>Linearly Dependent and Linearly Independent</title>
+    <statement>
+      <p>
+        A set of vectors <m>\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m> in <m>\R^n</m> is <term>linearly dependent</term> if one of the vectors is a linear
+        combination of the other vectors in the set. That is, for some <m>i</m>,
+        <me>\vec{v}_i = c_1\vec{v}_1 + c_2\vec{v}_2 + \cdots + c_{i-1}\vec{v}_{i-1} + c_{i+1}\vec{v}_{i+1} + \cdots + c_p\vec{v}_p.</me>
+        Otherwise, the set of vectors is <term>linearly independent</term>.
+      </p>
+    </statement>
+  </definition>
+
+  <p>
+    It's almost harder to write this out mathematically than it is to say it! The right side is just a linear combination of all of the vectors, except that we
+    skip <m>\vec{v}_i</m>. Another way of saying this is that <m>\vec{v}_i</m> is in the span of all the other vectors, so <m>\vec{v}_i</m> is redundant.
+  </p>
+
+  <p>
+    For example, the set from <xref ref="ex-redundant"/>, <m>\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ 2 \\ 1 \end{bmatrix} \right\}</m>, is linearly dependent, because the third vector is a linear
+    combination of the other two.
+  </p>
+
+  <fact xml:id="fact-equivalent-definition">
+    <title>Equivalent Definition of Linear Dependence and Independence</title>
+    <statement>
+      <p>
+        A set of vectors <m>\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m> is <alert>linearly dependent</alert> if there are scalars
+        <m>c_1, c_2, \ldots, c_p</m> that are <alert>not all zero</alert> where
+        <me>c_1\vec{v}_1 + c_2\vec{v}_2 + \cdots + c_p\vec{v}_p = \vec{0}.</me>
+        The set is <alert>linearly independent</alert> if the <alert>only</alert> solution to
+        <me>c_1\vec{v}_1 + c_2\vec{v}_2 + \cdots + c_p\vec{v}_p = \vec{0}</me>
+        is <m>c_1 = c_2 = \cdots = c_p = 0</m>. (We call this the <term>trivial solution</term>.)
+      </p>
+    </statement>
+  </fact>
+
+  <p>
+    We will use this version more often than the original, because it's a little bit easier to work with! But why do the two definitions say the same thing?
+  </p>
+
+  <example xml:id="ex-why-equivalent">
+    <title>Why are the Definitions Equivalent?</title>
+    <task>
+      <statement>
+        <p>
+          Suppose <m>\vec{v}_i</m> is a linear combination of the other vectors. How do we get a combination of <em>all</em> of the vectors that equals
+          <m>\vec{0}</m>?
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Start with the equation from the first definition, and subtract <m>\vec{v}_i</m> from both sides:
+          <me>\vec{0} = c_1\vec{v}_1 + c_2\vec{v}_2 + \cdots - \vec{v}_i + \cdots + c_p\vec{v}_p</me>
+          This is a linear combination of all of the vectors that gives us the zero vector. The weight on <m>\vec{v}_i</m> is <m>-1</m>, which is not zero. So the
+          weights are not all zero!
+        </p>
+      </solution>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Try this one yourself! Can you go backwards? Suppose <m>c_1\vec{v}_1 + \cdots + c_p\vec{v}_p = \vec{0}</m>, and some weight <m>c_i</m> is not zero. Show that
+          <m>\vec{v}_i</m> is a linear combination of the other vectors.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          Move <m>c_i\vec{v}_i</m> to the other side, so that <m>-c_i\vec{v}_i</m> equals the sum of all of the other terms. Since <m>c_i</m> is not zero, we can divide both
+          sides by <m>-c_i</m>. That solves for <m>\vec{v}_i</m> as a linear combination of the other vectors.
+        </p>
+      </solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-linear-independence">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>A set is linearly dependent if at least one vector is redundant, meaning it is a linear combination of the others. If no vector is redundant, the set is linearly independent.</p></li>
+        <li><p>To check, look at <m>c_1\vec{v}_1 + \cdots + c_p\vec{v}_p = \vec{0}</m>. If the only solution is all zeros, the set is linearly independent. If there is any other solution, it is linearly dependent.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-linear-independence" iframe="question-form.html?page=Linear+Independence" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

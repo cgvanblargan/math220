@@ -29,12 +29,17 @@
       <statement><p>Turn each row into an equation, and solve for the variable that goes with the pivot.</p></statement>
       <solution>
         <p>
+          Each pivot goes with a variable. The pivots are in the columns for <m>x_1</m>, <m>x_2</m>, and <m>x_4</m>, so we solve for those in
+          terms of the other variables:
+        </p>
+        <p>
           <ul>
             <li><p>Row 1: <m>x_1 - 3x_3 + 8x_5 = 11</m>, so <m>x_1 = 11 + 3x_3 - 8x_5</m>.</p></li>
             <li><p>Row 2: <m>x_2 - 6x_3 + 5x_5 = 7</m>, so <m>x_2 = 7 + 6x_3 - 5x_5</m>.</p></li>
             <li><p>Row 3: <m>x_4 - 4x_5 = 22</m>, so <m>x_4 = 22 + 4x_5</m>.</p></li>
           </ul>
-          Here <m>x_3</m> and <m>x_5</m> can be <em>any</em> real number, so there are infinitely many solutions.
+          Here <m>x_3</m> and <m>x_5</m> can be <em>any</em> real numbers. Once you choose <m>x_3</m> and <m>x_5</m>, that determines
+          <m>x_1</m>, <m>x_2</m>, and <m>x_4</m>, and you have a solution. So there are infinitely many solutions!
         </p>
       </solution>
     </task>
@@ -47,12 +52,17 @@
           <me>(11 + 3x_3 - 8x_5,\; 7 + 6x_3 - 5x_5,\; x_3,\; 22 + 4x_5,\; x_5)</me>
           where <m>x_3</m> and <m>x_5</m> are any real numbers.
         </p>
+        <p>
+          The third coordinate is just <m>x_3</m>, and the fifth coordinate is just <m>x_5</m>. This might seem a little odd, but we didn't solve
+          for those variables. We get to choose them!!
+        </p>
       </solution>
     </task>
     <task>
       <title>Step 3: Find some specific solutions</title>
       <statement>
         <p>
+          The general solution describes every solution at once. To get a specific solution, choose numbers for <m>x_3</m> and <m>x_5</m>.
           Find the solution with <m>x_3 = 2</m> and <m>x_5 = 1</m>, and the solution with <m>x_3 = 1</m> and <m>x_5 = 0</m>.
         </p>
       </statement>
@@ -62,6 +72,7 @@
           <me>(11 + 6 - 8,\; 7 + 12 - 5,\; 2,\; 22 + 4,\; 1) = (9, 14, 2, 26, 1)</me>
           With <m>x_3 = 1</m> and <m>x_5 = 0</m>:
           <me>(11 + 3,\; 7 + 6,\; 1,\; 22,\; 0) = (14, 13, 1, 22, 0)</me>
+          We could do this for any pair of <m>x_3</m> and <m>x_5</m>.
         </p>
       </solution>
     </task>
@@ -83,6 +94,9 @@
       <p>
         If a linear system is consistent, then the presence of a free variable indicates it has infinitely many solutions.
       </p>
+      <p>
+        Note: Make sure the matrix is in echelon form before you look for free variables.
+      </p>
     </statement>
   </fact>
 
@@ -92,9 +106,10 @@
   </p>
 
   <p>
-    We can also use other letters for the free variables. If we let <m>x_3 = s</m> and <m>x_5 = t</m>, the general solution is
+    If you want a cleaner way of writing the general solution, you can replace the free variables with other letters. If we let <m>x_3 = s</m> and <m>x_5 = t</m>, the general solution is
     <me>(11 + 3s - 8t,\; 7 + 6s - 5t,\; s,\; 22 + 4t,\; t)</me>
-    for any real numbers <m>s, t</m>.
+    for any real numbers <m>s, t</m>. This doesn't say anything different. The second way looks a little neater, and the original way tells you
+    which variables are free. Use whichever works for you!
   </p>
 
   <!-- SUMMARY -->

@@ -30,6 +30,10 @@
     </statement>
   </definition>
 
+  <p>
+    You've probably seen this in elimination before, just maybe not with this notation.
+  </p>
+
   <example xml:id="ex-replacement">
     <title>Replacement</title>
     <statement>
@@ -44,9 +48,11 @@
     </statement>
     <solution>
       <p>
-        Multiply the first equation by <m>-2</m> to get <m>-4x + 6y = 12</m>, and add it to the second equation:
+        We want to cancel out the <m>4x</m>. To do that, we multiply the first equation by <m>-2</m> to get <m>-4x + 6y = 12</m>, and add it
+        to the second equation:
         <me>(-4x + 6y) + (4x + 5y) = 12 + 10 \quad \text{gives} \quad 11y = 22.</me>
-        Rewrite the system, with the first equation staying the same:
+        The arrow in <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m> means that row 2 is <em>replaced with</em> something new. Row 2 is the only one that changes, so the
+        first equation stays the same when we rewrite the system:
         <md>
           <mrow>2x - 3y \amp= -6</mrow>
           <mrow>11y \amp= 22</mrow>
@@ -55,8 +61,9 @@
       <p>
         Here is the same example with the augmented matrix:
         <me>\left[\begin{array}{rr|r} 2 \amp -3 \amp -6 \\ 4 \amp 5 \amp 10 \end{array}\right]</me>
-        Doing <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>:
+        We take row 1, multiply it by <m>-2</m>, and add it to row 2, <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>:
         <me>\leadsto \left[\begin{array}{rr|r} 2 \amp -3 \amp -6 \\ 0 \amp 11 \amp 22 \end{array}\right]</me>
+        Notice that this is exactly the augmented matrix of the new system we found above!
       </p>
     </solution>
   </example>
@@ -69,6 +76,11 @@
       </p>
     </statement>
   </definition>
+
+  <p>
+    You've definitely done this a bunch of times already. We are basically just giving it a name. In the next example, we pick up with
+    the system we got at the end of the last example.
+  </p>
 
   <example xml:id="ex-scaling">
     <title>Scaling</title>
@@ -108,11 +120,17 @@
     </statement>
   </definition>
 
+  <p>
+    This is the simplest of the three. It might seem pointless at first, but we will use it a bunch later on, when we have an algorithm for
+    solving linear systems.
+  </p>
+
   <example xml:id="ex-interchange">
     <title>Interchange</title>
     <statement>
       <p>
-        <q>R1 is swapped with R2</q> is denoted <m>\Ro{1} \leftrightarrow \Ro{2}</m>. Do this operation to the system
+        <q>R1 is swapped with R2</q> is denoted <m>\Ro{1} \leftrightarrow \Ro{2}</m>. (The double arrow means the rows are swapping.) Do this
+        operation to the system
         <md>
           <mrow>11y \amp= 22</mrow>
           <mrow>2x - 3y \amp= -6</mrow>
@@ -146,7 +164,7 @@
         <li><p><em>Scaling:</em> <m>\tfrac{1}{11}\Ro{2}</m> is undone by <m>11\Ro{2}</m>.</p></li>
         <li><p><em>Interchange:</em> <m>\Ro{1} \leftrightarrow \Ro{2}</m> is undone by doing the same swap again, <m>\Ro{1} \leftrightarrow \Ro{2}</m>.</p></li>
       </ul>
-      This is why row operations don't change the solution set: we can always get back to the system we started with.
+      This is why row operations don't change the solution set: we can always get back to the system we started with!
     </p>
   </remark>
 

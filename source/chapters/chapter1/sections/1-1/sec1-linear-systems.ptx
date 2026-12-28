@@ -41,7 +41,10 @@
     </task>
     <task>
       <statement><p><m>3x + 2y = 0</m></p></statement>
-      <solution><p>Yep, this is linear.</p></solution>
+      <solution><p>
+        Yep! The only thing different here is the names of the variables. We have <m>x</m> and <m>y</m> instead of <m>x_1</m> and
+        <m>x_2</m>.
+      </p></solution>
     </task>
     <task>
       <statement><p><m>3x - \sqrt{5}y + 7 = xy</m></p></statement>
@@ -50,13 +53,14 @@
     <task>
       <statement><p><m>5x_1 + 3x_2 + 6 = 4x_3 + x_4 + 7x_5</m></p></statement>
       <solution><p>
-        Yes. We can move all of the variables to one side: <m>5x_1 + 3x_2 - 4x_3 - x_4 - 7x_5 = -6</m>.
+        Yes. It looks long, but at the end of the day we just have constants times variables, and we are adding up those terms! We can
+        move all of the variables to one side to get the exact form in our definition: <m>5x_1 + 3x_2 - 4x_3 - x_4 - 7x_5 = -6</m>.
       </p></solution>
     </task>
     <task>
       <statement><p><m>3u - 7\sqrt{v} = \cos(w)</m></p></statement>
       <solution><p>
-        No. This has the square root of a variable, <m>\sqrt{v}</m>, and the cosine of a variable, <m>\cos(w)</m>.
+        No, for two reasons. This has the square root of a variable, <m>\sqrt{v}</m>, and the cosine of a variable, <m>\cos(w)</m>.
       </p></solution>
     </task>
   </example>
@@ -109,7 +113,8 @@
       <statement><p><m>(-2, 5, 8)</m></p></statement>
       <solution>
         <p>
-          Plug <m>x_1 = -2</m>, <m>x_2 = 5</m>, <m>x_3 = 8</m> into both equations:
+          The first coordinate goes with <m>x_1</m>, the second with <m>x_2</m>, and the third with <m>x_3</m>. So we plug
+          <m>x_1 = -2</m>, <m>x_2 = 5</m>, <m>x_3 = 8</m> into both equations:
           <md>
             <mrow>2(-2) - 3(5) + 5(8) \amp= -4 - 15 + 40 = 21</mrow>
             <mrow>-(-2) + 4(5) - 7(8) \amp= 2 + 20 - 56 = -34</mrow>
@@ -136,7 +141,10 @@
             <mrow>2(6) - 3(2) + 5(3) \amp= 12 - 6 + 15 = 21</mrow>
             <mrow>-6 + 4(2) - 7(3) \amp= -6 + 8 - 21 = -19 \neq -34</mrow>
           </md>
-          So <alert>no</alert>, this is not a solution. A solution has to make <em>every</em> equation true.
+          So <alert>no</alert>, this is not a solution. It satisfied one of the equations, but not all of them.
+        </p>
+        <p>
+          In this example, only the first point, <m>(-2, 5, 8)</m>, is a solution to the system.
         </p>
       </solution>
     </task>

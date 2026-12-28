@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-2">
+  <title>Practice Problems 2</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-2-geometry">
+    <title>Adding and Scaling Vectors</title>
+    <statement>
+      <p>
+        Let <m>\vec{v} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m> and <m>\vec{w} = \begin{bmatrix} 2 \\ -1 \end{bmatrix}</m>. Compute <m>\vec{v} + \vec{w}</m> and <m>2\vec{v} - \vec{w}</m>. Then sketch all four vectors in
+        the plane.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <me>\vec{v} + \vec{w} = \begin{bmatrix} 1+2 \\ 2-1 \end{bmatrix} = \begin{bmatrix} 3 \\ 1 \end{bmatrix}</me>
+        <me>2\vec{v} - \vec{w} = \begin{bmatrix} 2-2 \\ 4+1 \end{bmatrix} = \begin{bmatrix} 0 \\ 5 \end{bmatrix}</me>
+      </p>
+      <image source="practice-vectors" width="50%">
+      <shortdescription>Four vectors drawn from the origin: v = (1, 2), w = (2, -1), v + w = (3, 1), and 2v - w = (0, 5).</shortdescription>
+    </image>
+      <p>
+        Notice that <m>\vec{v} + \vec{w}</m> is the diagonal of the parallelogram with sides <m>\vec{v}</m> and <m>\vec{w}</m>. To get <m>2\vec{v} - \vec{w}</m> on the
+        graph, stretch <m>\vec{v}</m> to twice its length, flip <m>\vec{w}</m>, and add those.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="prac-2-combination">
+    <title>Is It a Linear Combination?</title>
+    <statement>
+      <p>
+        Can <m>\begin{bmatrix} 5 \\ 0 \\ 3 \end{bmatrix}</m> be written as a linear combination of <m>\begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix}</m> and <m>\begin{bmatrix} -1 \\ 2 \\ 3 \end{bmatrix}</m>?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        We are asking if there is a solution to the vector equation
+        <me>x_1\begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix} + x_2\begin{bmatrix} -1 \\ 2 \\ 3 \end{bmatrix} = \begin{bmatrix} 5 \\ 0 \\ 3 \end{bmatrix}.</me>
+        Put the vectors in the columns of an augmented matrix:
+        <me>\left[\begin{array}{rr|r} 2 \amp -1 \amp 5 \\ 1 \amp 2 \amp 0 \\ 0 \amp 3 \amp 3 \end{array}\right]</me>
+        Using <m>\Ro{1} \leftrightarrow \Ro{2}</m>:
+        <me>\leadsto \left[\begin{array}{rr|r} 1 \amp 2 \amp 0 \\ 2 \amp -1 \amp 5 \\ 0 \amp 3 \amp 3 \end{array}\right]</me>
+        Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>:
+        <me>\leadsto \left[\begin{array}{rr|r} 1 \amp 2 \amp 0 \\ 0 \amp -5 \amp 5 \\ 0 \amp 3 \amp 3 \end{array}\right]</me>
+        Using <m>\Ro{3} \to \Ro{3} + \tfrac{3}{5}\Ro{2}</m>:
+        <me>\leadsto \left[\begin{array}{rr|r} 1 \amp 2 \amp 0 \\ 0 \amp -5 \amp 5 \\ 0 \amp 0 \amp 6 \end{array}\right]</me>
+        The last row says <m>0 = 6</m>, so the system is inconsistent. The answer is <alert>no</alert>!
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="prac-2-infinitely-many">
+    <title>Every Vector, in Infinitely Many Ways</title>
+    <statement>
+      <p>
+        Show that every vector <m>\begin{bmatrix} x \\ y \end{bmatrix}</m> in <m>\R^2</m> can be written as a linear combination of <m>\begin{bmatrix} 1 \\ 1 \end{bmatrix}</m>, <m>\begin{bmatrix} 0 \\ 1 \end{bmatrix}</m>, and <m>\begin{bmatrix} 1 \\ 3 \end{bmatrix}</m> in infinitely
+        many ways.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        The vector equation is
+        <me>x_1\begin{bmatrix} 1 \\ 1 \end{bmatrix} + x_2\begin{bmatrix} 0 \\ 1 \end{bmatrix} + x_3\begin{bmatrix} 1 \\ 3 \end{bmatrix} = \begin{bmatrix} x \\ y \end{bmatrix}.</me>
+        We leave <m>x</m> and <m>y</m> as letters, because we want this to work for <em>every</em> vector. The augmented matrix is
+        <me>\left[\begin{array}{rrr|c} 1 \amp 0 \amp 1 \amp x \\ 1 \amp 1 \amp 3 \amp y \end{array}\right].</me>
+        Using <m>\Ro{2} \to \Ro{2} - \Ro{1}</m>, we get echelon form (and it is even in reduced echelon form):
+        <me>\leadsto \left[\begin{array}{rrr|c} \boxed{1} \amp 0 \amp 1 \amp x \\ 0 \amp \boxed{1} \amp 2 \amp y - x \end{array}\right]</me>
+      </p>
+      <p>
+        Now we ask two questions:
+        <ul>
+          <li><p><em>Is it consistent?</em> Yes, always! Both rows have a pivot before the bar, so we never get a row that is all zeros before the bar with a nonzero
+          number after it. It doesn't matter what <m>x</m> and <m>y</m> are.</p></li>
+          <li><p><em>How many solutions are there?</em> There is no pivot in the third column, so <m>x_3</m> is a free variable, and there are infinitely many
+          solutions.</p></li>
+        </ul>
+        So every vector in <m>\R^2</m> can be written as a linear combination of these three vectors in infinitely many ways. The weights are <m>x_1 = x - x_3</m> and
+        <m>x_2 = y - x - 2x_3</m>, where <m>x_3</m> is any real number.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="prac-2-eyeball">
+    <title>Eyeball It!</title>
+    <introduction>
+      <p>
+        Determine if each set of vectors is linearly independent or linearly dependent, without doing any row operations.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}, \begin{bmatrix} 2 \\ 4 \\ 6 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>Linearly dependent. The second vector is <m>2</m> times the first.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ 2 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>Linearly independent. There are two vectors, and they are not multiples of each other.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \begin{bmatrix} -1 \\ -3 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>Linearly dependent. The first two vectors already span all of <m>\R^2</m>, so the third vector cannot add to the span. When there are more vectors than
+        components, the set is always linearly dependent!</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>Linearly dependent. The zero vector doesn't add to the span. We can write <m>\begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} = 0\begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}</m>, so it is a linear combination of the other
+        vector.</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-2-pivot-test">
+    <title>Using the Pivot Test</title>
+    <statement>
+      <p>
+        Determine if the set of vectors is linearly independent or linearly dependent:
+        <me>\left\{ \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \\ 2 \end{bmatrix}, \begin{bmatrix} 0 \\ 2 \\ 2 \end{bmatrix} \right\}</me>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Put the vectors in the columns of a matrix, and get it into echelon form:
+        <me>\begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 2 \\ 0 \amp 2 \amp 2 \end{bmatrix}</me>
+        Using <m>\Ro{3} \to \Ro{3} - 2\Ro{2}</m>:
+        <me>\leadsto \begin{bmatrix} \boxed{1} \amp 0 \amp 0 \\ 0 \amp \boxed{1} \amp 2 \\ 0 \amp 0 \amp \boxed{-2} \end{bmatrix}</me>
+        There is a pivot in every column, so the only solution to <m>c_1\vec{v}_1 + c_2\vec{v}_2 + c_3\vec{v}_3 = \vec{0}</m> is <m>c_1 = c_2 = c_3 = 0</m>. The set is
+        <alert>linearly independent</alert>.
+      </p>
+      <p>
+        If it had been linearly dependent, we would keep going to reduced echelon form to find <m>c_1, c_2, c_3</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="prac-2-span">
+    <title>Describing a Span</title>
+    <introduction>
+      <p>
+        Give a geometric description of each span. Notice that some of these are from a previous question!
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>A point in <m>\R^3</m>. This is just <m>\operatorname{span}\left\{ \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}</m>, which is only the origin.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}, \begin{bmatrix} 2 \\ 4 \\ 6 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>A line in <m>\R^3</m>. The second vector is a multiple of the first, so it is redundant.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ 2 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>All of <m>\R^2</m>! The two vectors are linearly independent.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \begin{bmatrix} -1 \\ -3 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>All of <m>\R^2</m>. The first two vectors already give us everything in <m>\R^2</m>, and we can't add more.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>A line in <m>\R^3</m>. The zero vector doesn't add to the span, so this is just <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} \right\}</m>.</p></solution>
+    </task>
+  </exercise>
+
+</exercises>

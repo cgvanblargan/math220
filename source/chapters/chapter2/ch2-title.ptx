@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-vectors" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Vectors, Span, and Linear Independence</title>
+
+  <introduction>
+    <p>
+      In this chapter we learn about vectors, what they span, and how to tell if any of them are redundant. We will use everything we learned about solving linear systems!
+    </p>
+    <p>
+      If you want another way to see the big ideas, 3Blue1Brown has a great video series called
+      <url href="https://www.youtube.com/watch?v=fNk_zzaMoSs&amp;list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" visual="youtube.com/watch?v=fNk_zzaMoSs">Essence of linear algebra</url>.
+      It's optional, and it doesn't replace the problems in this course, but it's really well made!
+    </p>
+  </introduction>
+
+  <!-- Week 2 -->
+  <xi:include href="./sections/sec-2-1.ptx" />
+  <xi:include href="./sections/sec-2-2.ptx" />
+  <xi:include href="./sections/sec-2-3.ptx" />
+  <xi:include href="./sections/practice-2.ptx" />
+  <xi:include href="./sections/homework-2.ptx" />
+</chapter>

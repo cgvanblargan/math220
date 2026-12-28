@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-span">
+  <title>Span</title>
+
+  <p>
+    The idea of a span is pretty simple, but we will see that understanding the span takes more work. We are just taking <em>all</em> linear
+    combinations of a set of vectors to get the span.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-span">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="hh4xnykJgdE" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <paragraphs>
+    <title>Exploring all combinations of two vectors</title>
+    <p>
+      Before we define span, let's explore with our recurring vector, <m>\vec{v} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>, and the vector
+      <m>\vec{w} = \begin{bmatrix} -1 \\ 1 \end{bmatrix}</m>. We will build up the picture in three steps.
+    </p>
+    <p>
+      <alert>First, take all multiples of <m>\vec{v}</m>.</alert> We can plot <m>2\vec{v}</m> and <m>-2\vec{v}</m>, but why stop there? Let's plot
+      <m>t\vec{v}</m> for <em>all</em> real numbers <m>t</m>. A positive <m>t</m> gives a vector in the same direction as <m>\vec{v}</m>, and a negative
+      <m>t</m> gives a vector in the opposite direction. So <m>t\vec{v}</m> gives all vectors along the line through the origin in the direction of
+      <m>\vec{v}</m>.
+    </p>
+    <image source="span-multiples" width="50%">
+      <shortdescription>The vectors v = (1, 2), 2v, and -2v all lie on one line through the origin.</shortdescription>
+    </image>
+    <p>
+      <alert>Next, add <m>\vec{w}</m> to all of those.</alert> If we place <m>\vec{w}</m> on top of <m>\vec{v}</m>, we get to the tip of
+      <m>\vec{v} + \vec{w}</m>. We can do the same thing with <m>2\vec{v}</m>, with <m>-2\vec{v}</m>, or with any vector along the line
+      <m>t\vec{v}</m>. The tips of all of these vectors <m>\vec{w} + t\vec{v}</m> make a second line, parallel to the first:
+    </p>
+    <image source="span-shifted-line" width="50%">
+      <shortdescription>Copies of w = (-1, 1) start at several points on the line of multiples of v. Their tips make a second line parallel to the first.</shortdescription>
+    </image>
+    <p>
+      <alert>Last, use all multiples of <m>\vec{w}</m>, too.</alert> Now add <m>s\vec{w}</m> to <m>t\vec{v}</m> for all real numbers <m>s</m> and
+      <m>t</m>. Starting at the tip of <m>\vec{v}</m>, the vectors <m>s\vec{w} + \vec{v}</m> make a line in the direction of <m>\vec{w}</m>.
+      Starting at the tip of <m>2\vec{v}</m>, we get another line, <m>s\vec{w} + 2\vec{v}</m>. We can do this at every point along
+      <m>t\vec{v}</m>, and the lines fill in the <em>entire</em> plane!!
+    </p>
+    <image source="span-plane-lines" width="50%">
+      <shortdescription>Many parallel lines in the direction of w, one through each multiple of v, filling in the whole plane.</shortdescription>
+    </image>
+    <p>
+      We would say that <m>\vec{v}</m> and <m>\vec{w}</m> <q>span</q> the entire <m>xy</m>-plane.
+    </p>
+  </paragraphs>
+
+  <definition xml:id="def-span">
+    <title>Span</title>
+    <statement>
+      <p>
+        If <m>\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p</m> are vectors in <m>\R^n</m>, the set of all linear combinations of
+        <m>\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p</m> is denoted
+        <term><m>\operatorname{span}\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m></term>. It is referred to as the <term>subspace of <m>\R^n</m>
+        spanned by</term> <m>\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p</m>. That is,
+        <me>\operatorname{span}\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\} = \{\vec{y} \mid \vec{y} = x_1\vec{v}_1 + x_2\vec{v}_2 + \cdots + x_p\vec{v}_p\}.</me>
+      </p>
+    </statement>
+  </definition>
+
+  <p>
+    The bar in the middle means <q>such that.</q> So this says: all vectors <m>\vec{y}</m> such that <m>\vec{y}</m> is a linear combination of the given
+    vectors.
+  </p>
+
+  <example xml:id="ex-vectors-in-span">
+    <title>Finding Vectors in a Span</title>
+    <statement>
+      <p>
+        Find four vectors in <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \begin{bmatrix} 1 \\ 1 \end{bmatrix} \right\}</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        We want any vectors in the form <m>x_1\begin{bmatrix} 1 \\ 2 \end{bmatrix} + x_2\begin{bmatrix} 1 \\ 1 \end{bmatrix}</m>. So we just choose different values of <m>x_1</m> and <m>x_2</m>! There are
+        infinitely many choices. Here are four:
+        <ol marker="1.">
+          <li><p><m>x_1 = 2</m>, <m>x_2 = -3</m>: <m>2\begin{bmatrix} 1 \\ 2 \end{bmatrix} - 3\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} -1 \\ 1 \end{bmatrix}</m></p></li>
+          <li><p><m>x_1 = 1</m>, <m>x_2 = 1</m>: <m>\begin{bmatrix} 1 \\ 2 \end{bmatrix} + \begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 \\ 3 \end{bmatrix}</m></p></li>
+          <li><p><m>x_1 = 1</m>, <m>x_2 = 0</m>: <m>1\begin{bmatrix} 1 \\ 2 \end{bmatrix} + 0\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m></p></li>
+          <li><p><m>x_1 = 0</m>, <m>x_2 = 1</m>: <m>0\begin{bmatrix} 1 \\ 2 \end{bmatrix} + 1\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}</m></p></li>
+        </ol>
+        Notice that the last two are the vectors we started with! The vectors in the original set are always in the span.
+      </p>
+    </solution>
+  </example>
+
+  <p>
+    Now you might ask, what does the <em>entire</em> span look like? Would we get all vectors in the <m>xy</m>-plane? That's what the next page is all about!
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-span">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>The span of a set of vectors is the set of <em>all</em> linear combinations of those vectors.</p></li>
+        <li><p>To find a vector in the span, choose any weights you want.</p></li>
+        <li><p>The original vectors are always in their own span.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-span" iframe="question-form.html?page=Span" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

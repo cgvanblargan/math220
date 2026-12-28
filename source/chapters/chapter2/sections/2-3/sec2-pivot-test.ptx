@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-pivot-test">
+  <title>Pivot Test for Linear Independence</title>
+
+  <p>
+    You can't always just eyeball it! But we have a definite way of determining if a set is linearly independent or not, and we don't even have to finish solving
+    for the weights. We get the matrix into echelon form, and a pivot-free column tells us that the set is linearly dependent!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-pivot-test">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="MEH3b55BIug" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-pivot-independent">
+    <title>Using the Definition: Set 1</title>
+    <introduction>
+      <p>
+        Determine if the set is linearly dependent or linearly independent.
+        <me>\left\{ \begin{bmatrix} 0 \\ 1 \\ 5 \end{bmatrix}, \begin{bmatrix} 1 \\ 2 \\ 8 \end{bmatrix}, \begin{bmatrix} 4 \\ -1 \\ 0 \end{bmatrix} \right\}</me>
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Write the vector equation</title>
+      <statement><p>What equation do we need to solve?</p></statement>
+      <solution>
+        <p>
+          We want to know if there are nonzero solutions to
+          <me>c_1\begin{bmatrix} 0 \\ 1 \\ 5 \end{bmatrix} + c_2\begin{bmatrix} 1 \\ 2 \\ 8 \end{bmatrix} + c_3\begin{bmatrix} 4 \\ -1 \\ 0 \end{bmatrix} = \vec{0}.</me>
+          If there are, the set is linearly dependent. Otherwise, it is linearly independent.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <title>Step 2: Get the augmented matrix into echelon form</title>
+      <statement><p>Put the vectors in the columns, with the zero vector on the right.</p></statement>
+      <solution>
+        <p>
+          The columns go with <m>c_1</m>, <m>c_2</m>, and <m>c_3</m>:
+          <me>\left[\begin{array}{rrr|r} 0 \amp 1 \amp 4 \amp 0 \\ 1 \amp 2 \amp -1 \amp 0 \\ 5 \amp 8 \amp 0 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{1} \leftrightarrow \Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 2 \amp -1 \amp 0 \\ 0 \amp 1 \amp 4 \amp 0 \\ 5 \amp 8 \amp 0 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{3} \to \Ro{3} - 5\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 2 \amp -1 \amp 0 \\ 0 \amp 1 \amp 4 \amp 0 \\ 0 \amp -2 \amp 5 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{3} \to \Ro{3} + 2\Ro{2}</m>, we get echelon form:
+          <me>\leadsto \left[\begin{array}{rrr|r} \boxed{1} \amp 2 \amp -1 \amp 0 \\ 0 \amp \boxed{1} \amp 4 \amp 0 \\ 0 \amp 0 \amp \boxed{13} \amp 0 \end{array}\right]</me>
+        </p>
+      </solution>
+    </task>
+    <task>
+      <title>Step 3: Look at the pivots</title>
+      <statement><p>How many solutions are there? What does that tell us about the set?</p></statement>
+      <solution>
+        <p>
+          There is a pivot in every column, so there is just one unique solution. We already know that <m>c_1 = c_2 = c_3 = 0</m> is a solution, so that must be the
+          only one! Therefore the set is <alert>linearly independent</alert>.
+        </p>
+      </solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-pivot-dependent">
+    <title>Using the Definition: Set 2</title>
+    <introduction>
+      <p>
+        Determine if the set is linearly dependent or linearly independent. If it is linearly dependent, provide a <term>dependence relation</term>, which is an
+        equation <m>c_1\vec{v}_1 + c_2\vec{v}_2 + c_3\vec{v}_3 = \vec{0}</m> where the weights are not all zero.
+        <me>\left\{ \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}, \begin{bmatrix} 4 \\ 5 \\ 6 \end{bmatrix}, \begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix} \right\}</me>
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Get the augmented matrix into echelon form</title>
+      <statement><p>This time, we can skip straight to the augmented matrix. We can always do this going forward!</p></statement>
+      <solution>
+        <p>
+          <me>\left[\begin{array}{rrr|r} 1 \amp 4 \amp 2 \amp 0 \\ 2 \amp 5 \amp 1 \amp 0 \\ 3 \amp 6 \amp 0 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m> and <m>\Ro{3} \to \Ro{3} - 3\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 4 \amp 2 \amp 0 \\ 0 \amp -3 \amp -3 \amp 0 \\ 0 \amp -6 \amp -6 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{3} \to \Ro{3} - 2\Ro{2}</m>, we get echelon form:
+          <me>\leadsto \left[\begin{array}{rrr|r} \boxed{1} \amp 4 \amp 2 \amp 0 \\ 0 \amp \boxed{-3} \amp -3 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \end{array}\right]</me>
+        </p>
+      </solution>
+    </task>
+    <task>
+      <title>Step 2: Look at the pivots</title>
+      <statement><p>How many solutions are there? What does that tell us about the set?</p></statement>
+      <solution>
+        <p>
+          The system is consistent. (It always will be, because we always have the zero solution!) There is no pivot in the third column, so there are infinitely many
+          solutions. That means there are nonzero solutions, so the set is <alert>linearly dependent</alert>.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <title>Step 3: Solve for the weights</title>
+      <statement><p>To find the dependence relation, keep going to reduced echelon form.</p></statement>
+      <solution>
+        <p>
+          We pick up from echelon form:
+          <me>\left[\begin{array}{rrr|r} 1 \amp 4 \amp 2 \amp 0 \\ 0 \amp -3 \amp -3 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \end{array}\right]</me>
+          Using <m>-\tfrac{1}{3}\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 4 \amp 2 \amp 0 \\ 0 \amp 1 \amp 1 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{1} \to \Ro{1} - 4\Ro{2}</m>, we get reduced echelon form:
+          <me>\leadsto \left[\begin{array}{rrr|r} \boxed{1} \amp 0 \amp -2 \amp 0 \\ 0 \amp \boxed{1} \amp 1 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \end{array}\right]</me>
+          The variable <m>c_3</m> is free, so we solve for the others in terms of <m>c_3</m>:
+          <ul>
+            <li><p><m>c_1 - 2c_3 = 0</m>, so <m>c_1 = 2c_3</m>.</p></li>
+            <li><p><m>c_2 + c_3 = 0</m>, so <m>c_2 = -c_3</m>.</p></li>
+          </ul>
+          The solution set is <m>(2c_3,\; -c_3,\; c_3)</m>, where <m>c_3</m> is any real number.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <title>Step 4: Write a dependence relation</title>
+      <statement><p>We only need one specific solution. Choose any nonzero number for <m>c_3</m>.</p></statement>
+      <solution>
+        <p>
+          Let's pick <m>c_3 = 1</m>, but you could have picked something else. Then <m>c_1 = 2</m> and <m>c_2 = -1</m>, and we get
+          <me>2\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} - \begin{bmatrix} 4 \\ 5 \\ 6 \end{bmatrix} + \begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix} = \vec{0}.</me>
+        </p>
+      </solution>
+    </task>
+  </example>
+
+  <p>
+    Before you read the next box, look back at the two examples. What did the pivots tell us about whether the set was linearly dependent or independent? It turns out
+    that those observations <em>always</em> work!!
+  </p>
+
+  <theorem xml:id="thm-pivot-test">
+    <title>Pivot Test for Linear Dependence</title>
+    <statement>
+      <p>
+        To determine if a set of vectors <m>\{\vec{v}_1, \vec{v}_2, \ldots, \vec{v}_p\}</m> is linearly dependent or independent, consider the matrix
+        <me>A = \begin{bmatrix} \vec{v}_1 \amp \vec{v}_2 \amp \cdots \amp \vec{v}_p \end{bmatrix}</me>
+        where the vector <m>\vec{v}_i</m> is the <m>i</m>th column of <m>A</m>. Then the set is
+        <ul>
+          <li><p><alert>linearly dependent</alert> if <m>A</m> has a pivot-free column.</p></li>
+          <li><p><alert>linearly independent</alert> if all columns of <m>A</m> are pivot columns.</p></li>
+        </ul>
+      </p>
+    </statement>
+  </theorem>
+
+  <p>
+    We don't even need the column of zeros on the right for this, since row operations never change it.
+  </p>
+
+  <remark xml:id="rem-dependence-shortcuts">
+    <title>When You <em>Can</em> Eyeball It</title>
+    <p>
+      Sometimes you can tell right away, without any row operations:
+      <ul>
+        <li><p>
+          <em>Two vectors</em> are linearly dependent if one is a multiple of the other. If not, they are linearly independent.
+        </p></li>
+        <li><p>
+          <em>A set with the zero vector</em> is always linearly dependent. The zero vector is <m>0</m> times any other vector, so it never adds to the span.
+        </p></li>
+        <li><p>
+          <em>A set with more vectors than components</em> is always linearly dependent! For example, three vectors in <m>\R^2</m> make a matrix with <m>2</m> rows and
+          <m>3</m> columns. There can be at most one pivot in each row, so there aren't enough pivots for every column.
+        </p></li>
+      </ul>
+    </p>
+  </remark>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-pivot-test">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Put the vectors in the columns of a matrix, and get it into echelon form.</p></li>
+        <li><p>If there is a pivot in every column, the set is linearly independent. If there is a pivot-free column, the set is linearly dependent.</p></li>
+        <li><p>If the set is linearly dependent, go to reduced echelon form, choose a nonzero value for a free variable, and write the dependence relation.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-pivot-test" iframe="question-form.html?page=Pivot+Test+for+Linear+Independence" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

@@ -30,7 +30,8 @@
 
   <p>
     Why does this work? If there is a pivot in every column, then every variable is a basic variable. That means there are no free
-    variables, so the solution is unique.
+    variables, and a free variable is what we needed to have infinitely many solutions. If a system is consistent and doesn't have infinitely
+    many solutions, then it has a unique solution.
   </p>
 
   <example xml:id="ex-unique">
@@ -43,7 +44,8 @@
     </statement>
     <solution>
       <p>
-        The columns before the bar go with <m>x</m>, <m>y</m>, and <m>z</m>, and each one has a pivot. So there is a unique solution:
+        The columns before the bar go with <m>x</m>, <m>y</m>, and <m>z</m>, and each one has a pivot. So there are no free
+        variables, and there is a unique solution!
         <me>x = 2, \quad y = 3, \quad z = 4</me>
       </p>
     </solution>
@@ -64,8 +66,8 @@
       Otherwise, the system is <em>consistent</em> and has:
       <ul>
         <li><p>
-          <alert>Infinitely many solutions</alert> when there is at least one free variable (there is a column in the coefficient
-          matrix without a pivot).
+          <alert>Infinitely many solutions</alert> when there is at least one free variable (there is a pivot-free column in the
+          coefficient matrix).
         </p></li>
         <li><p>
           <alert>A unique solution</alert> when there are no free variables (there is a pivot in every column of the coefficient

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Span in the plane</title>
+<!-- One file for three graphs. Choose with ?case=one, ?case=collinear, or ?case=two -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.6.0/jsxgraph.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.6.0/jsxgraphcore.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.45; color: #2c3e50; }
+  main { padding: 12px; border: 1px solid #76838c; border-radius: 4px; }
+  #box { width: 100%; max-width: 440px; aspect-ratio: 1; margin: 0 auto 10px; border: 1px solid #76838c; background: #fff; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; margin: 6px 0; }
+  .row label, .row .name { font-weight: bold; }
+  .v { color: #1a4e8a; } .w { color: #a3211a; } .r { color: #6a1b9a; }
+  input[type=number] { width: 4.2em; font: inherit; padding: 3px 5px; border: 1px solid #76838c; border-radius: 3px; color: #2c3e50; background: #fff; }
+  input[type=range] { width: 170px; height: 24px; accent-color: #1a5276; }
+  output { min-width: 2.6em; font-weight: bold; }
+  button { font: inherit; font-size: 15px; background: #1a5276; color: #fff; border: 0; border-radius: 3px; padding: 6px 16px; cursor: pointer; }
+  button:hover { background: #154360; }
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  #combo { text-align: center; margin: 8px 0 4px; font-weight: bold; }
+  #msg { margin: 8px auto 0; max-width: 34em; padding: 8px 12px; background: #eef4f9; border-left: 4px solid #1a5276; }
+  .vec { font-style: normal; font-weight: bold; }
+</style>
+</head>
+<body>
+<main>
+  <div id="box" class="jxgbox" role="img" aria-describedby="combo msg"></div>
+  <div id="controls"></div>
+  <p id="combo"></p>
+  <div class="row"><button type="button" id="show" aria-pressed="false">Show the whole span</button></div>
+  <p id="msg" role="status"></p>
+</main>
+<script>
+var KIND = new URLSearchParams(location.search).get("case") || "two";   // one, collinear, two
+var LIM = 4;                       // vector entries go from -4 to 4
+var st = { v: [1, 2], w: [-1, 1], k: -1, t: 1.5, s: 2, show: false };
+if (KIND === "collinear") { st.v = [2, 1]; st.k = -1; st.w = [-2, -1]; st.t = 1.5; st.s = -1; }
+if (KIND === "one") st.t = 2;
+var $ = function (id) { return document.getElementById(id); };
+var clamp = function (x) { return Math.max(-LIM, Math.min(LIM, Math.round(x) || 0)); };
+var num = function (x) { return String(Math.round(x * 100) / 100).replace("-", "\u2212"); };
+var pt = function (p) { return "(" + num(p[0]) + ", " + num(p[1]) + ")"; };
+var zero = function (p) { return p[0] === 0 && p[1] === 0; };
+
+// ---------- controls (these do everything that dragging does) ----------
+function numbers(name, cls) {
+  return '<div class="row ' + cls + '"><span class="name">' + name + ' = (</span>' +
+    '<input type="number" id="' + name + 'x" min="-4" max="4" step="1" aria-label="First entry of ' + name + '">' +
+    '<span class="name">,</span><input type="number" id="' + name + 'y" min="-4" max="4" step="1" aria-label="Second entry of ' + name + '">' +
+    '<span class="name">)</span></div>';
+}
+function slider(id, label, cls, min, max, step) {
+  return '<div class="row ' + cls + '"><label for="' + id + '">' + label + ' =</label><input type="range" id="' + id + '" min="' + min +
+    '" max="' + max + '" step="' + step + '"><output id="' + id + 'out" for="' + id + '"></output></div>';
+}
+$("controls").innerHTML = numbers("v", "v") +
+  (KIND === "two" ? numbers("w", "w") : "") +
+  (KIND === "collinear" ? '<div class="row w"><span class="name">w = <span id="ktxt"></span>v = <span id="wtxt"></span></span></div>' + slider("k", "multiple of v used for w", "w", -2, 2, 0.5) : "") +
+  slider("t", KIND === "one" ? "t" : "t (multiplies v)", "v", -3, 3, 0.25) +
+  (KIND === "one" ? "" : slider("s", "s (multiplies w)", "w", -3, 3, 0.25));
+
+// ---------- picture ----------
+var B = JXG.JSXGraph.initBoard("box", { boundingbox: [-8, 8, 8, -8], axis: false, keepaspectratio: true, showNavigation: false,
+  showCopyright: false, pan: { enabled: false }, zoom: { wheel: false, pinch: false }, keyboard: { enabled: false } });
+var GRID = { fixed: true, highlight: false, strokeColor: "#dfe5ea", strokeWidth: 1, straightFirst: false, straightLast: false };
+for (var i = -7; i <= 7; i++) {
+  B.create("segment", [[i, -8], [i, 8]], GRID); B.create("segment", [[-8, i], [8, i]], GRID);
+}
+var AX = { fixed: true, highlight: false, strokeColor: "#4a5560", strokeWidth: 1.5 };
+B.create("line", [[0, 0], [1, 0]], AX); B.create("line", [[0, 0], [0, 1]], AX);
+B.create("text", [7.3, -0.6, "x"], { fixed: true, highlight: false, fontSize: 15 }); B.create("text", [0.25, 7.5, "y"], { fixed: true, highlight: false, fontSize: 15 });
+
+function sum() { return KIND === "one" ? [st.t * st.v[0], st.t * st.v[1]] : [st.t * st.v[0] + st.s * st.w[0], st.t * st.v[1] + st.s * st.w[1]]; }
+function dim() { var a = st.v, b = KIND === "one" ? [0, 0] : st.w; if (zero(a) && zero(b)) return 0; return a[0] * b[1] - a[1] * b[0] === 0 ? 1 : 2; }
+function dir() { return !zero(st.v) ? st.v : st.w; }
+
+// whole span: shaded plane, or a line
+B.create("polygon", [[-8, -8], [8, -8], [8, 8], [-8, 8]], { fixed: true, highlight: false, fillColor: "#8e44ad", fillOpacity: 0.16, hasInnerPoints: false,
+  vertices: { visible: false }, borders: { visible: false }, visible: function () { return st.show && dim() === 2; } });
+for (var m = -6; m <= 6; m++) (function (m) {
+  if (KIND !== "two") return;
+  var o = { fixed: true, highlight: false, strokeColor: "#8e44ad", strokeOpacity: 0.55, strokeWidth: 1.5, visible: function () { return st.show && dim() === 2; } };
+  var P = function (f) { return B.create("point", [function () { return m * st.v[0] + f * st.w[0]; }, function () { return m * st.v[1] + f * st.w[1]; }], { visible: false, fixed: true }); };
+  B.create("line", [P(0), P(1)], o);
+})(m);
+var O = B.create("point", [0, 0], { visible: false, fixed: true });
+var D = B.create("point", [function () { return dim() ? dir()[0] : 1; }, function () { return dim() ? dir()[1] : 0; }], { visible: false, fixed: true });
+B.create("line", [O, D], { fixed: true, highlight: false, strokeColor: "#8e44ad", strokeWidth: 5, strokeOpacity: 0.45, visible: function () { return st.show && dim() === 1; } });
+
+// parallelogram sides
+var TV = B.create("point", [function () { return st.t * st.v[0]; }, function () { return st.t * st.v[1]; }], { visible: false, fixed: true });
+var SW = B.create("point", [function () { return st.s * st.w[0]; }, function () { return st.s * st.w[1]; }], { visible: false, fixed: true });
+var R = B.create("point", [function () { return sum()[0]; }, function () { return sum()[1]; }], { name: "", fixed: true, highlight: false, size: 5, strokeColor: "#6a1b9a", fillColor: "#6a1b9a" });
+if (KIND !== "one") {
+  var DASH = { fixed: true, highlight: false, dash: 2, strokeWidth: 1.8, strokeColor: "#5b6770" };
+  [[O, TV], [O, SW], [TV, R], [SW, R]].forEach(function (p) { B.create("segment", p, DASH); });
+}
+B.create("arrow", [O, R], { fixed: true, highlight: false, strokeColor: "#6a1b9a", strokeWidth: 3, dash: 1, visible: function () { return !zero(sum()); } });
+
+// labels sit beside the arrow, on side +1 or -1
+function beside(p, side, far) { var n = Math.hypot(p[0], p[1]) || 1; return [p[0] - side * far * p[1] / n, p[1] + side * 0.85 * p[0] / n]; }
+function label(get, side, text, color, size) {
+  var c = function (i) { return function () { var p = get(), q = zero(p) ? [0.9, 0.9 * side] : beside(p, side, text.length > 1 ? 1.6 : 0.85); return Math.max(-7.2, Math.min(i ? 7.4 : 6.6, q[i])); }; };
+  B.create("text", [c(0), c(1), text], { fixed: true, highlight: false, fontSize: size, anchorX: "middle", anchorY: "middle", cssStyle: "font-weight:bold", cssDefaultStyle: "font-family:Georgia,serif", strokeColor: color, highlightStrokeColor: color });
+}
+function vector(key, color) {
+  var P = B.create("point", st[key].slice(), { name: "", size: 9, strokeColor: color, fillColor: color, fillOpacity: 0.25, strokeWidth: 2, highlightFillColor: color, highlightStrokeColor: color, showInfobox: false });
+  B.create("arrow", [O, P], { fixed: true, highlight: false, strokeColor: color, strokeWidth: 4, visible: function () { return !zero(st[key]); } });
+  label(function () { return st[key]; }, 1, key, color, 20);
+  P.on("drag", function () {
+    if (key === "w" && KIND === "collinear") {               // w can only slide along the line through v
+      var q = st.v[0] * st.v[0] + st.v[1] * st.v[1];
+      if (q) st.k = Math.max(-2, Math.min(2, Math.round(2 * (P.X() * st.v[0] + P.Y() * st.v[1]) / q) / 2));
+    } else st[key] = [clamp(P.X()), clamp(P.Y())];
+    draw();
+  });
+  return P;
+}
+var PV = vector("v", "#1a4e8a"), PW = KIND === "one" ? null : vector("w", "#a3211a");
+label(sum, -1, KIND === "one" ? "tv" : "tv + sw", "#6a1b9a", 18);
+
+// ---------- words ----------
+function message() {
+  var d = dim(), z = "The span is just a point, the origin, because every multiple of the zero vector is the zero vector.";
+  if (KIND === "one") return d === 0 ? "Now v is the zero vector. " + z : "tv always lies on the line through the origin in the direction of v. The span is that line.";
+  if (d === 0) return "Now v and w are both the zero vector. " + z;
+  if (KIND === "collinear") return "v and w lie on the same line, so tv + sw never leaves that line. The span is just a line! The second vector didn't add anything.";
+  if (zero(st.v) || zero(st.w)) return "One of the vectors is the zero vector, so it doesn't add anything. The span is just a line.";
+  if (d === 1) return "Careful! Now v and w lie on the same line, so tv + sw never leaves that line. The span is just a line.";
+  return "v and w do not lie on the same line, so tv + sw can reach any point. The span is all of the plane!!";
+}
+var busy = false, last = "";
+function draw() {
+  if (busy) return; busy = true;
+  if (KIND === "collinear") {
+    st.w = [st.k * st.v[0], st.k * st.v[1]];
+    $("k").value = st.k; $("kout").textContent = num(st.k); $("ktxt").textContent = st.k === 1 ? "" : st.k === -1 ? "\u2212" : num(st.k); $("wtxt").textContent = pt(st.w);
+  }
+  if (KIND === "two") { if (document.activeElement !== $("wx")) $("wx").value = st.w[0]; if (document.activeElement !== $("wy")) $("wy").value = st.w[1]; }
+  if (document.activeElement !== $("vx")) $("vx").value = st.v[0]; if (document.activeElement !== $("vy")) $("vy").value = st.v[1];
+  $("t").value = st.t; $("tout").textContent = num(st.t);
+  if (KIND !== "one") { $("s").value = st.s; $("sout").textContent = num(st.s); }
+  PV.setPosition(JXG.COORDS_BY_USER, st.v); if (PW) PW.setPosition(JXG.COORDS_BY_USER, st.w);
+  B.fullUpdate();
+  $("combo").textContent = KIND === "one" ? "tv = " + num(st.t) + pt(st.v) + " = " + pt(sum())
+    : "tv + sw = " + num(st.t) + pt(st.v) + " + " + (st.s < 0 ? "(" + num(st.s) + ")" : num(st.s)) + pt(st.w) + " = " + pt(sum());
+  var m = message(); if (m !== last) { $("msg").textContent = m; last = m; }
+  $("box").setAttribute("aria-label", "Graph of " + (KIND === "one" ? "v = " + pt(st.v) + " and its multiple tv" : "v = " + pt(st.v) + ", w = " + pt(st.w) + ", and the combination tv + sw") +
+    (st.show ? ", with the whole span " + ["marked at the origin", "drawn as a line", "shaded as the whole plane"][dim()] : "") + ".");
+  busy = false; fit();
+}
+function bind(id, f) { $(id).addEventListener("input", function () { if (this.value !== "" && this.value !== "-") { f(parseFloat(this.value)); draw(); } }); }
+["v", "w"].forEach(function (key) {
+  if (key === "w" && KIND !== "two") return;
+  [["x", 0], ["y", 1]].forEach(function (c) {
+    bind(key + c[0], function (x) { st[key][c[1]] = clamp(x); });
+    $(key + c[0]).addEventListener("blur", function () { this.value = st[key][c[1]]; });
+  });
+});
+bind("t", function (x) { st.t = x; }); if (KIND !== "one") bind("s", function (x) { st.s = x; }); if (KIND === "collinear") bind("k", function (x) { st.k = x; });
+$("show").addEventListener("click", function () {
+  st.show = !st.show; this.setAttribute("aria-pressed", String(st.show)); this.textContent = st.show ? "Hide the whole span" : "Show the whole span"; draw();
+});
+// Make the frame as tall as the graph and controls, so nothing is cut off on phones.
+function fit() {
+  try { var f = window.frameElement; if (f) { f.style.width = "100%"; f.style.aspectRatio = "auto"; f.style.height = document.querySelector("main").offsetHeight + 4 + "px"; } } catch (err) {}
+}
+window.addEventListener("resize", function () { var b = $("box"); B.resizeContainer(b.clientWidth, b.clientHeight, true); B.setBoundingBox([-8, 8, 8, -8], true); fit(); });
+new ResizeObserver(fit).observe(document.querySelector("main"));
+draw();
+</script>
+</body>
+</html>

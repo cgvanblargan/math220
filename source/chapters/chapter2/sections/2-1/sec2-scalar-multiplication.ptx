@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-scalar-multiplication">
+  <title>Scalar Multiplication and Algebraic Properties</title>
+
+  <p>
+    We show how to multiply a vector by a scalar (a constant real number)! We also discuss a few algebraic properties of vector addition and
+    scalar multiplication, which you will most likely just do automatically and not really memorize.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-scalar-multiplication">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="iGfy9UQHMKM" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <definition xml:id="def-scalar-multiplication">
+    <title>Scalar Multiplication</title>
+    <statement>
+      <p>
+        Suppose <m>c</m> is a scalar and <m>\vec{v}</m> is a vector. To find <m>c\vec{v}</m>, multiply every component of <m>\vec{v}</m> by
+        <m>c</m>:
+        <me>c\vec{v} = c\begin{bmatrix} v_1 \\ v_2 \\ \vdots \\ v_n \end{bmatrix} = \begin{bmatrix} cv_1 \\ cv_2 \\ \vdots \\ cv_n \end{bmatrix}</me>
+      </p>
+    </statement>
+  </definition>
+
+  <p>
+    For example,
+    <me>2\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} = \begin{bmatrix} 2 \cdot 1 \\ 2 \cdot 2 \\ 2 \cdot 3 \end{bmatrix} = \begin{bmatrix} 2 \\ 4 \\ 6 \end{bmatrix}.</me>
+  </p>
+
+  <example xml:id="ex-scalar-geometry">
+    <title>What Does Scalar Multiplication Look Like?</title>
+    <introduction>
+      <p>
+        Scalar multiplication has some pretty nice geometric interpretations. Let's see this with what appears to be our favorite vector,
+        <m>\vec{v} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>!! Compute each multiple below, and describe what it looks like compared to <m>\vec{v}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>3\vec{v}</m></p></statement>
+      <solution><p>
+        <me>3\vec{v} = 3\begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}</me>
+        This stretches <m>\vec{v}</m> by a factor of <m>3</m>. It is three times as long, in the same direction, and it lies on the same line as
+        <m>\vec{v}</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>-\vec{v}</m></p></statement>
+      <solution><p>
+        <me>-\vec{v} = \begin{bmatrix} -1 \\ -2 \end{bmatrix}</me>
+        This flips <m>\vec{v}</m> over the origin. It has the opposite direction, but it still has the same length.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>-3\vec{v}</m></p></statement>
+      <solution><p>
+        <me>-3\vec{v} = \begin{bmatrix} -3 \\ -6 \end{bmatrix}</me>
+        This does both of the previous things! The <m>3</m> scales <m>\vec{v}</m> by a factor of <m>3</m>, and the negative sign changes the
+        direction.</p></solution>
+    </task>
+  </example>
+
+  <p>
+    Here they all are on the same graph. Notice that every multiple of <m>\vec{v}</m> lies on the same line through the origin. This will be really
+    important when we get to span!
+  </p>
+
+  <image source="vector-scalar" width="45%">
+      <shortdescription>The vectors v = (1, 2), 3v = (3, 6), negative v = (-1, -2), and -3v = (-3, -6), all lying on one line through the origin.</shortdescription>
+    </image>
+
+  <p>
+    Next is a big list of properties. It might look intimidating, but basically this list is saying these are all things you would want to be
+    true naturally, and they are true! The <term>zero vector</term>, <m>\vec{0}</m>, is the vector with a <m>0</m> in every component.
+  </p>
+
+  <fact xml:id="fact-vector-properties">
+    <title>Algebraic Properties of Vectors</title>
+    <statement>
+      <p>
+        For all <m>\vec{u}</m>, <m>\vec{v}</m>, and <m>\vec{w}</m> in <m>\R^n</m> and all scalars <m>c</m> and <m>d</m>:
+        <ol marker="1.">
+          <li><p><m>\vec{v} + \vec{w} = \vec{w} + \vec{v}</m> (commutativity)</p></li>
+          <li><p><m>(\vec{u} + \vec{v}) + \vec{w} = \vec{u} + (\vec{v} + \vec{w})</m> (associativity)</p></li>
+          <li><p><m>\vec{v} + \vec{0} = \vec{v}</m></p></li>
+          <li><p><m>\vec{v} + (-\vec{v}) = \vec{0}</m> (all of the components cancel)</p></li>
+          <li><p><m>c(\vec{v} + \vec{w}) = c\vec{v} + c\vec{w}</m> (distribute the scalar to both vectors)</p></li>
+          <li><p><m>(c + d)\vec{v} = c\vec{v} + d\vec{v}</m> (distribute the vector to both scalars)</p></li>
+          <li><p><m>c(d\vec{v}) = (cd)\vec{v}</m> (group the scalars together)</p></li>
+          <li><p><m>1\vec{v} = \vec{v}</m></p></li>
+        </ol>
+      </p>
+    </statement>
+  </fact>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-scalar-multiplication">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>To find <m>c\vec{v}</m>, multiply every component of <m>\vec{v}</m> by <m>c</m>.</p></li>
+        <li><p>Every multiple of <m>\vec{v}</m> lies on the same line as <m>\vec{v}</m>. The scalar changes the length, and a negative scalar flips the direction.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-scalar-multiplication" iframe="question-form.html?page=Scalar+Multiplication+and+Algebraic+Properties" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

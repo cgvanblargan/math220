@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-what-span-looks-like">
+  <title>What Does a Span Look Like?</title>
+
+  <introduction>
+    <p>
+      We want to understand what the subspace spanned by vectors might look like. We consider simple cases, where we have between 1 and 3 vectors
+      living in either <m>\R^2</m> or <m>\R^3</m>. We will see examples where the span is a point, a line, a plane, and a 3D space!
+    </p>
+    <p>
+      <alert>These notes go beyond the video.</alert> Watch the video first for the main idea. Then use the pictures, interactive graphs, and extra
+      examples below to build a deeper understanding of what a span looks like.
+    </p>
+
+    <!-- VIDEO -->
+    <figure xml:id="video-subsec-what-span-looks-like">
+      <caption>Watch this first. The notes below cover the video and then go further.</caption>
+      <video youtube="H7A6rW8LfQI" width="100%" preview="default"/>
+    </figure>
+  </introduction>
+
+  <!-- ==================== SPAN IN R^2 ==================== -->
+  <subsubsection xml:id="subsubsec-span-r2">
+    <title>Span in <m>\R^2</m></title>
+
+    <fact xml:id="fact-span-r2">
+      <title>Span in <m>\R^2</m></title>
+      <statement>
+        <p>
+          The span of vectors in <m>\R^2</m> is either:
+          <ul>
+            <li><p>a <alert>point</alert> (just the origin),</p></li>
+            <li><p>a <alert>line</alert> through the origin, or</p></li>
+            <li><p>a <alert>plane</alert> (all of <m>\R^2</m>).</p></li>
+          </ul>
+        </p>
+      </statement>
+    </fact>
+
+    <p>
+      Let's see how each one happens.
+    </p>
+
+    <paragraphs xml:id="par-r2-point">
+      <title>Just the zero vector: a point</title>
+      <p>
+        This happens in one special case, <m>\operatorname{span}\{\vec{0}\}</m>. The span is all multiples of the zero vector, but every multiple of
+        <m>\vec{0}</m> is just <m>\vec{0}</m>! For example, <m>3\vec{0} = \vec{0}</m>. So the only vector in the span is the zero vector, which is
+        the point at the origin.
+      </p>
+      <image source="span-r2-point" width="38%">
+      <shortdescription>A single point at the origin.</shortdescription>
+    </image>
+    </paragraphs>
+
+    <paragraphs xml:id="par-r2-line">
+      <title>One nonzero vector: a line</title>
+      <p>
+        The span of one nonzero vector <m>\vec{v}</m> is all scalar multiples of <m>\vec{v}</m>. When we multiply <m>\vec{v}</m> by <m>t</m>, we are
+        just scaling its length (and flipping the direction if <m>t</m> is negative). So <m>t\vec{v}</m> is always on the line through the origin in the
+        direction of <m>\vec{v}</m>.
+      </p>
+      <p>
+        For example, if <m>\vec{v} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>, then
+        <me>t\vec{v} = t\begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} t \\ 2t \end{bmatrix}.</me>
+        So the span is all of the points in the form <m>(t, 2t)</m>, which is a line!
+      </p>
+      <image source="span-r2-line" width="46%">
+      <shortdescription>One vector v from the origin. Its span is the line through the origin in the direction of v.</shortdescription>
+    </image>
+    </paragraphs>
+
+    <p>
+      <alert>Try it!</alert> Move <m>\vec{v}</m>, and change <m>t</m>. Can you ever get <m>t\vec{v}</m> off of the line? You can drag the round handles, or use the number boxes and sliders.
+    </p>
+    <interactive xml:id="interactive-span-one" iframe="interactive-span-r2.html?case=one" width="100%" aspect="3:4">
+      <shortdescription>Graph of one vector v and its multiple tv. Controls change v and t, and text below the graph describes the span.</shortdescription>
+    </interactive>
+
+    <paragraphs xml:id="par-r2-collinear">
+      <title>Two vectors on the same line: still a line</title>
+      <p>
+        Now take two vectors, but suppose <m>\vec{w}</m> is a multiple of <m>\vec{v}</m>. We say the vectors are <term>collinear</term>, which means
+        they lie on the same line. When you take linear combinations of them, you just keep getting things on that same line! So even though there are two
+        vectors, the span is still just a line. The second vector is <term>redundant</term>. It doesn't add anything new to the span.
+      </p>
+      <image source="span-r2-collinear" width="46%">
+      <shortdescription>Vectors v and w = -2v point in opposite directions along the same line through the origin. Their span is that line.</shortdescription>
+    </image>
+    </paragraphs>
+
+    <p>
+      <alert>Try it!</alert> In this graph, <m>\vec{w}</m> can only slide along the line through <m>\vec{v}</m>. Change <m>t</m> and <m>s</m>, and watch where
+      <m>t\vec{v} + s\vec{w}</m> goes. You can drag the round handles, or use the number boxes and sliders.
+    </p>
+    <interactive xml:id="interactive-span-collinear" iframe="interactive-span-r2.html?case=collinear" width="100%" aspect="3:4">
+      <shortdescription>Graph of two collinear vectors v and w and the combination tv + sw. Controls change v, w, t, and s, and text below the graph describes the span.</shortdescription>
+    </interactive>
+
+    <paragraphs xml:id="par-r2-plane">
+      <title>Two vectors not on the same line: the whole plane</title>
+      <p>
+        If <m>\vec{v}</m> and <m>\vec{w}</m> do <em>not</em> lie on the same line, then they give us two different directions to move in. We can go as far as
+        we want in the direction of <m>\vec{v}</m>, and then as far as we want in the direction of <m>\vec{w}</m>. As we keep adding different multiples of
+        <m>\vec{v}</m> and <m>\vec{w}</m> together, we fill in the entire plane, just like we saw on the last page!!
+      </p>
+      <image source="span-r2-plane" width="46%">
+      <shortdescription>Vectors v and w point in different directions. Lines in the direction of w through every multiple of v fill the whole plane.</shortdescription>
+    </image>
+    </paragraphs>
+
+    <p>
+      <alert>Try it!</alert> Pick any point on the graph. Can you find a <m>t</m> and <m>s</m> that get you close to it? Then try moving <m>\vec{w}</m> onto the
+      same line as <m>\vec{v}</m>, and see what happens to the span. You can drag the round handles, or use the number boxes and sliders.
+    </p>
+    <interactive xml:id="interactive-span-two" iframe="interactive-span-r2.html?case=two" width="100%" aspect="3:4">
+      <shortdescription>Graph of two vectors v and w and the combination tv + sw. Controls change v, w, t, and s, and text below the graph describes the span.</shortdescription>
+    </interactive>
+
+    <p>
+      What about three or more vectors in <m>\R^2</m>? Once two of them are not on the same line, we already have all of <m>\R^2</m>. There is no way to get
+      anything more in the span!
+    </p>
+  </subsubsection>
+
+  <!-- ==================== SPAN IN R^3 ==================== -->
+  <subsubsection xml:id="subsubsec-span-r3">
+    <title>Span in <m>\R^3</m></title>
+
+    <fact xml:id="fact-span-r3">
+      <title>Span in <m>\R^3</m></title>
+      <statement>
+        <p>
+          The span of vectors in <m>\R^3</m> is either:
+          <ul>
+            <li><p>a <alert>point</alert> (just the origin): <m>\operatorname{span}\{\vec{0}\}</m>,</p></li>
+            <li><p>a <alert>line</alert> through the origin: for example, <m>\operatorname{span}\{\vec{v}\}</m> with <m>\vec{v}</m> nonzero,</p></li>
+            <li><p>a <alert>plane</alert> through the origin: for example, <m>\operatorname{span}\{\vec{v}, \vec{w}\}</m> with <m>\vec{v}</m> and
+            <m>\vec{w}</m> nonzero and not on the same line, or</p></li>
+            <li><p><alert>3D space</alert> (all of <m>\R^3</m>): for example, <m>\operatorname{span}\{\vec{v}, \vec{w}, \vec{u}\}</m> with all three nonzero
+            and not on the same plane.</p></li>
+          </ul>
+        </p>
+      </statement>
+    </fact>
+
+    <p>
+      Getting a point or a line works the same way as in <m>\R^2</m>. They just live in a different space! For the pictures, we will use the vectors from the
+      video:
+      <me>\vec{v} = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}, \quad \vec{w} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}, \quad \vec{u} = \begin{bmatrix} 1 \\ -2 \\ 2 \end{bmatrix}</me>
+    </p>
+
+    <paragraphs xml:id="par-r3-line">
+      <title>One nonzero vector: a line in <m>\R^3</m></title>
+      <p>
+        <m>\operatorname{span}\{\vec{v}\}</m> is all vectors in the form <m>t\vec{v} = \begin{bmatrix} t \\ t \\ t \end{bmatrix}</m>. This is the line through the origin in the
+        direction of <m>\vec{v}</m>. If we add more vectors on this same line, like <m>\begin{bmatrix} 2 \\ 2 \\ 2 \end{bmatrix}</m>, the span is still just this line.
+      </p>
+      <image source="span-r3-line" width="55%">
+      <shortdescription>In three dimensions, the span of v = (1, 1, 1) is a line through the origin.</shortdescription>
+    </image>
+    </paragraphs>
+
+    <paragraphs xml:id="par-r3-plane">
+      <title>Two vectors not on the same line: a plane in <m>\R^3</m></title>
+      <p>
+        <m>\vec{v}</m> and <m>\vec{w}</m> are not multiples of each other, so they don't lie on the same line. There is a unique plane through the origin that
+        both of them lie on, and the span is exactly that plane:
+      </p>
+      <image source="span-r3-plane" width="58%">
+      <shortdescription>A tilted, see-through plane through the origin. The vectors v = (1, 1, 1) and w = (1, 2, 3) both lie flat in it.</shortdescription>
+    </image>
+      <p>
+        Imagine changing <m>t</m> and <m>s</m> in <m>t\vec{v} + s\vec{w}</m>. The tip of the vector moves all around the plane, but it never comes off of it. In
+        the video, this is the part where the graph is moving.
+      </p>
+      <p>
+        <alert>Careful!</alert> This is <em>a plane in</em> <m>\R^3</m>. It is <em>not</em> <m>\R^2</m>, even though they are both planes. The vectors here have three
+        components, so everything in the span lives in <m>\R^3</m>.
+      </p>
+    </paragraphs>
+
+    <paragraphs xml:id="par-r3-coplanar">
+      <title>Three vectors on the same plane: still just that plane</title>
+      <p>
+        Three vectors do <em>not</em> automatically give you all of <m>\R^3</m>! For example, let's add in a third vector, <m>\begin{bmatrix} 2 \\ 3 \\ 4 \end{bmatrix}</m>. This is just
+        <m>\vec{v} + \vec{w}</m>, so it was already in <m>\operatorname{span}\{\vec{v}, \vec{w}\}</m>. It lies on the same plane as <m>\vec{v}</m> and
+        <m>\vec{w}</m>. (We say the three vectors are <term>coplanar</term>.)
+      </p>
+      <image source="span-r3-coplanar" width="58%">
+      <shortdescription>The same plane, with v, w, and v + w all lying flat in it. The vector v + w is the diagonal of the parallelogram made by v and w.</shortdescription>
+    </image>
+      <p>
+        Any combination of these three vectors stays on the plane. So the third vector is redundant, and
+        <me>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}, \begin{bmatrix} 2 \\ 3 \\ 4 \end{bmatrix} \right\} = \operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} \right\},</me>
+        which is still a plane in <m>\R^3</m>.
+      </p>
+    </paragraphs>
+
+    <paragraphs xml:id="par-r3-all">
+      <title>Three vectors not on the same plane: all of <m>\R^3</m></title>
+      <p>
+        So what does it take to get all of <m>\R^3</m>? Any two vectors lie on a plane together, so we need a third vector that does <em>not</em> lie on that plane.
+        The vector <m>\vec{u} = \begin{bmatrix} 1 \\ -2 \\ 2 \end{bmatrix}</m> sticks out of the plane:
+      </p>
+      <image source="span-r3-all" width="58%">
+      <shortdescription>The plane containing v and w, with a third vector u sticking out of it. Parallel lines in the direction of u pass through many points of the plane.</shortdescription>
+    </image>
+      <p>
+        Now we look at all combinations <m>r\vec{u} + t\vec{v} + s\vec{w}</m>. Here is how to picture it:
+        <ol marker="1.">
+          <li><p>Using <m>t\vec{v} + s\vec{w}</m>, we can get to any point on the plane.</p></li>
+          <li><p>From that point, adding multiples of <m>\vec{u}</m> gives us a whole line in the direction of <m>\vec{u}</m> through that point.</p></li>
+          <li><p>We can do this at <em>every</em> point on the plane, and all of those lines together fill in the entire 3D space!!</p></li>
+        </ol>
+        So <m>\operatorname{span}\{\vec{v}, \vec{w}, \vec{u}\}</m> is all of <m>\R^3</m>. And if the vectors live in <m>\R^3</m>, we can't get anything more than
+        that, no matter how many vectors we add.
+      </p>
+    </paragraphs>
+
+    <remark xml:id="rem-through-origin">
+      <title>Every Span Goes Through the Origin</title>
+      <p>
+        If you make all of the weights <m>0</m>, you get <m>\vec{0}</m>. So <m>\vec{0}</m> is in <em>every</em> span! Since this is always true, we often leave out
+        <q>through the origin</q> when we describe a span, and just say <q>a line in <m>\R^2</m></q> or <q>a plane in <m>\R^3</m>.</q>
+      </p>
+      <p>
+        If you want a line that does not go through the origin, you can shift it by another vector, like <m>\vec{w} + t\vec{v}</m>. But that is not a span.
+      </p>
+    </remark>
+  </subsubsection>
+
+  <!-- ==================== THE BIG IDEA AND EXAMPLES ==================== -->
+  <subsubsection xml:id="subsubsec-span-examples">
+    <title>What is This Span?</title>
+
+    <assemblage xml:id="big-idea-span">
+      <title>The Big Idea</title>
+      <p>
+        <alert>The number of vectors doesn't tell you the span.</alert> What matters is whether each new vector points somewhere the others can't already reach.
+        <ul>
+          <li><p>If it does, the span grows: from a point, to a line, to a plane, to all of <m>\R^3</m>!</p></li>
+          <li><p>If it doesn't, the new vector is redundant, and the span stays the same.</p></li>
+        </ul>
+        So to describe a span, go through the vectors and remove any that are redundant.
+      </p>
+    </assemblage>
+
+    <example xml:id="ex-describe-span-r2">
+      <title>Describing Spans in <m>\R^2</m></title>
+      <introduction>
+        <p>
+          Give a geometric description of each span. Your answer should look like <q>a line in <m>\R^2</m></q> or <q>all of <m>\R^2</m>.</q>
+        </p>
+      </introduction>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>A line in <m>\R^2</m>. It is the span of one nonzero vector that lives in <m>\R^2</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \end{bmatrix}, \begin{bmatrix} 6 \\ -2 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>A line in <m>\R^2</m>. The vector <m>\begin{bmatrix} 6 \\ -2 \end{bmatrix}</m> is a multiple of <m>\begin{bmatrix} 3 \\ -1 \end{bmatrix}</m>, so it is redundant. Another way to say this
+        is that <m>\begin{bmatrix} 6 \\ -2 \end{bmatrix}</m> is already in <m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \end{bmatrix} \right\}</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \end{bmatrix}, \begin{bmatrix} -3 \\ 1 \end{bmatrix}, \begin{bmatrix} 6 \\ -2 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>Still a line in <m>\R^2</m>! There are three vectors, but they are all multiples of each other, so they are all on the same
+        line.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \end{bmatrix}, \begin{bmatrix} 3 \\ -2 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>All of <m>\R^2</m>. These vectors are not multiples of each other, so they are not on the same line. The second vector adds another
+        dimension to the span.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \end{bmatrix}, \begin{bmatrix} 3 \\ -2 \end{bmatrix}, \begin{bmatrix} 4 \\ 0 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>All of <m>\R^2</m>. The first two vectors already get us all of <m>\R^2</m>, so there is no way to get anything more in the span.</p></solution>
+    </task>
+    </example>
+
+    <example xml:id="ex-describe-span-r3">
+      <title>Describing Spans in <m>\R^3</m></title>
+      <introduction>
+        <p>
+          Give a geometric description of each span. These get harder as you go!
+        </p>
+      </introduction>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 0 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>A line in <m>\R^3</m>. It is the span of one nonzero vector that lives in <m>\R^3</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 0 \end{bmatrix}, \begin{bmatrix} 6 \\ -2 \\ 0 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>A line in <m>\R^3</m>. The vector <m>\begin{bmatrix} 6 \\ -2 \\ 0 \end{bmatrix}</m> is <m>2\begin{bmatrix} 3 \\ -1 \\ 0 \end{bmatrix}</m>, so it is already on the line, and it does not change
+        the span.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>A line in <m>\R^3</m>. The line <m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 0 \end{bmatrix} \right\}</m> already contains the origin, so adding in <m>\vec{0}</m> won't change anything. In fact,
+        <m>\vec{0}</m> will <em>never</em> change a span, unless it's the only vector in the set!</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ -2 \\ 0 \end{bmatrix} \right\}</m></p></statement>
+      <solution>
+        <p>
+          A plane in <m>\R^3</m>. The two vectors are not multiples of each other, so they are not on the same line.
+        </p>
+        <p>
+          We can even write out what the points on this plane look like:
+          <me>s\begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix} + t\begin{bmatrix} 4 \\ -2 \\ 0 \end{bmatrix} = \begin{bmatrix} 3s + 4t \\ -s - 2t \\ s \end{bmatrix}</me>
+          So the plane is all of the points in the form <m>(3s + 4t,\; -s - 2t,\; s)</m>.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ -2 \\ 0 \end{bmatrix}, \begin{bmatrix} 6 \\ -2 \\ 2 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>A plane in <m>\R^3</m>. The vector <m>\begin{bmatrix} 6 \\ -2 \\ 2 \end{bmatrix}</m> is a multiple of <m>\begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix}</m>, so it is redundant. After we remove it, we have the
+        two vectors from the last part.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ -2 \\ 0 \end{bmatrix}, \begin{bmatrix} 10 \\ -4 \\ 2 \end{bmatrix} \right\}</m></p></statement>
+      <solution>
+        <p>
+          A plane in <m>\R^3</m>. This is similar to the last part, but it takes more work to see that the third vector does not add to the span. It is not a multiple
+          of either of the other two, but it <em>is</em> a linear combination of them:
+          <me>\begin{bmatrix} 10 \\ -4 \\ 2 \end{bmatrix} = 2\begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix} + \begin{bmatrix} 4 \\ -2 \\ 0 \end{bmatrix}</me>
+          So it is on the same plane as the first two vectors, and it is redundant!
+        </p>
+        <p>
+          It's hard to just see this one. Soon, we will learn a test that can find it for us.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ -2 \\ 0 \end{bmatrix}, \begin{bmatrix} 10 \\ -4 \\ 2 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>A plane in <m>\R^3</m>. This is the last part with <m>\vec{0}</m> added in, and <m>\vec{0}</m> never adds to the span.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ -1 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ -2 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \right\}</m></p></statement>
+      <solution>
+        <p>
+          All of <m>\R^3</m>!! The first two vectors give us a plane, so we need to check whether <m>\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}</m> is on it.
+        </p>
+        <p>
+          From part (d), the points on the plane are in the form <m>(3s + 4t,\; -s - 2t,\; s)</m>. To get <m>(0, 0, 1)</m>, the last component says
+          <m>s = 1</m>. Then the second component says <m>-1 - 2t = 0</m>, so <m>t = -\frac{1}{2}</m>. But then the first component is
+          <m>3(1) + 4\left(-\frac{1}{2}\right) = 1</m>, not <m>0</m>. So <m>\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}</m> is not on the plane, and with three vectors that don't lie on the same
+          plane, we get all of <m>\R^3</m>.
+        </p>
+      </solution>
+    </task>
+    </example>
+
+    <!-- SUMMARY -->
+    <assemblage xml:id="summary-subsec-what-span-looks-like">
+      <title>Summary of Main Ideas</title>
+      <p>
+        <ul>
+          <li><p><alert>A point:</alert> only <m>\operatorname{span}\{\vec{0}\}</m>.</p></li>
+          <li><p><alert>A line:</alert> one nonzero vector, or several vectors that are all on the same line.</p></li>
+          <li><p><alert>A plane:</alert> two vectors not on the same line, or more vectors that are all on the same plane. In <m>\R^2</m>, this is all of
+          <m>\R^2</m>.</p></li>
+          <li><p><alert>All of <m>\R^3</m>:</alert> three vectors in <m>\R^3</m> that are not on the same plane.</p></li>
+        </ul>
+        Redundant vectors never change the span, so remove those first!
+      </p>
+    </assemblage>
+
+    <!-- OPTIONAL VIDEO -->
+    <note xml:id="note-3b1b-span">
+      <title>Want to See It Another Way?</title>
+      <p>
+        This is optional, but 3Blue1Brown is a math YouTuber with really well made videos that help you see the big ideas. They won't help you do the problems in this
+        course, but they offer a unique perspective! Try
+        <url href="https://www.youtube.com/watch?v=k7RM-ot2NWY" visual="youtube.com/watch?v=k7RM-ot2NWY">Linear combinations, span, and basis vectors</url>. (We will get to
+        basis soon.)
+      </p>
+    </note>
+
+    <!-- QUESTION FORM -->
+    <interactive xml:id="question-form-subsec-what-span-looks-like" iframe="question-form.html?page=What+Does+a+Span+Look+Like%3F" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about this page</shortdescription>
+    </interactive>
+  </subsubsection>
+</subsection>

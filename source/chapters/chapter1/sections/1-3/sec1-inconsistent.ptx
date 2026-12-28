@@ -31,6 +31,11 @@
     </statement>
   </definition>
 
+  <p>
+    The real takeaway is that if there is a solution, there is either exactly one or infinitely many. You can't have just five solutions,
+    for example.
+  </p>
+
   <example xml:id="ex-three-possibilities">
     <title>The Three Possibilities with Two Lines</title>
     <introduction>
@@ -61,7 +66,8 @@
             <mrow>x - 2y \amp= 1</mrow>
             <mrow>2x - 4y \amp= 2</mrow>
           </md>
-          The second equation is just <m>2</m> times the first, so these are the same line. Every point on the line is a solution.
+          If you multiply the first equation by <m>2</m>, you get the second equation, so these are the same line. Every point along the line
+          is a solution.
         </p>
         <image source="lines-same" width="55%">
           <shortdescription>Two equations that graph as the same line, one drawn on top of the other.</shortdescription>
@@ -76,7 +82,8 @@
             <mrow>x - 2y \amp= 1</mrow>
             <mrow>2x - 4y \amp= 8</mrow>
           </md>
-          The lines are parallel, so they never cross.
+          This is almost the same as the last system, but the <m>2</m> on the right side is now an <m>8</m>. That shifts the second line, so
+          the lines are parallel and never cross.
         </p>
         <image source="lines-parallel" width="55%">
           <shortdescription>Two parallel lines that never cross.</shortdescription>
@@ -97,8 +104,13 @@
   </fact>
 
   <p>
-    As soon as you see a row like this, we know the system is inconsistent. A row like this will always appear in an echelon form
-    of an inconsistent system.
+    A row like this says that <m>0</m> is equal to some nonzero number, which is impossible. As soon as you see one, you know the system is
+    inconsistent, even if you haven't gotten to echelon form yet, so you don't have to go any further!
+  </p>
+
+  <p>
+    It also works the other way. Echelon form is not unique (see <xref ref="rem-uniqueness"/>), but no matter which echelon form you get to, a
+    row like this will always appear if the system is inconsistent.
   </p>
 
   <example xml:id="ex-inconsistent">
@@ -118,7 +130,7 @@
         <me>\left[\begin{array}{rr|r} 1 \amp 2 \amp 2 \\ 2 \amp 4 \amp 8 \end{array}\right]</me>
         Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>:
         <me>\leadsto \left[\begin{array}{rr|r} 1 \amp 2 \amp 2 \\ 0 \amp 0 \amp 4 \end{array}\right]</me>
-        Row 2 says <m>0x + 0y = 4</m>, or <m>0 = 4</m>. This can <em>never</em> happen! So there is no solution, and the system is
+        Row 2 says <m>0x + 0y = 4</m>, or <m>0 = 4</m>. This can <em>never</em> happen!! So there is no solution, and the system is
         inconsistent.
       </p>
     </solution>
@@ -129,7 +141,7 @@
     <title>Summary of Main Ideas</title>
     <p>
       <ul>
-        <li><p>A linear system has no solutions, a unique solution, or infinitely many solutions.</p></li>
+        <li><p>A linear system has no solutions, a unique solution, or infinitely many solutions. Nothing else is possible.</p></li>
         <li><p>A system is inconsistent when an echelon form of the augmented matrix has a row that is all zeros before the bar, with a nonzero number after it.</p></li>
       </ul>
     </p>

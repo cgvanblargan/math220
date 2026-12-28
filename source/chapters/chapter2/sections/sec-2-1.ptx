@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-2-1" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Vectors and Linear Combinations</title>
+
+  <introduction>
+    <p>
+      We start with what vectors are and what we can do with them. Then we connect them back to linear systems!
+    </p>
+  </introduction>
+
+  <xi:include href="./2-1/sec1-vectors.ptx"/>
+  <xi:include href="./2-1/sec2-scalar-multiplication.ptx"/>
+  <xi:include href="./2-1/sec3-linear-combinations.ptx"/>
+</section>

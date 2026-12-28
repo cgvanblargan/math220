@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-2-3" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Linear Independence</title>
+
+  <introduction>
+    <p>
+      Some vectors add something new to a span, and some are redundant. In this section, we learn how to tell the difference!
+    </p>
+  </introduction>
+
+  <xi:include href="./2-3/sec1-linear-independence.ptx"/>
+  <xi:include href="./2-3/sec2-pivot-test.ptx"/>
+</section>

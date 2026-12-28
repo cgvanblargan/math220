@@ -15,6 +15,10 @@
     <video youtube="kBhG0rTPCrg" width="100%" preview="default"/>
   </figure>
 
+  <p>
+    <alert>Video correction:</alert> At 7:21, the row operation should be <m>\Ro{2} \to \Ro{2} + \Ro{3}</m>.
+  </p>
+
   <!-- THE ALGORITHM -->
   <definition xml:id="def-gauss-jordan">
     <title>Gauss-Jordan Elimination</title>
@@ -28,6 +32,10 @@
       </p>
     </statement>
   </definition>
+
+  <p>
+    There is never only one way to row reduce a matrix, but this algorithm gives us a systematic way that always works!
+  </p>
 
   <!-- WORKED EXAMPLE: each step is visible, its computation is in a dropdown -->
   <example xml:id="ex-gauss-jordan">
@@ -50,7 +58,7 @@
       </statement>
       <solution>
         <p>
-          The leftmost nonzero column is column 1, so the pivot position is the top entry of column 1:
+          Column 1 is a nonzero column, since it has at least one nonzero entry. It is the leftmost one, so the pivot position is the top entry of column 1:
           <me>\begin{bmatrix} \boxed{0} \amp 3 \amp -6 \amp 6 \amp 4 \\ 3 \amp -7 \amp 8 \amp -5 \amp 8 \\ 3 \amp -8 \amp 10 \amp -7 \amp 7 \end{bmatrix}</me>
         </p>
       </solution>
@@ -66,7 +74,7 @@
       </statement>
       <solution>
         <p>
-          The pivot position has a <m>0</m> in it, so we swap rows 1 and 2, <m>\Ro{1} \leftrightarrow \Ro{2}</m>. Now the pivot is <m>3</m>:
+          The pivot position has a <m>0</m> in it, and we don't want that. We choose the <m>3</m> in row 2 to be our pivot, so we swap rows 1 and 2, <m>\Ro{1} \leftrightarrow \Ro{2}</m>. Now the pivot is <m>3</m>:
           <me>\leadsto \begin{bmatrix} \boxed{3} \amp -7 \amp 8 \amp -5 \amp 8 \\ 0 \amp 3 \amp -6 \amp 6 \amp 4 \\ 3 \amp -8 \amp 10 \amp -7 \amp 7 \end{bmatrix}</me>
         </p>
       </solution>
@@ -82,7 +90,7 @@
       <solution>
         <p>
           Row 2 already has a <m>0</m> below the pivot. We need to make the <m>3</m> in row 3 a zero, so we subtract row 1
-          from row 3, <m>\Ro{3} \to \Ro{3} - \Ro{1}</m>:
+          from row 3, <m>\Ro{3} \to \Ro{3} - \Ro{1}</m>. It is important that we are using row 1 here, since that is the row with the pivot:
           <me>\leadsto \begin{bmatrix} \boxed{3} \amp -7 \amp 8 \amp -5 \amp 8 \\ 0 \amp 3 \amp -6 \amp 6 \amp 4 \\ 0 \amp -1 \amp 2 \amp -2 \amp -1 \end{bmatrix}</me>
         </p>
       </solution>
@@ -103,14 +111,18 @@
           <me>\begin{bmatrix} 3 \amp -7 \amp 8 \amp -5 \amp 8 \\ 0 \amp \boxed{3} \amp -6 \amp 6 \amp 4 \\ 0 \amp -1 \amp 2 \amp -2 \amp -1 \end{bmatrix}</me>
         </p>
         <p>
-          We swap rows 2 and 3, <m>\Ro{2} \leftrightarrow \Ro{3}</m>, to make the pivot <m>-1</m>. (We didn't have to swap here, but it
-          avoids fractions.)
+          We swap rows 2 and 3, <m>\Ro{2} \leftrightarrow \Ro{3}</m>, to make the pivot <m>-1</m>. (We didn't have to swap here, since
+          <m>3</m> is already nonzero. But it is a lot easier to do row replacement when the pivot is <m>1</m> or <m>-1</m>.)
           <me>\leadsto \begin{bmatrix} 3 \amp -7 \amp 8 \amp -5 \amp 8 \\ 0 \amp \boxed{-1} \amp 2 \amp -2 \amp -1 \\ 0 \amp 3 \amp -6 \amp 6 \amp 4 \end{bmatrix}</me>
         </p>
         <p>
           Now make the <m>3</m> below the pivot a zero, using <m>\Ro{3} \to \Ro{3} + 3\Ro{2}</m>:
           <me>\leadsto \begin{bmatrix} \boxed{3} \amp -7 \amp 8 \amp -5 \amp 8 \\ 0 \amp \boxed{-1} \amp 2 \amp -2 \amp -1 \\ 0 \amp 0 \amp 0 \amp 0 \amp \boxed{1} \end{bmatrix}</me>
           This is in echelon form!
+        </p>
+        <p>
+          Notice that the <m>0</m> in the first column of row 3 stayed a <m>0</m>, because row 2 has a <m>0</m> there, too. This is an important part
+          of why the algorithm works. When we make our zeros in the right order, they stay zero.
         </p>
       </solution>
     </task>
@@ -125,12 +137,16 @@
       </statement>
       <solution>
         <p>
-          The rightmost pivot is the <m>1</m> in column 5. Make zeros above it, using <m>\Ro{1} \to \Ro{1} - 8\Ro{3}</m> and
+          The rightmost pivot is the <m>1</m> in column 5. We need to make the <m>8</m> and the <m>-1</m> above it zero. These two operations don't
+          affect each other, so we can do them at the same time, using <m>\Ro{1} \to \Ro{1} - 8\Ro{3}</m> and
           <m>\Ro{2} \to \Ro{2} + \Ro{3}</m>:
           <me>\leadsto \begin{bmatrix} 3 \amp -7 \amp 8 \amp -5 \amp 0 \\ 0 \amp -1 \amp 2 \amp -2 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp \boxed{1} \end{bmatrix}</me>
         </p>
         <p>
-          The next pivot is the <m>-1</m> in column 2. Scale row 2 by <m>-1</m> to make the pivot a <m>1</m> (written <m>-\Ro{2}</m>):
+          Everything to the left of the pivot in row 3 is zero, so nothing else in rows 1 and 2 changed. This is why we work from right to left!
+        </p>
+        <p>
+          The next pivot is the <m>-1</m> in column 2. In reduced echelon form, leading entries have to be <m>1</m>. Scale row 2 by <m>-1</m> to make the pivot a <m>1</m> (written <m>-\Ro{2}</m>):
           <me>\leadsto \begin{bmatrix} 3 \amp -7 \amp 8 \amp -5 \amp 0 \\ 0 \amp \boxed{1} \amp -2 \amp 2 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp \boxed{1} \end{bmatrix}</me>
           Then make a zero above it, using <m>\Ro{1} \to \Ro{1} + 7\Ro{2}</m>:
           <me>\leadsto \begin{bmatrix} 3 \amp 0 \amp -6 \amp 9 \amp 0 \\ 0 \amp \boxed{1} \amp -2 \amp 2 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp \boxed{1} \end{bmatrix}</me>
@@ -138,7 +154,7 @@
         <p>
           The last pivot is the <m>3</m> in column 1. Scale row 1 to make it a <m>1</m> (written <m>\tfrac{1}{3}\Ro{1}</m>):
           <me>\leadsto \begin{bmatrix} \boxed{1} \amp 0 \amp -2 \amp 3 \amp 0 \\ 0 \amp \boxed{1} \amp -2 \amp 2 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp \boxed{1} \end{bmatrix}</me>
-          This is in reduced echelon form!
+          This is in reduced echelon form!!
         </p>
       </solution>
     </task>
@@ -158,6 +174,7 @@
           <m>1</m>. This gets the matrix into reduced echelon form.
         </p></li>
       </ol>
+      Always use the row with the pivot to make the zeros. If you go in this order, the zeros you already made will stay zero.
     </p>
   </assemblage>
 

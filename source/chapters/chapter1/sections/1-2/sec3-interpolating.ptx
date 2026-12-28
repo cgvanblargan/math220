@@ -39,7 +39,8 @@
           <me>\leadsto \left[\begin{array}{rrr|r} \boxed{2} \amp 4 \amp -2 \amp 2 \\ 0 \amp \boxed{1} \amp 1 \amp 4 \\ 0 \amp 1 \amp 5 \amp 12 \end{array}\right]</me>
           Make a zero below the second pivot, using <m>\Ro{3} \to \Ro{3} - \Ro{2}</m>:
           <me>\leadsto \left[\begin{array}{rrr|r} \boxed{2} \amp 4 \amp -2 \amp 2 \\ 0 \amp \boxed{1} \amp 1 \amp 4 \\ 0 \amp 0 \amp \boxed{4} \amp 8 \end{array}\right]</me>
-          This is in echelon form.
+          Notice that the <m>0</m> in the first column of row 3 stayed the same, since there is a <m>0</m> above it in row 2. This always
+          happens when we follow the algorithm. The matrix is now in echelon form.
         </p>
       </solution>
     </task>
@@ -50,11 +51,12 @@
         <p>
           We pick up from the echelon form:
           <me>\left[\begin{array}{rrr|r} \boxed{2} \amp 4 \amp -2 \amp 2 \\ 0 \amp \boxed{1} \amp 1 \amp 4 \\ 0 \amp 0 \amp \boxed{4} \amp 8 \end{array}\right]</me>
-          Scale to make the pivots <m>1</m>, using <m>\tfrac{1}{2}\Ro{1}</m> and <m>\tfrac{1}{4}\Ro{3}</m>. (The algorithm scales row 1 later. You can choose
-          either way.)
+          Scale to make the pivots <m>1</m>, using <m>\tfrac{1}{2}\Ro{1}</m> and <m>\tfrac{1}{4}\Ro{3}</m>. (In the algorithm, we
+          scaled row 1 later. You can choose whatever is most convenient for you.)
           <me>\leadsto \left[\begin{array}{rrr|r} \boxed{1} \amp 2 \amp -1 \amp 1 \\ 0 \amp \boxed{1} \amp 1 \amp 4 \\ 0 \amp 0 \amp \boxed{1} \amp 2 \end{array}\right]</me>
           Make zeros above the third pivot, using <m>\Ro{1} \to \Ro{1} + \Ro{3}</m> and <m>\Ro{2} \to \Ro{2} - \Ro{3}</m>:
           <me>\leadsto \left[\begin{array}{rrr|r} \boxed{1} \amp 2 \amp 0 \amp 3 \\ 0 \amp \boxed{1} \amp 0 \amp 2 \\ 0 \amp 0 \amp \boxed{1} \amp 2 \end{array}\right]</me>
+          Columns 1 and 2 didn't change, because row 3 has zeros there.
           Make a zero above the second pivot, using <m>\Ro{1} \to \Ro{1} - 2\Ro{2}</m>:
           <me>\leadsto \left[\begin{array}{rrr|r} \boxed{1} \amp 0 \amp 0 \amp -1 \\ 0 \amp \boxed{1} \amp 0 \amp 2 \\ 0 \amp 0 \amp \boxed{1} \amp 2 \end{array}\right]</me>
           This is in reduced echelon form.
@@ -103,16 +105,19 @@
     </task>
     <task>
       <title>Step 2: Solve the system for the coefficients</title>
-      <statement><p>Write the augmented matrix, and use Gauss-Jordan elimination.</p></statement>
+      <statement><p>
+        Write the augmented matrix, and use Gauss-Jordan elimination. Try this on your own first, and then check your work.
+      </p></statement>
       <solution>
         <p>
-          The columns go with <m>a</m>, <m>b</m>, and <m>c</m>:
+          Our variables are <m>a</m>, <m>b</m>, and <m>c</m>, so the columns go with those:
           <me>\left[\begin{array}{rrr|r} 1 \amp 1 \amp 1 \amp 12 \\ 4 \amp 2 \amp 1 \amp 15 \\ 9 \amp 3 \amp 1 \amp 16 \end{array}\right]</me>
           Using <m>\Ro{2} \to \Ro{2} - 4\Ro{1}</m> and <m>\Ro{3} \to \Ro{3} - 9\Ro{1}</m>:
           <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 1 \amp 1 \amp 12 \\ 0 \amp -2 \amp -3 \amp -33 \\ 0 \amp -6 \amp -8 \amp -92 \end{array}\right]</me>
           Using <m>\Ro{3} \to \Ro{3} - 3\Ro{2}</m>:
           <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 1 \amp 1 \amp 12 \\ 0 \amp -2 \amp -3 \amp -33 \\ 0 \amp 0 \amp 1 \amp 7 \end{array}\right]</me>
-          Now we work from right to left. Using <m>\Ro{1} \to \Ro{1} - \Ro{3}</m> and <m>\Ro{2} \to \Ro{2} + 3\Ro{3}</m>:
+          This is in echelon form. Now we work from right to left. To cancel out the entries above the rightmost pivot, we use
+          <m>\Ro{1} \to \Ro{1} - \Ro{3}</m> and <m>\Ro{2} \to \Ro{2} + 3\Ro{3}</m>:
           <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 1 \amp 0 \amp 5 \\ 0 \amp -2 \amp 0 \amp -12 \\ 0 \amp 0 \amp 1 \amp 7 \end{array}\right]</me>
           Dividing row 2 by <m>-2</m>, written <m>-\tfrac{1}{2}\Ro{2}</m>:
           <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 1 \amp 0 \amp 5 \\ 0 \amp 1 \amp 0 \amp 6 \\ 0 \amp 0 \amp 1 \amp 7 \end{array}\right]</me>
@@ -126,7 +131,8 @@
       <statement><p>Read off <m>a</m>, <m>b</m>, and <m>c</m>, and plug them into <m>y = ax^2 + bx + c</m>.</p></statement>
       <solution>
         <p>
-          We have <m>a = -1</m>, <m>b = 6</m>, and <m>c = 7</m>, so the interpolating polynomial is
+          We have <m>a = -1</m>, <m>b = 6</m>, and <m>c = 7</m>. But we're not quite done!! The question was not just to solve for <m>a</m>,
+          <m>b</m>, and <m>c</m>. It was to find the polynomial, which is
           <me>y = -x^2 + 6x + 7.</me>
         </p>
       </solution>
@@ -139,7 +145,7 @@
     <p>
       <ul>
         <li><p>Gauss-Jordan elimination on the augmented matrix solves the whole system.</p></li>
-        <li><p>To find an interpolating polynomial, each point gives one linear equation. The unknowns are the coefficients of the polynomial.</p></li>
+        <li><p>To find an interpolating polynomial, each point gives one linear equation. The unknowns are the coefficients of the polynomial. Once you find them, don't forget to write the polynomial!</p></li>
       </ul>
     </p>
   </assemblage>

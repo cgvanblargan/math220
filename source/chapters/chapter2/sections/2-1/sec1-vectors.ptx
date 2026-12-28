@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-vectors">
+  <title>Vectors and Vector Addition</title>
+
+  <p>
+    A vector is an object that will continue to show up in this course. At a basic level, it is just a finite list of numbers. We have
+    ways of visualizing vectors in the plane, and visualizing adding vectors in the plane!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-vectors">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="drYdCOU983s" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    We will be looking at vectors in Euclidean space. For example, <m>\R^2</m> is the two-dimensional Euclidean space, which you've seen
+    before. It's just the <m>xy</m>-plane!
+  </p>
+
+  <definition xml:id="def-vector">
+    <title>Vectors in <m>\R^n</m></title>
+    <statement>
+      <p>
+        If <m>n</m> is a positive integer, a list <m>v_1, v_2, \ldots, v_n</m> of real numbers produces an <m>n</m>-dimensional
+        <term>vector</term>:
+        <me>\vec{v} = \begin{bmatrix} v_1 \\ v_2 \\ \vdots \\ v_n \end{bmatrix}</me>
+        The numbers <m>v_1, v_2, \ldots, v_n</m> are the <term>components</term> of <m>\vec{v}</m>. We say that <m>\vec{v}</m> is a
+        vector in <m>\R^n</m>.
+      </p>
+    </statement>
+  </definition>
+
+  <p>
+    There is no one standard way to write a vector. In this class, we will mostly use these two:
+    <ul>
+      <li><p>The notation above is a <term>column vector</term>. You can think of it as an <m>n \times 1</m> matrix.</p></li>
+      <li><p><m>(v_1, v_2, \ldots, v_n)</m> is <term>tuple notation</term>. It is written the same way you would write a point.</p></li>
+    </ul>
+    We put an arrow above the letter, like <m>\vec{v}</m>, to show that it's a vector.
+  </p>
+
+  <paragraphs>
+    <title>Visualizing a vector in <m>\R^2</m></title>
+    <p>
+      Let <m>\vec{v} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>. The <m>x</m>-component is <m>1</m>, and the <m>y</m>-component is <m>2</m>. To draw it, plot the point
+      <m>(1, 2)</m>. Then draw the segment connecting the origin to that point, with an arrow at the point:
+    </p>
+    <image source="vector-r2" width="45%">
+      <shortdescription>An arrow in the plane from the origin to the point (1, 2).</shortdescription>
+    </image>
+    <p>
+      The idea that a vector has a direction and a length is a big part of its geometry.
+    </p>
+  </paragraphs>
+
+  <paragraphs>
+    <title>Visualizing a vector in <m>\R^3</m></title>
+    <p>
+      Let <m>\vec{v} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}</m>, with <m>x</m>-component <m>1</m>, <m>y</m>-component <m>2</m>, and <m>z</m>-component <m>3</m>. This is a
+      little harder to draw, because it is a three-dimensional thing on something flat! Here is how we will always label the axes:
+      <ul>
+        <li><p>The <m>x</m>-axis comes out towards you.</p></li>
+        <li><p>The <m>y</m>-axis goes across, from left to right.</p></li>
+        <li><p>The <m>z</m>-axis goes straight up.</p></li>
+      </ul>
+      First plot <m>(1, 2)</m> on the <m>xy</m>-plane. Then go up <m>3</m>, and connect the origin to that last point:
+    </p>
+    <image source="vector-r3" width="60%">
+      <shortdescription>An arrow in three dimensions from the origin to the point (1, 2, 3), which is 3 units above the point (1, 2) in the xy-plane.</shortdescription>
+    </image>
+    <p>
+      Luckily, this is not a course in drawing!
+    </p>
+  </paragraphs>
+
+  <definition xml:id="def-vector-addition">
+    <title>Vector Addition</title>
+    <statement>
+      <p>
+        If <m>\vec{v}</m> and <m>\vec{w}</m> have the same number of components, we define their <term>sum</term> by adding component-wise:
+        <me>\vec{v} + \vec{w} = \begin{bmatrix} v_1 \\ v_2 \\ \vdots \\ v_n \end{bmatrix} + \begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_n \end{bmatrix} = \begin{bmatrix} v_1 + w_1 \\ v_2 + w_2 \\ \vdots \\ v_n + w_n \end{bmatrix}</me>
+      </p>
+    </statement>
+  </definition>
+
+  <example xml:id="ex-vector-addition">
+    <title>Adding Two Vectors</title>
+    <statement><p>Compute <m>\begin{bmatrix} 1 \\ 2 \\ 4 \end{bmatrix} + \begin{bmatrix} -1 \\ 3 \\ 5 \end{bmatrix}</m>.</p></statement>
+    <solution>
+      <p>
+        <me>\begin{bmatrix} 1 \\ 2 \\ 4 \end{bmatrix} + \begin{bmatrix} -1 \\ 3 \\ 5 \end{bmatrix} = \begin{bmatrix} 1-1 \\ 2+3 \\ 4+5 \end{bmatrix} = \begin{bmatrix} 0 \\ 5 \\ 9 \end{bmatrix}</me>
+      </p>
+    </solution>
+  </example>
+
+  <fact xml:id="fact-parallelogram">
+    <title>Parallelogram Law</title>
+    <statement>
+      <p>
+        Geometrically, <m>\vec{v} + \vec{w}</m> lies along the diagonal of the parallelogram with sides <m>\vec{v}</m> and <m>\vec{w}</m>.
+      </p>
+    </statement>
+  </fact>
+
+  <example xml:id="ex-parallelogram">
+    <title>Adding Vectors in the Plane</title>
+    <introduction>
+      <p>
+        Let <m>\vec{v} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m> and <m>\vec{w} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Compute the sum</title>
+      <statement><p>Find <m>\vec{v} + \vec{w}</m>.</p></statement>
+      <solution><p><me>\vec{v} + \vec{w} = \begin{bmatrix} 1+1 \\ 2+1 \end{bmatrix} = \begin{bmatrix} 2 \\ 3 \end{bmatrix}</me></p></solution>
+    </task>
+    <task>
+      <title>Step 2: See it on the graph</title>
+      <statement><p>Draw <m>\vec{v}</m>, <m>\vec{w}</m>, and <m>\vec{v} + \vec{w}</m>. What do you notice?</p></statement>
+      <solution>
+        <image source="vector-parallelogram" width="60%">
+      <shortdescription>Vectors v = (1, 2) and w = (1, 1) drawn from the origin. A copy of w starts at the tip of v, and a copy of v starts at the tip of w. Together they make a parallelogram, and v + w = (2, 3) is its diagonal.</shortdescription>
+    </image>
+        <p>
+          Start at the tip of <m>\vec{v}</m>. Go to the right by the <m>x</m>-component of <m>\vec{w}</m>, and up by the <m>y</m>-component of
+          <m>\vec{w}</m>. This is the same as taking <m>\vec{w}</m> and placing it on top of <m>\vec{v}</m>, and we end up at the tip of
+          <m>\vec{v} + \vec{w}</m>!
+        </p>
+        <p>
+          We can also do it in the other order, and place <m>\vec{v}</m> on top of <m>\vec{w}</m>. We end up at the same place. The two paths make a
+          parallelogram, and <m>\vec{v} + \vec{w}</m> is the diagonal.
+        </p>
+      </solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-vectors">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>A vector in <m>\R^n</m> is a list of <m>n</m> numbers. We draw it as an arrow starting at the origin.</p></li>
+        <li><p>We add vectors component-wise. They need to have the same number of components.</p></li>
+        <li><p>To picture <m>\vec{v} + \vec{w}</m>, place <m>\vec{w}</m> at the tip of <m>\vec{v}</m>. The sum is the diagonal of the parallelogram.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-vectors" iframe="question-form.html?page=Vectors+and+Vector+Addition" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>
