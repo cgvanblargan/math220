@@ -21,7 +21,10 @@
   </xsl:template>
 
   <xsl:template match="task[starts-with(normalize-space(title), 'Step ')]" mode="heading-birth">
-    <xsl:apply-templates select="." mode="heading-title"/>
+    <xsl:param name="heading-level"/>
+    <xsl:apply-templates select="." mode="heading-title">
+      <xsl:with-param name="heading-level" select="$heading-level"/>
+    </xsl:apply-templates>
   </xsl:template>
 
   <xsl:template match="interactive[@iframe]" mode="html-id-attribute">

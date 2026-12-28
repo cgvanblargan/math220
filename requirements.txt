@@ -1,3 +1,1 @@
-# lxml 6.1 breaks PreTeXt 2.37.1 builds, so stay below it.
-pretext == 2.37.1
-lxml < 6.1
+pretext == 2.60.0

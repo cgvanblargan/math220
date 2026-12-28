@@ -8,4 +8,7 @@
     \newcommand{\R}{\mathbb R}
     \newcommand{\Ro}[1]{\mathrm{R#1}}
   </macros>
+
+  <!-- Folder with images and the question form -->
+  <directories external="../assets"/>
 </docinfo>
