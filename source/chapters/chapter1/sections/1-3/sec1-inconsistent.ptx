@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-inconsistent">
+  <title>Identifying Inconsistent Systems</title>
+
+  <p>
+    A linear system has 3 possibilities: no solutions, a unique solution, or infinitely many solutions. Here we look at what each
+    one means, and how to tell when there are no solutions.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-inconsistent">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="5HUjvMhn6Sk" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <definition xml:id="def-consistent">
+    <title>Number of Solutions</title>
+    <statement>
+      <p>
+        A linear system can have:
+        <ul>
+          <li><p>No solutions</p></li>
+          <li><p>A unique solution</p></li>
+          <li><p>Infinitely many solutions</p></li>
+        </ul>
+        If there are no solutions, a system is called <term>inconsistent</term>, and if there is at least one solution, the system
+        is called <term>consistent</term>.
+      </p>
+    </statement>
+  </definition>
+
+  <example xml:id="ex-three-possibilities">
+    <title>The Three Possibilities with Two Lines</title>
+    <introduction>
+      <p>
+        Each equation in <m>x</m> and <m>y</m> is a line, and a solution is a point that is on both lines.
+      </p>
+    </introduction>
+    <task>
+      <title>A unique solution (consistent)</title>
+      <statement>
+        <p>
+          <md>
+            <mrow>x - 2y \amp= 1</mrow>
+            <mrow>3x + 2y \amp= 11</mrow>
+          </md>
+          The lines are not parallel, so they cross at exactly one point.
+        </p>
+        <image source="lines-unique" width="55%">
+          <shortdescription>Two lines that cross at one point, (3, 1).</shortdescription>
+        </image>
+      </statement>
+    </task>
+    <task>
+      <title>Infinitely many solutions (consistent)</title>
+      <statement>
+        <p>
+          <md>
+            <mrow>x - 2y \amp= 1</mrow>
+            <mrow>2x - 4y \amp= 2</mrow>
+          </md>
+          The second equation is just <m>2</m> times the first, so these are the same line. Every point on the line is a solution.
+        </p>
+        <image source="lines-same" width="55%">
+          <shortdescription>Two equations that graph as the same line, one drawn on top of the other.</shortdescription>
+        </image>
+      </statement>
+    </task>
+    <task>
+      <title>No solution (inconsistent)</title>
+      <statement>
+        <p>
+          <md>
+            <mrow>x - 2y \amp= 1</mrow>
+            <mrow>2x - 4y \amp= 8</mrow>
+          </md>
+          The lines are parallel, so they never cross.
+        </p>
+        <image source="lines-parallel" width="55%">
+          <shortdescription>Two parallel lines that never cross.</shortdescription>
+        </image>
+      </statement>
+    </task>
+  </example>
+
+  <fact xml:id="fact-inconsistent">
+    <title>Identifying an Inconsistent System</title>
+    <statement>
+      <p>
+        A linear system is <alert>inconsistent precisely when</alert> an echelon form of the augmented matrix has a row in the form
+        <me>\left[\begin{array}{cccc|c} 0 \amp 0 \amp \cdots \amp 0 \amp k \end{array}\right]</me>
+        where <m>k</m> is <alert>nonzero</alert>.
+      </p>
+    </statement>
+  </fact>
+
+  <p>
+    As soon as you see a row like this, we know the system is inconsistent. A row like this will always appear in an echelon form
+    of an inconsistent system.
+  </p>
+
+  <example xml:id="ex-inconsistent">
+    <title>An Inconsistent System</title>
+    <statement>
+      <p>
+        Is this system consistent?
+        <md>
+            <mrow>x + 2y \amp= 2</mrow>
+            <mrow>2x + 4y \amp= 8</mrow>
+          </md>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        The augmented matrix is
+        <me>\left[\begin{array}{rr|r} 1 \amp 2 \amp 2 \\ 2 \amp 4 \amp 8 \end{array}\right]</me>
+        Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>:
+        <me>\leadsto \left[\begin{array}{rr|r} 1 \amp 2 \amp 2 \\ 0 \amp 0 \amp 4 \end{array}\right]</me>
+        Row 2 says <m>0x + 0y = 4</m>, or <m>0 = 4</m>. This can <em>never</em> happen! So there is no solution, and the system is
+        inconsistent.
+      </p>
+    </solution>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-inconsistent">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>A linear system has no solutions, a unique solution, or infinitely many solutions.</p></li>
+        <li><p>A system is inconsistent when an echelon form of the augmented matrix has a row that is all zeros before the bar, with a nonzero number after it.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-inconsistent" iframe="question-form.html?page=Identifying+Inconsistent+Systems" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

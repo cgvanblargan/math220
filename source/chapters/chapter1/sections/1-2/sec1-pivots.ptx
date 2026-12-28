@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-pivots">
+  <title>Pivots</title>
+
+  <p>
+    A pivot ends up being useful terminology in this course, and we will use it in Gauss-Jordan elimination.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-pivots">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="hyxmAoH9Mow" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <definition xml:id="def-pivot">
+    <title>Pivots</title>
+    <statement>
+      <p>
+        A <term>pivot position</term> in a matrix <m>A</m> is a location in <m>A</m> that corresponds to a leading <m>1</m> in the
+        reduced echelon form of <m>A</m>, or a leading entry in an echelon form of <m>A</m>.
+        <ul>
+          <li><p>A <term>pivot column</term> is a column that contains a pivot.</p></li>
+          <li><p>A <term>pivot</term> is a number in a pivot position. <alert>Pivots are always nonzero.</alert></p></li>
+        </ul>
+      </p>
+    </statement>
+  </definition>
+
+  <p>
+    For example, this matrix is already in echelon form, so the pivots are the leading entries:
+    <me>\begin{bmatrix} \boxed{1} \amp 2 \amp 3 \\ 0 \amp 0 \amp \boxed{4} \\ 0 \amp 0 \amp 0 \end{bmatrix}</me>
+    <ul>
+      <li><p>The pivot positions are <m>a_{11}</m> and <m>a_{23}</m>.</p></li>
+      <li><p>The pivot columns are column 1 and column 3.</p></li>
+      <li><p>The pivots are <m>1</m> and <m>4</m>.</p></li>
+    </ul>
+  </p>
+
+  <example xml:id="ex-find-pivots">
+    <title>Finding Pivots</title>
+    <introduction>
+      <p>
+        Use elementary row operations to reduce each matrix into echelon form. Then identify all pivot columns and pivots.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><me>\begin{bmatrix} 2 \amp 4 \amp -2 \amp 2 \\ 4 \amp 8 \amp -3 \amp 8 \end{bmatrix}</me></p></statement>
+      <solution>
+        <p>
+          Make the <m>4</m> in row 2 a zero, using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>:
+          <me>\leadsto \begin{bmatrix} \boxed{2} \amp 4 \amp -2 \amp 2 \\ 0 \amp 0 \amp \boxed{1} \amp 4 \end{bmatrix}</me>
+          The pivot columns are column 1 and column 3. The pivots are <m>2</m> and <m>1</m>.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <statement><p><me>\begin{bmatrix} 1 \amp -2 \amp 4 \\ 0 \amp 3 \amp 2 \\ 2 \amp -1 \amp 10 \end{bmatrix}</me></p></statement>
+      <solution>
+        <p>
+          Make the <m>2</m> in row 3 a zero, using <m>\Ro{3} \to \Ro{3} - 2\Ro{1}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp -2 \amp 4 \\ 0 \amp 3 \amp 2 \\ 0 \amp 3 \amp 2 \end{bmatrix}</me>
+          Then make the <m>3</m> in row 3 a zero, using <m>\Ro{3} \to \Ro{3} - \Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} \boxed{1} \amp -2 \amp 4 \\ 0 \amp \boxed{3} \amp 2 \\ 0 \amp 0 \amp 0 \end{bmatrix}</me>
+          The pivot columns are column 1 and column 2. The pivots are <m>1</m> and <m>3</m>.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <statement><p><me>\begin{bmatrix} 0 \amp 2 \amp 4 \\ 3 \amp -2 \amp 5 \end{bmatrix}</me></p></statement>
+      <solution>
+        <p>
+          We just need to swap the rows, <m>\Ro{1} \leftrightarrow \Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} \boxed{3} \amp -2 \amp 5 \\ 0 \amp \boxed{2} \amp 4 \end{bmatrix}</me>
+          The pivot columns are column 1 and column 2. The pivots are <m>3</m> and <m>2</m>.
+        </p>
+      </solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-pivots">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>To find the pivots of a matrix, get it into echelon form and look at the leading entries.</p></li>
+        <li><p>Pivots are always nonzero.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-pivots" iframe="question-form.html?page=Pivots" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

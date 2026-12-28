@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-infinitely-many">
+  <title>Systems with Infinitely Many Solutions</title>
+
+  <p>
+    We introduce free variables and basic variables here. The presence of a free variable in a consistent system indicates
+    infinitely many solutions. We also show how to express the general solution in terms of free variables.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-infinitely-many">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="TuDy7f69kYI" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-infinitely-many">
+    <title>Finding a General Solution</title>
+    <introduction>
+      <p>
+        Find the solution set of a linear system where the reduced augmented matrix is:
+        <me>\left[\begin{array}{rrrrr|r} \boxed{1} \amp 0 \amp -3 \amp 0 \amp 8 \amp 11 \\ 0 \amp \boxed{1} \amp -6 \amp 0 \amp 5 \amp 7 \\ 0 \amp 0 \amp 0 \amp \boxed{1} \amp -4 \amp 22 \end{array}\right]</me>
+        The columns go with <m>x_1, x_2, x_3, x_4, x_5</m>, and the pivots are boxed.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Solve for the variables in pivot positions</title>
+      <statement><p>Turn each row into an equation, and solve for the variable that goes with the pivot.</p></statement>
+      <solution>
+        <p>
+          <ul>
+            <li><p>Row 1: <m>x_1 - 3x_3 + 8x_5 = 11</m>, so <m>x_1 = 11 + 3x_3 - 8x_5</m>.</p></li>
+            <li><p>Row 2: <m>x_2 - 6x_3 + 5x_5 = 7</m>, so <m>x_2 = 7 + 6x_3 - 5x_5</m>.</p></li>
+            <li><p>Row 3: <m>x_4 - 4x_5 = 22</m>, so <m>x_4 = 22 + 4x_5</m>.</p></li>
+          </ul>
+          Here <m>x_3</m> and <m>x_5</m> can be <em>any</em> real number, so there are infinitely many solutions.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <title>Step 2: Write the general solution</title>
+      <statement><p>Write the solution set in tuple form, <m>(x_1, x_2, x_3, x_4, x_5)</m>.</p></statement>
+      <solution>
+        <p>
+          The <term>general solution</term> is
+          <me>(11 + 3x_3 - 8x_5,\; 7 + 6x_3 - 5x_5,\; x_3,\; 22 + 4x_5,\; x_5)</me>
+          where <m>x_3</m> and <m>x_5</m> are any real numbers.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <title>Step 3: Find some specific solutions</title>
+      <statement>
+        <p>
+          Find the solution with <m>x_3 = 2</m> and <m>x_5 = 1</m>, and the solution with <m>x_3 = 1</m> and <m>x_5 = 0</m>.
+        </p>
+      </statement>
+      <solution>
+        <p>
+          With <m>x_3 = 2</m> and <m>x_5 = 1</m>:
+          <me>(11 + 6 - 8,\; 7 + 12 - 5,\; 2,\; 22 + 4,\; 1) = (9, 14, 2, 26, 1)</me>
+          With <m>x_3 = 1</m> and <m>x_5 = 0</m>:
+          <me>(11 + 3,\; 7 + 6,\; 1,\; 22,\; 0) = (14, 13, 1, 22, 0)</me>
+        </p>
+      </solution>
+    </task>
+  </example>
+
+  <definition xml:id="def-basic-free">
+    <title>Basic and Free Variables</title>
+    <statement>
+      <p>
+        Once an augmented matrix has been converted to an echelon form, the variables corresponding to the pivot columns are called
+        <term>basic variables</term>. All other variables are called <term>free variables</term>.
+      </p>
+    </statement>
+  </definition>
+
+  <fact xml:id="fact-infinitely-many">
+    <title>Identifying When There are Infinitely Many Solutions</title>
+    <statement>
+      <p>
+        If a linear system is consistent, then the presence of a free variable indicates it has infinitely many solutions.
+      </p>
+    </statement>
+  </fact>
+
+  <p>
+    In <xref ref="ex-infinitely-many"/>, the pivots are in columns 1, 2, and 4. So <m>x_1, x_2, x_4</m> are basic variables, and
+    <m>x_3, x_5</m> are free variables.
+  </p>
+
+  <p>
+    We can also use other letters for the free variables. If we let <m>x_3 = s</m> and <m>x_5 = t</m>, the general solution is
+    <me>(11 + 3s - 8t,\; 7 + 6s - 5t,\; s,\; 22 + 4t,\; t)</me>
+    for any real numbers <m>s, t</m>.
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-infinitely-many">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Columns with a pivot go with basic variables. All other variables are free.</p></li>
+        <li><p>A consistent system with a free variable has infinitely many solutions.</p></li>
+        <li><p>To write the general solution, solve for the basic variables in terms of the free variables.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-infinitely-many" iframe="question-form.html?page=Systems+with+Infinitely+Many+Solutions" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

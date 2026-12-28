@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask a question about this page</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font-family: "Open Sans", Arial, sans-serif; font-size: 1rem; line-height: 1.5; color: #1f2d3a; }
+  main { border: 2px solid #1a5276; border-radius: 6px; padding: 1rem; }
+  h2 { font-size: 1.15rem; margin: 0 0 .25rem; color: #1a5276; }
+  p { margin: 0 0 .75rem; }
+  label { display: block; font-weight: 600; margin-bottom: .25rem; }
+  .help { font-size: .9rem; color: #44525f; margin: 0 0 .25rem; }
+  .field { margin-bottom: .9rem; }
+  input, textarea { width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid #5f6f7d; border-radius: 4px; padding: .45rem .6rem; }
+  textarea { min-height: 6rem; resize: vertical; }
+  button { font: inherit; font-weight: 600; background: #1a5276; color: #fff; border: 0; border-radius: 4px; padding: .55rem 1.4rem; cursor: pointer; }
+  button:hover { background: #123b55; }
+  a { color: #1a5276; }
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  [aria-invalid="true"] { border: 2px solid #922b21; }
+  #status { margin: .75rem 0 0; font-weight: 600; }
+  #status:empty { margin: 0; }
+  #status.error { color: #922b21; }
+  #status.ok { color: #1b6b3a; }
+</style>
+</head>
+<body>
+<main>
+  <h2>Have a question about this page?</h2>
+  <p id="note"></p>
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="page">Which page are you on? (required)</label>
+      <input type="text" id="page" required aria-describedby="status">
+    </div>
+    <div class="field">
+      <label for="question">What is your question? (required)</label>
+      <p class="help" id="qhelp">If it's about a specific part, include its name, such as "Step 4".</p>
+      <textarea id="question" required aria-describedby="qhelp status"></textarea>
+    </div>
+    <button type="submit">Send question</button>
+    <p id="status" role="status"></p>
+  </form>
+  <p id="direct" hidden style="margin:.75rem 0 0">Trouble sending? <a id="directlink" target="_blank" rel="noopener">Open the Google Form (new tab)</a></p>
+</main>
+<script>
+// ---------- SETTINGS: the only part to change ----------
+var FORM_ID        = "";   // the long code in the form's link, between /d/e/ and /viewform
+var ENTRY_PAGE     = "";   // such as entry.123456789
+var ENTRY_QUESTION = "";   // such as entry.987654321
+var NOTE           = "";   // optional line, such as when questions get answered
+// -------------------------------------------------------
+
+var $ = function (id) { return document.getElementById(id); };
+var ready = FORM_ID && ENTRY_PAGE && ENTRY_QUESTION;
+var base = "https://docs.google.com/forms/d/e/" + FORM_ID + "/";
+
+$("page").value = new URLSearchParams(location.search).get("page") || "";
+if (NOTE) { $("note").textContent = NOTE; } else { $("note").remove(); }
+if (ready) { $("directlink").href = base + "viewform"; $("direct").hidden = false; }
+
+function say(text, kind) { $("status").textContent = text; $("status").className = kind || ""; fit(); }
+
+$("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var missing = null;
+  ["page", "question"].forEach(function (id) {
+    var empty = !$(id).value.trim();
+    if (empty) { $(id).setAttribute("aria-invalid", "true"); missing = missing || id; }
+    else { $(id).removeAttribute("aria-invalid"); }
+  });
+  if (missing) {
+    say(missing === "page" ? "Please enter the page you are on." : "Please type your question.", "error");
+    $(missing).focus();
+    return;
+  }
+  if (!ready) { say("This form isn't connected yet, so nothing was sent.", "error"); return; }
+  var data = new URLSearchParams();
+  data.set(ENTRY_PAGE, $("page").value.trim());
+  data.set(ENTRY_QUESTION, $("question").value.trim());
+  say("Sending...");
+  fetch(base + "formResponse", { method: "POST", mode: "no-cors", body: data })
+    .then(function () { $("question").value = ""; say("Thanks! Your question was sent.", "ok"); })
+    .catch(function () { say("Your question did not send. Your text is still here, so please try again.", "error"); });
+});
+
+// Fit the frame to the page width and the form height, so nothing is cut off on phones.
+function fit() {
+  try {
+    var f = window.frameElement;
+    if (f) { f.style.width = "100%"; f.style.aspectRatio = "auto"; f.style.height = document.querySelector("main").offsetHeight + 4 + "px"; }
+  } catch (err) {}
+}
+window.addEventListener("load", fit);
+window.addEventListener("resize", fit);
+new ResizeObserver(fit).observe(document.querySelector("main"));
+</script>
+</body>
+</html>

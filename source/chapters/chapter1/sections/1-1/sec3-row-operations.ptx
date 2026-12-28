@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-row-operations">
+  <title>Elementary Row Operations</title>
+
+  <p>
+    Elementary row operations are things you've already done before with solving linear equations, but now it's formalized and
+    applied to augmented matrices. Again, we will be using this material for the entire semester.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-row-operations">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="CvfFa3R4YzQ" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    There are <em>three</em> main operations we can perform to a linear system to obtain another linear system with the same
+    solution set: <term>replacement</term>, <term>scaling</term>, and <term>interchange</term>.
+  </p>
+
+  <definition xml:id="def-replacement">
+    <title>Replacement</title>
+    <statement>
+      <p>
+        <term>Row replacement</term> replaces one row by the sum of itself and a multiple of another row. It is used to eliminate
+        variables by creating zeros.
+      </p>
+    </statement>
+  </definition>
+
+  <example xml:id="ex-replacement">
+    <title>Replacement</title>
+    <statement>
+      <p>
+        <q>Row 2 is replaced by row 2 minus two row 1</q> is denoted <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>. Do this operation to the system
+        <md>
+          <mrow>2x - 3y \amp= -6</mrow>
+          <mrow>4x + 5y \amp= 10</mrow>
+        </md>
+        and then to its augmented matrix.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Multiply the first equation by <m>-2</m> to get <m>-4x + 6y = 12</m>, and add it to the second equation:
+        <me>(-4x + 6y) + (4x + 5y) = 12 + 10 \quad \text{gives} \quad 11y = 22.</me>
+        Rewrite the system, with the first equation staying the same:
+        <md>
+          <mrow>2x - 3y \amp= -6</mrow>
+          <mrow>11y \amp= 22</mrow>
+        </md>
+      </p>
+      <p>
+        Here is the same example with the augmented matrix:
+        <me>\left[\begin{array}{rr|r} 2 \amp -3 \amp -6 \\ 4 \amp 5 \amp 10 \end{array}\right]</me>
+        Doing <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>:
+        <me>\leadsto \left[\begin{array}{rr|r} 2 \amp -3 \amp -6 \\ 0 \amp 11 \amp 22 \end{array}\right]</me>
+      </p>
+    </solution>
+  </example>
+
+  <definition xml:id="def-scaling">
+    <title>Scaling</title>
+    <statement>
+      <p>
+        <term>Scaling</term> multiplies all entries in a row by a nonzero constant. It is used to solve for a single variable.
+      </p>
+    </statement>
+  </definition>
+
+  <example xml:id="ex-scaling">
+    <title>Scaling</title>
+    <statement>
+      <p>
+        <q>Divide row 2 by 11</q> is denoted <m>\frac{\Ro{2}}{11}</m> or <m>\tfrac{1}{11}\Ro{2}</m>. Do this operation to the system
+        <md>
+          <mrow>2x - 3y \amp= -6</mrow>
+          <mrow>11y \amp= 22</mrow>
+        </md>
+        and then to its augmented matrix.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Dividing both sides of <m>11y = 22</m> by <m>11</m> gives <m>y = 2</m>. Rewrite the system:
+        <md>
+          <mrow>2x - 3y \amp= -6</mrow>
+          <mrow>y \amp= 2</mrow>
+        </md>
+      </p>
+      <p>
+        With the augmented matrix:
+        <me>\left[\begin{array}{rr|r} 2 \amp -3 \amp -6 \\ 0 \amp 11 \amp 22 \end{array}\right]</me>
+        Doing <m>\tfrac{1}{11}\Ro{2}</m>:
+        <me>\leadsto \left[\begin{array}{rr|r} 2 \amp -3 \amp -6 \\ 0 \amp 1 \amp 2 \end{array}\right]</me>
+      </p>
+    </solution>
+  </example>
+
+  <definition xml:id="def-interchange">
+    <title>Interchange</title>
+    <statement>
+      <p>
+        <term>Interchange</term> swaps two rows. It is used to change the position of leading entries.
+      </p>
+    </statement>
+  </definition>
+
+  <example xml:id="ex-interchange">
+    <title>Interchange</title>
+    <statement>
+      <p>
+        <q>R1 is swapped with R2</q> is denoted <m>\Ro{1} \leftrightarrow \Ro{2}</m>. Do this operation to the system
+        <md>
+          <mrow>11y \amp= 22</mrow>
+          <mrow>2x - 3y \amp= -6</mrow>
+        </md>
+        and then to its augmented matrix.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Rewrite the system with the equations in the other order:
+        <md>
+          <mrow>2x - 3y \amp= -6</mrow>
+          <mrow>11y \amp= 22</mrow>
+        </md>
+      </p>
+      <p>
+        With the augmented matrix:
+        <me>\left[\begin{array}{rr|r} 0 \amp 11 \amp 22 \\ 2 \amp -3 \amp -6 \end{array}\right]</me>
+        Doing <m>\Ro{1} \leftrightarrow \Ro{2}</m>:
+        <me>\leadsto \left[\begin{array}{rr|r} 2 \amp -3 \amp -6 \\ 0 \amp 11 \amp 22 \end{array}\right]</me>
+      </p>
+    </solution>
+  </example>
+
+  <remark xml:id="rem-reverse-operations">
+    <title>Row Operations Can Be Undone</title>
+    <p>
+      Every row operation can be undone by another row operation of the same type:
+      <ul>
+        <li><p><em>Replacement:</em> <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m> is undone by <m>\Ro{2} \to \Ro{2} + 2\Ro{1}</m>.</p></li>
+        <li><p><em>Scaling:</em> <m>\tfrac{1}{11}\Ro{2}</m> is undone by <m>11\Ro{2}</m>.</p></li>
+        <li><p><em>Interchange:</em> <m>\Ro{1} \leftrightarrow \Ro{2}</m> is undone by doing the same swap again, <m>\Ro{1} \leftrightarrow \Ro{2}</m>.</p></li>
+      </ul>
+      This is why row operations don't change the solution set: we can always get back to the system we started with.
+    </p>
+  </remark>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-row-operations">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><em>Replacement</em> adds a multiple of one row to another row. We use it to create zeros.</p></li>
+        <li><p><em>Scaling</em> multiplies a row by a nonzero number.</p></li>
+        <li><p><em>Interchange</em> swaps two rows.</p></li>
+        <li><p>None of these change the solution set of the system.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-row-operations" iframe="question-form.html?page=Elementary+Row+Operations" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

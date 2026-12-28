@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-1-2" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Gauss-Jordan Elimination</title>
+
+  <introduction>
+    <p>
+      We can always get a matrix into reduced echelon form. A method that always works is Gauss-Jordan elimination. Steps 1-4 get the
+      matrix into echelon form (Gaussian elimination), and the last step gets the matrix into <em>reduced</em> echelon form.
+    </p>
+  </introduction>
+
+  <xi:include href="./1-2/sec1-pivots.ptx"/>
+  <xi:include href="./1-2/sec2-gauss-jordan.ptx"/>
+  <xi:include href="./1-2/sec3-interpolating.ptx"/>
+</section>

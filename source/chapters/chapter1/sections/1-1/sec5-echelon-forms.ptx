@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-echelon-forms">
+  <title>Echelon Form and Reduced Echelon Form</title>
+
+  <p>
+    We learn what (row) echelon form and reduced (row) echelon form are. We often leave out the <q>row</q> in this course. It's
+    very easy to solve systems once they are in reduced echelon form. We will see later on that just echelon form also reveals
+    a lot of information about a system of equations.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-echelon-forms">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="uF3BCug559U" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <definition xml:id="def-leading-entry">
+    <title>Leading Entry</title>
+    <statement>
+      <p>
+        The <term>leading entry</term> of a row in a matrix is the first nonzero entry in the row.
+      </p>
+    </statement>
+  </definition>
+
+  <p>
+    For example, the leading entries are boxed here. There is no leading entry in the 3rd row.
+    <me>\begin{bmatrix} \boxed{1} \amp 2 \amp 3 \\ 0 \amp 0 \amp \boxed{4} \\ 0 \amp 0 \amp 0 \end{bmatrix}</me>
+  </p>
+
+  <definition xml:id="def-echelon-form">
+    <title>Echelon Form</title>
+    <statement>
+      <p>
+        A matrix is in <term>echelon form</term> if it satisfies the following two properties:
+        <ol marker="1.">
+          <li><p>All nonzero rows are above any rows of all zeros.</p></li>
+          <li><p>Each leading entry of a row is in a column to the right of the leading entry in the row above it.</p></li>
+        </ol>
+      </p>
+    </statement>
+  </definition>
+
+  <p>
+    Here is what the second property looks like, where the boxed leading entries are nonzero and <m>*</m> can be any number.
+    The leading entries move to the right as we go down:
+    <me>\begin{bmatrix} \boxed{*} \amp * \amp * \amp * \\ 0 \amp \boxed{*} \amp * \amp * \\ 0 \amp 0 \amp 0 \amp \boxed{*} \end{bmatrix}</me>
+  </p>
+
+  <example xml:id="ex-echelon-form">
+    <title>Echelon Form</title>
+    <introduction>
+      <p>
+        Is each matrix in echelon form? Find the leading entries first.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><me>\begin{bmatrix} 1 \amp -2 \amp 1 \\ 0 \amp 8 \amp 8 \end{bmatrix}</me></p></statement>
+      <solution><p>Yes. The leading entries are <m>1</m> and <m>8</m>, and the <m>8</m> is to the right of the <m>1</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><me>\begin{bmatrix} 1 \amp -1 \amp 1 \amp 0 \\ 0 \amp 2 \amp -8 \amp 9 \\ 0 \amp 0 \amp 3 \amp 2 \end{bmatrix}</me></p></statement>
+      <solution><p>Yes. The leading entries <m>1</m>, <m>2</m>, and <m>3</m> move to the right as we go down.</p></solution>
+    </task>
+    <task>
+      <statement><p><me>\begin{bmatrix} 5 \amp -3 \amp 4 \\ 0 \amp 0 \amp 2 \\ 0 \amp 0 \amp 0 \end{bmatrix}</me></p></statement>
+      <solution><p>
+        Yes. The leading entries are <m>5</m> and <m>2</m>, and the row of <m>0</m>'s is at the bottom.
+      </p></solution>
+    </task>
+    <task>
+      <statement><p><me>\begin{bmatrix} 1 \amp -2 \amp 3 \\ 0 \amp 4 \amp 5 \\ 1 \amp 2 \amp 7 \end{bmatrix}</me></p></statement>
+      <solution><p>
+        No. Property 2 fails in the 3rd row: its leading entry <m>1</m> is in column 1, which is not to the right of the
+        <m>4</m> above it.
+      </p></solution>
+    </task>
+  </example>
+
+  <definition xml:id="def-reduced-echelon-form">
+    <title>Reduced Echelon Form</title>
+    <statement>
+      <p>
+        If a matrix in echelon form satisfies the following additional conditions, then it is in
+        <term>reduced echelon form</term>:
+        <ul>
+          <li><p>The leading entry in each nonzero row is a <m>1</m>.</p></li>
+          <li><p>Each leading <m>1</m> is the only nonzero entry in its column.</p></li>
+        </ul>
+      </p>
+    </statement>
+  </definition>
+
+  <p>
+    For example, these are both in reduced echelon form. Each leading <m>1</m> is boxed, and everything else in its column is
+    <m>0</m>:
+    <me>\begin{bmatrix} \boxed{1} \amp 0 \amp 3 \\ 0 \amp \boxed{1} \amp 1 \end{bmatrix} \qquad \begin{bmatrix} \boxed{1} \amp 0 \amp 0 \amp 1 \\ 0 \amp \boxed{1} \amp 0 \amp 0 \\ 0 \amp 0 \amp \boxed{1} \amp -1 \end{bmatrix}</me>
+  </p>
+
+  <example xml:id="ex-not-reduced">
+    <title>Not in Reduced Echelon Form</title>
+    <introduction>
+      <p>
+        Why are these <em>not</em> in reduced echelon form?
+      </p>
+    </introduction>
+    <task>
+      <statement><p><me>\begin{bmatrix} 1 \amp -2 \amp 1 \\ 0 \amp 1 \amp 8 \end{bmatrix}</me></p></statement>
+      <solution><p>
+        The <m>-2</m> needs to be <m>0</m>, since it is in the same column as the leading <m>1</m> in row 2.
+      </p></solution>
+    </task>
+    <task>
+      <statement><p><me>\begin{bmatrix} 5 \amp -3 \amp 0 \\ 0 \amp 0 \amp 2 \\ 0 \amp 0 \amp 1 \end{bmatrix}</me></p></statement>
+      <solution><p>
+        The leading entry <m>5</m> needs to be a <m>1</m>. (This one isn't in echelon form either, since the leading entries
+        <m>2</m> and <m>1</m> are in the same column.)
+      </p></solution>
+    </task>
+  </example>
+
+  <remark xml:id="rem-uniqueness">
+    <title>Is Echelon Form Unique?</title>
+    <p>
+      A matrix can have many different echelon forms, but it has only <alert>one</alert> reduced echelon form. For example, in
+      <xref ref="ex-explore-echelon"/> we found an echelon form. If we divide row 2 by <m>3</m>, we get another matrix that is also in
+      echelon form:
+      <me>\left[\begin{array}{rr|r} 1 \amp 5 \amp 7 \\ 0 \amp 3 \amp 9 \end{array}\right] \qquad \left[\begin{array}{rr|r} 1 \amp 5 \amp 7 \\ 0 \amp 1 \amp 3 \end{array}\right]</me>
+      But no matter which row operations we use, we always end up at the same reduced echelon form:
+      <me>\left[\begin{array}{rr|r} 1 \amp 0 \amp -8 \\ 0 \amp 1 \amp 3 \end{array}\right]</me>
+      So if you and a classmate get different echelon forms, you could both be right. If you get different reduced echelon
+      forms, someone made a mistake!
+    </p>
+  </remark>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-echelon-forms">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><em>Echelon form:</em> rows of all zeros are at the bottom, and the leading entries move to the right as we go down.</p></li>
+        <li><p><em>Reduced echelon form:</em> also, every leading entry is a <m>1</m>, and it is the only nonzero entry in its column.</p></li>
+        <li><p>Every matrix has just one reduced echelon form.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-echelon-forms" iframe="question-form.html?page=Echelon+Form+and+Reduced+Echelon+Form" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

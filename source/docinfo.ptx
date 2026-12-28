@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<docinfo>
+  <document-id>vanblargan-matrices-math220</document-id>
+  <blurb shelf="Math">Online notes for Matrices (Math 220) at Penn State University.</blurb>
+
+  <!-- \Ro{2} prints R2, for writing row operations -->
+  <macros>
+    \newcommand{\R}{\mathbb R}
+    \newcommand{\Ro}[1]{\mathrm{R#1}}
+  </macros>
+</docinfo>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-interpolating">
+  <title>Interpolating Polynomials and More Gauss-Jordan</title>
+
+  <p>
+    The first example is just more on Gauss-Jordan elimination. The other example is finding an interpolating polynomial, which
+    is a polynomial that goes through a given set of points. It turns out that trying to find it reduces to solving a linear
+    system for the coefficients of the polynomial!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-interpolating">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="pRueMUzfCPc" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-gj-system">
+    <title>Solving a System with Gauss-Jordan Elimination</title>
+    <introduction>
+      <p>
+        Find the reduced echelon form of the augmented matrix corresponding to this linear system using Gauss-Jordan elimination.
+        <md>
+          <mrow>2x + 4y - 2z \amp= 2</mrow>
+          <mrow>4x + 9y - 3z \amp= 8</mrow>
+          <mrow>-2x - 3y + 7z \amp= 10</mrow>
+        </md>
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Work from left to right to get echelon form</title>
+      <statement><p>Write the augmented matrix, and make zeros below each pivot.</p></statement>
+      <solution>
+        <p>
+          The augmented matrix is
+          <me>\left[\begin{array}{rrr|r} \boxed{2} \amp 4 \amp -2 \amp 2 \\ 4 \amp 9 \amp -3 \amp 8 \\ -2 \amp -3 \amp 7 \amp 10 \end{array}\right]</me>
+          Make zeros below the first pivot, using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m> and <m>\Ro{3} \to \Ro{3} + \Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} \boxed{2} \amp 4 \amp -2 \amp 2 \\ 0 \amp \boxed{1} \amp 1 \amp 4 \\ 0 \amp 1 \amp 5 \amp 12 \end{array}\right]</me>
+          Make a zero below the second pivot, using <m>\Ro{3} \to \Ro{3} - \Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} \boxed{2} \amp 4 \amp -2 \amp 2 \\ 0 \amp \boxed{1} \amp 1 \amp 4 \\ 0 \amp 0 \amp \boxed{4} \amp 8 \end{array}\right]</me>
+          This is in echelon form.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <title>Step 2: Work from right to left to get reduced echelon form</title>
+      <statement><p>Make each pivot a <m>1</m>, and make zeros above each pivot.</p></statement>
+      <solution>
+        <p>
+          We pick up from the echelon form:
+          <me>\left[\begin{array}{rrr|r} \boxed{2} \amp 4 \amp -2 \amp 2 \\ 0 \amp \boxed{1} \amp 1 \amp 4 \\ 0 \amp 0 \amp \boxed{4} \amp 8 \end{array}\right]</me>
+          Scale to make the pivots <m>1</m>, using <m>\tfrac{1}{2}\Ro{1}</m> and <m>\tfrac{1}{4}\Ro{3}</m>. (The algorithm scales row 1 later. You can choose
+          either way.)
+          <me>\leadsto \left[\begin{array}{rrr|r} \boxed{1} \amp 2 \amp -1 \amp 1 \\ 0 \amp \boxed{1} \amp 1 \amp 4 \\ 0 \amp 0 \amp \boxed{1} \amp 2 \end{array}\right]</me>
+          Make zeros above the third pivot, using <m>\Ro{1} \to \Ro{1} + \Ro{3}</m> and <m>\Ro{2} \to \Ro{2} - \Ro{3}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} \boxed{1} \amp 2 \amp 0 \amp 3 \\ 0 \amp \boxed{1} \amp 0 \amp 2 \\ 0 \amp 0 \amp \boxed{1} \amp 2 \end{array}\right]</me>
+          Make a zero above the second pivot, using <m>\Ro{1} \to \Ro{1} - 2\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} \boxed{1} \amp 0 \amp 0 \amp -1 \\ 0 \amp \boxed{1} \amp 0 \amp 2 \\ 0 \amp 0 \amp \boxed{1} \amp 2 \end{array}\right]</me>
+          This is in reduced echelon form.
+        </p>
+      </solution>
+    </task>
+    <task>
+      <title>Step 3: Read off the solution</title>
+      <statement><p>Turn the rows back into equations.</p></statement>
+      <solution><p><me>x = -1, \quad y = 2, \quad z = 2</me></p></solution>
+    </task>
+  </example>
+
+  <definition xml:id="def-interpolating">
+    <title>Interpolating Polynomial</title>
+    <statement>
+      <p>
+        Suppose experimental data is represented by a set of points in the plane. An <term>interpolating polynomial</term> for the
+        data is a polynomial whose graph passes through every point.
+      </p>
+    </statement>
+  </definition>
+
+  <example xml:id="ex-interpolating">
+    <title>Finding an Interpolating Polynomial</title>
+    <introduction>
+      <p>
+        Find the interpolating polynomial <m>y = ax^2 + bx + c</m> for the data <m>(1, 12)</m>, <m>(2, 15)</m>, and <m>(3, 16)</m>.
+      </p>
+      <image source="interpolating-parabola" width="60%">
+        <shortdescription>A downward-opening parabola passing through the points (1, 12), (2, 15), and (3, 16).</shortdescription>
+      </image>
+    </introduction>
+    <task>
+      <title>Step 1: Turn each point into an equation</title>
+      <statement><p>Plug each point into <m>y = ax^2 + bx + c</m>. The unknowns are <m>a</m>, <m>b</m>, and <m>c</m>!</p></statement>
+      <solution>
+        <p>
+          <ul>
+            <li><p><m>(1, 12)</m> gives <m>12 = a(1^2) + b(1) + c</m>, so <m>a + b + c = 12</m>.</p></li>
+            <li><p><m>(2, 15)</m> gives <m>15 = a(2^2) + b(2) + c</m>, so <m>4a + 2b + c = 15</m>.</p></li>
+            <li><p><m>(3, 16)</m> gives <m>16 = a(3^2) + b(3) + c</m>, so <m>9a + 3b + c = 16</m>.</p></li>
+          </ul>
+        </p>
+      </solution>
+    </task>
+    <task>
+      <title>Step 2: Solve the system for the coefficients</title>
+      <statement><p>Write the augmented matrix, and use Gauss-Jordan elimination.</p></statement>
+      <solution>
+        <p>
+          The columns go with <m>a</m>, <m>b</m>, and <m>c</m>:
+          <me>\left[\begin{array}{rrr|r} 1 \amp 1 \amp 1 \amp 12 \\ 4 \amp 2 \amp 1 \amp 15 \\ 9 \amp 3 \amp 1 \amp 16 \end{array}\right]</me>
+          Using <m>\Ro{2} \to \Ro{2} - 4\Ro{1}</m> and <m>\Ro{3} \to \Ro{3} - 9\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 1 \amp 1 \amp 12 \\ 0 \amp -2 \amp -3 \amp -33 \\ 0 \amp -6 \amp -8 \amp -92 \end{array}\right]</me>
+          Using <m>\Ro{3} \to \Ro{3} - 3\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 1 \amp 1 \amp 12 \\ 0 \amp -2 \amp -3 \amp -33 \\ 0 \amp 0 \amp 1 \amp 7 \end{array}\right]</me>
+          Now we work from right to left. Using <m>\Ro{1} \to \Ro{1} - \Ro{3}</m> and <m>\Ro{2} \to \Ro{2} + 3\Ro{3}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 1 \amp 0 \amp 5 \\ 0 \amp -2 \amp 0 \amp -12 \\ 0 \amp 0 \amp 1 \amp 7 \end{array}\right]</me>
+          Dividing row 2 by <m>-2</m>, written <m>-\tfrac{1}{2}\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 1 \amp 0 \amp 5 \\ 0 \amp 1 \amp 0 \amp 6 \\ 0 \amp 0 \amp 1 \amp 7 \end{array}\right]</me>
+          Using <m>\Ro{1} \to \Ro{1} - \Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 0 \amp 0 \amp -1 \\ 0 \amp 1 \amp 0 \amp 6 \\ 0 \amp 0 \amp 1 \amp 7 \end{array}\right]</me>
+        </p>
+      </solution>
+    </task>
+    <task>
+      <title>Step 3: Write the polynomial</title>
+      <statement><p>Read off <m>a</m>, <m>b</m>, and <m>c</m>, and plug them into <m>y = ax^2 + bx + c</m>.</p></statement>
+      <solution>
+        <p>
+          We have <m>a = -1</m>, <m>b = 6</m>, and <m>c = 7</m>, so the interpolating polynomial is
+          <me>y = -x^2 + 6x + 7.</me>
+        </p>
+      </solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-interpolating">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Gauss-Jordan elimination on the augmented matrix solves the whole system.</p></li>
+        <li><p>To find an interpolating polynomial, each point gives one linear equation. The unknowns are the coefficients of the polynomial.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-interpolating" iframe="question-form.html?page=Interpolating+Polynomials+and+More+Gauss-Jordan" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

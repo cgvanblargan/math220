@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-1-3" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Solution Sets of Linear Systems</title>
+
+  <introduction>
+    <p>
+      A linear system has 3 possibilities: no solutions (an inconsistent system), a unique solution, or infinitely many solutions. We can
+      always identify what will happen after just getting the augmented matrix into echelon form. But to actually solve the system, you
+      should get the matrix all the way into reduced echelon form.
+    </p>
+  </introduction>
+
+  <xi:include href="./1-3/sec1-inconsistent.ptx"/>
+  <xi:include href="./1-3/sec2-infinitely-many.ptx"/>
+  <xi:include href="./1-3/sec3-unique-summary.ptx"/>
+</section>

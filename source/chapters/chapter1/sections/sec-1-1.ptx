@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-1-1" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Linear Systems and Matrices</title>
+
+  <introduction>
+    <p>
+      We start with linear systems, and see how matrices and row operations give us a more organized way to solve them.
+    </p>
+  </introduction>
+
+  <xi:include href="./1-1/sec1-linear-systems.ptx"/>
+  <xi:include href="./1-1/sec2-matrices.ptx"/>
+  <xi:include href="./1-1/sec3-row-operations.ptx"/>
+  <xi:include href="./1-1/sec4-exploring.ptx"/>
+  <xi:include href="./1-1/sec5-echelon-forms.ptx"/>
+</section>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<frontmatter xml:id="frontmatter">
+  <bibinfo>
+    <author>
+      <personname>Caroline VanBlargan</personname>
+      <department>Department of Mathematics</department>
+      <institution>Penn State University</institution>
+    </author>
+    <date><today /></date>
+    <copyright>
+      <year>2026</year>
+      <holder>Caroline VanBlargan</holder>
+      <shortlicense>Authored in <pretext />.</shortlicense>
+    </copyright>
+  </bibinfo>
+  <titlepage><titlepage-items/></titlepage>
+  <colophon xml:id="front-colophon"><colophon-items/></colophon>
+
+  <preface xml:id="preface">
+    <title>Preface</title>
+    <p>
+      Each page of these notes goes with one lecture video. Here is how you should work through each page:
+      <ol>
+        <li><p>Watch the video at the top of the page.</p></li>
+        <li><p>Read through the typed notes below it. In each example, try the problem or read the outline of the steps first, and
+        then open the solutions to see the details of the computations.</p></li>
+        <li><p>If you have a question, send it with the form at the bottom of the page.</p></li>
+      </ol>
+    </p>
+    <p>
+      After the notes, there are two sets of problems. <alert>Practice Problems</alert> are not handed in, and they have full solutions.
+      <alert>Homework</alert> is handed in, and the final answers are in the back of the book.
+    </p>
+  </preface>
+</frontmatter>

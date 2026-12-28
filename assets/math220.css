@@ -1,0 +1,2 @@
+/* Author line in the page header: default gray is slightly too faint in dark mode (WCAG AA). */
+:root.dark-mode .ptx-masthead .byline { color: #c4c6c2; }
