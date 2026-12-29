@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-5-2">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-5-2-undo-rotation">
+    <title>Undoing a Rotation</title>
+    <introduction>
+      <p>
+        Let <m>T: \R^2 \to \R^2</m> be the transformation that rotates vectors counterclockwise by <m>\pi</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Describe how <m>T^{-1}</m> acts on vectors.</p></statement>
+      <solution><p>To undo it, rotate back clockwise by <m>\pi</m>. But rotating clockwise by <m>\pi</m> is the same as rotating counterclockwise by <m>\pi</m>, because it's half a turn either way! So <m>T^{-1} = T</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Find the standard matrix for <m>T^{-1}</m> by figuring out where <m>\vec{e}_1</m> and <m>\vec{e}_2</m> go.</p></statement>
+      <solution><p>
+          After half a turn, <m>\vec{e}_1</m> goes to <m>\begin{bmatrix} -1 \\ 0 \end{bmatrix}</m>, and <m>\vec{e}_2</m> goes to <m>\begin{bmatrix} 0 \\ -1 \end{bmatrix}</m>. So the standard matrix is
+          <me>A^{-1} = \begin{bmatrix} -1 \amp 0 \\ 0 \amp -1 \end{bmatrix}.</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Check that <m>AA^{-1} = I_2</m>.</p></statement>
+      <solution><p>
+          Here <m>A</m> and <m>A^{-1}</m> are the same matrix:
+          <me>\begin{bmatrix} -1 \amp 0 \\ 0 \amp -1 \end{bmatrix}\begin{bmatrix} -1 \amp 0 \\ 0 \amp -1 \end{bmatrix} = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-5-2-simplify">
+    <title>Simplify as Much as Possible</title>
+    <statement>
+      <p>
+        Let <m>A, B, C</m> be <m>n \times n</m> matrices where <m>A^{-1}, B^{-1}, C^{-1}</m> exist. Simplify
+        <me>(C^{-1}A)^{-1}(B^{-1}C^T)^T(AB)^T(A^{-1}CA^T)^{-1}.</me>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Work on one group at a time, and reverse the order each time:
+        <ul>
+          <li><p><m>(C^{-1}A)^{-1} = A^{-1}(C^{-1})^{-1} = A^{-1}C</m></p></li>
+          <li><p><m>(B^{-1}C^T)^T = (C^T)^T(B^{-1})^T = C(B^T)^{-1}</m></p></li>
+          <li><p><m>(AB)^T = B^TA^T</m></p></li>
+          <li><p><m>(A^{-1}CA^T)^{-1} = (A^T)^{-1}C^{-1}(A^{-1})^{-1} = (A^T)^{-1}C^{-1}A</m></p></li>
+        </ul>
+        Put them together, and cancel out what's next to its inverse:
+        <me>\begin{aligned} \amp A^{-1}C \, C\,\boxed{(B^T)^{-1}B^T}\;\boxed{A^T(A^T)^{-1}}\, C^{-1}A \\[6pt] \amp = A^{-1}CCC^{-1}A \\[6pt] \amp = A^{-1}CA \end{aligned}</me>
+        We can't simplify any further, because the <m>A^{-1}</m> and <m>A</m> are not next to each other. Remember, we can't swap the order!
+      </p>
+    </solution>
+  </exercise>
+
+</exercises>

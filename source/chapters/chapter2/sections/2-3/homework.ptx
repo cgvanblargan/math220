@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-2-3">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-2-inspection">
+    <title>Independent or Dependent, Without Row Operations</title>
+    <introduction>
+      <p>
+        Determine whether each set of vectors is linearly independent or linearly dependent, without doing any row operations. Explain how you can tell.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 6 \\ -9 \\ 3 \end{bmatrix}, \begin{bmatrix} -4 \\ 6 \\ -2 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>Linearly dependent</p></answer>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 4 \end{bmatrix}, \begin{bmatrix} 3 \\ -2 \end{bmatrix}, \begin{bmatrix} 5 \\ 5 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>Linearly dependent</p></answer>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 3 \end{bmatrix}, \begin{bmatrix} 3 \\ 1 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>Linearly independent</p></answer>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 0 \\ 2 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 3 \\ 1 \\ 1 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>Linearly dependent</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-2-dependence">
+    <title>Finding a Dependence Relation</title>
+    <introduction>
+      <p>
+        Determine if each set of vectors is a linearly independent or linearly dependent set. If the set is linearly dependent, state a dependence relation. (The
+        dependence relation is in the form <m>c_1\vec{v}_1 + c_2\vec{v}_2 + c_3\vec{v}_3 = \vec{0}</m>, where <m>c_1, c_2, c_3</m> are not all zero.)
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 3 \end{bmatrix}, \begin{bmatrix} -1 \\ 4 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>Linearly dependent. One dependence relation is <m>11\vec{v}_1 - 4\vec{v}_2 + 3\vec{v}_3 = \vec{0}</m>. Any nonzero multiple of this also works.</p></answer>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 0 \\ -2 \end{bmatrix}, \begin{bmatrix} 3 \\ 4 \\ 5 \end{bmatrix}, \begin{bmatrix} 4 \\ 4 \\ 3 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>Linearly dependent. One dependence relation is <m>\vec{v}_1 + \vec{v}_2 - \vec{v}_3 = \vec{0}</m>. Any nonzero multiple of this also works.</p></answer>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>Linearly independent</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-2-find-h">
+    <title>When is the Set Dependent?</title>
+    <statement>
+      <p>
+        Find the value(s) of <m>h</m> for which the set of vectors is linearly dependent:
+        <me>\left\{ \begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}, \begin{bmatrix} 2 \\ 5 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ 1 \\ h \end{bmatrix} \right\}</me>
+      </p>
+    </statement>
+    <answer><p><m>h = -4</m></p></answer>
+  </exercise>
+</exercises>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-3-1">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-3-product">
+    <title>Matrix-Vector Products</title>
+    <introduction>
+      <p>
+        Compute each product in two ways: with dot products, and as a linear combination of the columns. If the product is not defined, explain why.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{bmatrix} 2 \amp -1 \\ 0 \amp 3 \\ 4 \amp 1 \end{bmatrix}\begin{bmatrix} 3 \\ -2 \end{bmatrix}</m></p></statement>
+      <answer><p><m>\begin{bmatrix} 8 \\ -6 \\ 10 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp 4 \amp 0 \\ 2 \amp -3 \amp 5 \end{bmatrix}\begin{bmatrix} 2 \\ 1 \end{bmatrix}</m></p></statement>
+      <answer><p>Not defined. The matrix has <m>3</m> columns, but the vector has <m>2</m> components.</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-3-equations">
+    <title>Vector Equation and Matrix Equation</title>
+    <statement>
+      <p>
+        Write the linear system first as a vector equation, and then as a matrix equation.
+        <me>\begin{aligned} 2x_1 - x_2 + 4x_3 \amp = 7 \\ x_1 + 5x_3 \amp = -2 \end{aligned}</me>
+      </p>
+    </statement>
+    <answer><p><m>x_1\begin{bmatrix} 2 \\ 1 \end{bmatrix} + x_2\begin{bmatrix} -1 \\ 0 \end{bmatrix} + x_3\begin{bmatrix} 4 \\ 5 \end{bmatrix} = \begin{bmatrix} 7 \\ -2 \end{bmatrix}</m> and <m>\begin{bmatrix} 2 \amp -1 \amp 4 \\ 1 \amp 0 \amp 5 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = \begin{bmatrix} 7 \\ -2 \end{bmatrix}</m></p></answer>
+  </exercise>
+
+  <exercise xml:id="hw-3-solve">
+    <title>Solving a Matrix Equation</title>
+    <statement>
+      <p>
+        Let <m>A = \begin{bmatrix} 1 \amp 2 \amp 1 \\ 2 \amp 3 \amp -1 \\ 1 \amp 1 \amp 1 \end{bmatrix}</m> and <m>\vec{b} = \begin{bmatrix} 3 \\ -2 \\ 4 \end{bmatrix}</m>. Write the augmented matrix for the linear system that corresponds to the matrix equation <m>A\vec{x} = \vec{b}</m>. Then solve
+        the system, and write the solution as a vector.
+      </p>
+    </statement>
+    <answer><p><m>\vec{x} = \begin{bmatrix} 2 \\ -1 \\ 3 \end{bmatrix}</m></p></answer>
+  </exercise>
+
+  <exercise xml:id="hw-3-fibonacci">
+    <title>A Matrix and a Famous Sequence</title>
+    <introduction>
+      <p>
+        In this question, <m>A</m> is the following <m>2 \times 2</m> matrix:
+        <me>A = \begin{bmatrix} 1 \amp 1 \\ 1 \amp 0 \end{bmatrix}</me>
+        Define <m>\vec{x}_0 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}</m> and <m>\vec{x}_k = A\vec{x}_{k-1}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Confirm that <m>A\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} a+b \\ a \end{bmatrix}</m>.</p></statement>
+      <answer><p><m>(1, 1) \cdot (a, b) = a + b</m> and <m>(1, 0) \cdot (a, b) = a</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Compute <m>\vec{x}_1</m>. That is, compute <m>\vec{x}_1 = A\vec{x}_0 = \begin{bmatrix} 1 \amp 1 \\ 1 \amp 0 \end{bmatrix}\begin{bmatrix} 1 \\ 0 \end{bmatrix}</m>.</p></statement>
+      <answer><p><m>\vec{x}_1 = \begin{bmatrix} 1 \\ 1 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Compute <m>\vec{x}_2 = A\vec{x}_1</m>, using your previous answer.</p></statement>
+      <answer><p><m>\vec{x}_2 = \begin{bmatrix} 2 \\ 1 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Compute <m>\vec{x}_6</m>.</p></statement>
+      <answer><p><m>\vec{x}_6 = \begin{bmatrix} 13 \\ 8 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Write out the first 7 terms of the Fibonacci sequence (starting with <m>F_0 = 0</m> and <m>F_1 = 1</m>). You can look up how the Fibonacci sequence works online first if you are unsure. Do you see how
+        this sequence is related to the vectors above? We will see this matrix much later in the course. We will learn some theory about matrices to allow us to solve for a closed form expression for the
+        Fibonacci sequence!</p></statement>
+      <answer><p><m>0, 1, 1, 2, 3, 5, 8</m>. The components of <m>\vec{x}_k</m> are <m>F_{k+1}</m> and <m>F_k</m>.</p></answer>
+    </task>
+  </exercise>
+</exercises>

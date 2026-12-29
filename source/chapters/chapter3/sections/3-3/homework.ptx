@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-3-3">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+    <note xml:id="note-geometric-description">
+      <title>What Does <q>Geometric Description</q> Mean?</title>
+      <p>
+        Any time you are asked to provide a <q>geometric description,</q> you should state the dimension of the set and where it lives, such as <q>a <m>4</m>-dimensional space living in <m>\R^6</m>.</q> Zero-dimensional sets are points,
+        <m>1</m>-dimensional sets can be described as lines, and <m>2</m>-dimensional sets as planes. If it's all of <m>\R^n</m>, you would just write that (such as <q>all of <m>\R^3</m></q>).
+      </p>
+    </note>
+  </introduction>
+
+  <exercise xml:id="hw-4-span-r4">
+    <title>Do They Span?</title>
+    <introduction>
+      <p>
+        Consider the vectors <me>\left\{ \begin{bmatrix} 1 \\ 0 \\ -1 \\ 2 \end{bmatrix}, \begin{bmatrix} 2 \\ 1 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 3 \\ 2 \\ 0 \\ 3 \end{bmatrix} \right\}.</me>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Put the vectors in the columns of a matrix <m>A</m>. How many rows of <m>A</m> have a pivot position?</p></statement>
+      <answer><p><m>3</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Do the vectors span <m>\R^4</m>? Why or why not?</p></statement>
+      <answer><p>No, because there is not a pivot in every row.</p></answer>
+    </task>
+    <task>
+      <statement><p>Does the equation <m>A\vec{x} = \vec{b}</m> have a solution for each <m>\vec{b}</m> in <m>\R^4</m>?</p></statement>
+      <answer><p>No</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-4-possible-ranks">
+    <title>What Can the Rank Be?</title>
+    <statement>
+      <p>
+        Let <m>A</m> be a <m>3 \times 3</m> matrix and <m>\vec{b}</m> a vector in <m>\R^3</m> such that <m>A\vec{x} = \vec{b}</m> is inconsistent (i.e. admits no solutions). What are all the possible values for the rank of <m>A</m>? To get started, it might first be
+        helpful to state what the rank is when <m>A\vec{x} = \vec{b}</m> is always consistent. We are considering the opposite situation in this question.
+      </p>
+    </statement>
+    <answer><p><m>0</m>, <m>1</m>, or <m>2</m></p></answer>
+  </exercise>
+</exercises>

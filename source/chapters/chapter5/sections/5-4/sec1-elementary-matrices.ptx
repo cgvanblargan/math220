@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-elementary-matrices">
+  <title>Elementary Matrices</title>
+
+  <p>
+    Elementary matrices are a fun topic! Each one corresponds to doing a single row operation. What's more, multiplying by an elementary matrix does that same row operation to any other matrix!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-elementary-matrices">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="4itWMW0_to8" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video correction:</alert> At 7:05, the second row of <m>E^{-1}</m> should be <m>4, 1</m>. So <m>E^{-1} = \begin{bmatrix} 1 \amp 0 \\ 4 \amp 1 \end{bmatrix}</m>.
+  </p>
+
+  <definition xml:id="def-elementary-matrix">
+    <title>Elementary Matrix</title>
+    <statement><p>
+        An <term>elementary matrix</term> is a matrix that you get by performing a <alert>single</alert> elementary row operation on an identity matrix.
+      </p></statement>
+  </definition>
+
+  <p>
+    There are three types of row operations, so there are three types of elementary matrices. For each one, we do the same three things:
+    <ol><li><p>Find the elementary matrix <m>E</m>.</p></li><li><p>See what <m>EA</m> does to a matrix <m>A</m>.</p></li><li><p>Find <m>E^{-1}</m> by undoing the row operation.</p></li></ol>
+  </p>
+
+  <example xml:id="ex-elementary-swap">
+    <title>Row Swap</title>
+    <introduction>
+      <p>
+        Use the row operation <m>\Ro{1} \leftrightarrow \Ro{2}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Find the elementary matrix</title>
+      <statement><p>Find <m>E</m> by doing this row operation to <m>I_2</m>.</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \end{bmatrix}</me>
+          Using <m>\Ro{1} \leftrightarrow \Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} 0 \amp 1 \\ 1 \amp 0 \end{bmatrix}</me>
+          So <m>E = \begin{bmatrix} 0 \amp 1 \\ 1 \amp 0 \end{bmatrix}</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: See what it does</title>
+      <statement><p>Let <m>A = \begin{bmatrix} 1 \amp 2 \\ 2 \amp 4 \end{bmatrix}</m>. Compute <m>EA</m>. What happened to <m>A</m>?</p></statement>
+      <solution><p>
+          <me>EA = \begin{bmatrix} 0 \amp 1 \\ 1 \amp 0 \end{bmatrix}\begin{bmatrix} 1 \amp 2 \\ 2 \amp 4 \end{bmatrix} = \begin{bmatrix} 2 \amp 4 \\ 1 \amp 2 \end{bmatrix}</me>
+          Row 1 got swapped with row 2! This happens in general. Multiplying by <m>E</m> on the left swaps the rows of any matrix.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Undo it</title>
+      <statement><p>Find <m>E^{-1}</m>. How do you undo a swap?</p></statement>
+      <solution><p>
+          Swap them back! So <m>E^{-1} = \begin{bmatrix} 0 \amp 1 \\ 1 \amp 0 \end{bmatrix}</m>. In this case, it's the same as <m>E</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-elementary-scale">
+    <title>Row Scaling</title>
+    <introduction>
+      <p>
+        Use the row operation <m>\tfrac{1}{5}\Ro{2}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Find the elementary matrix</title>
+      <statement><p>Find <m>E</m> by doing this row operation to <m>I_2</m>.</p></statement>
+      <solution><p><me>E = \begin{bmatrix} 1 \amp 0 \\ 0 \amp \frac{1}{5} \end{bmatrix}</me></p></solution>
+    </task>
+    <task>
+      <title>Step 2: See what it does</title>
+      <statement><p>Let <m>A = \begin{bmatrix} 2 \amp -1 \\ 0 \amp 5 \end{bmatrix}</m>. Compute <m>EA</m>.</p></statement>
+      <solution><p>
+          <me>EA = \begin{bmatrix} 1 \amp 0 \\ 0 \amp \frac{1}{5} \end{bmatrix}\begin{bmatrix} 2 \amp -1 \\ 0 \amp 5 \end{bmatrix} = \begin{bmatrix} 2 \amp -1 \\ 0 \amp 1 \end{bmatrix}</me>
+          The first row stayed the same, and the second row got scaled by <m>\frac{1}{5}</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Undo it</title>
+      <statement><p>Find <m>E^{-1}</m>. How do you undo scaling by <m>\frac{1}{5}</m>?</p></statement>
+      <solution><p>
+          Scale row 2 back by <m>5</m>:
+          <me>E^{-1} = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 5 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-elementary-replacement">
+    <title>Row Replacement</title>
+    <introduction>
+      <p>
+        Use the row operation <m>\Ro{2} \to \Ro{2} - 4\Ro{1}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Find the elementary matrix</title>
+      <statement><p>Find <m>E</m> by doing this row operation to <m>I_2</m>.</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \end{bmatrix}</me>
+          Using <m>\Ro{2} \to \Ro{2} - 4\Ro{1}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 0 \\ -4 \amp 1 \end{bmatrix}</me>
+          So <m>E = \begin{bmatrix} 1 \amp 0 \\ -4 \amp 1 \end{bmatrix}</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: See what it does</title>
+      <statement><p>Let <m>A = \begin{bmatrix} 2 \amp 1 \\ 8 \amp 6 \end{bmatrix}</m>. Compute <m>EA</m>.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} EA \amp = \begin{bmatrix} 1 \amp 0 \\ -4 \amp 1 \end{bmatrix}\begin{bmatrix} 2 \amp 1 \\ 8 \amp 6 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 2 \amp 1 \\ -4 \cdot 2 + 8 \amp -4 \cdot 1 + 6 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 2 \amp 1 \\ 0 \amp 2 \end{bmatrix} \end{aligned}</me>
+          You can see the row operation happening in the second row!
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Undo it</title>
+      <statement><p>Find <m>E^{-1}</m>. How do you undo subtracting <m>4</m> times row 1?</p></statement>
+      <solution><p>
+          <em>Add</em> <m>4</m> times row 1 back, using <m>\Ro{2} \to \Ro{2} + 4\Ro{1}</m>:
+          <me>E^{-1} = \begin{bmatrix} 1 \amp 0 \\ 4 \amp 1 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <fact xml:id="fact-elementary">
+    <title>What Elementary Matrices Do</title>
+    <statement><p>
+        Suppose <m>E</m> is an elementary matrix. Then
+        <ul><li><p><m>EA</m> is the matrix you get by doing the corresponding row operation to <m>A</m>.</p></li><li><p><m>E</m> is always invertible, and <m>E^{-1}</m> is the elementary matrix that undoes the row operation.</p></li></ul>
+      </p></statement>
+  </fact>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-elementary-matrices">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>To get an elementary matrix, do one row operation to the identity matrix.</p></li>
+        <li><p>Multiplying by <m>E</m> on the left does that row operation!</p></li>
+        <li><p>To find <m>E^{-1}</m>, just undo the row operation. You don't need a formula.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-elementary-matrices" iframe="question-form.html?page=Elementary+Matrices" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

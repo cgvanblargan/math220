@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-linear-transformations" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Linear Transformations</title>
+
+  <introduction>
+    <p>
+      This chapter is about linear transformations, which are really at the heart of linear algebra. Hopefully you can develop more visual intuition about matrix-vector products, because we can use them to represent <em>any</em> linear transformation!
+    </p>
+    <p>
+      If you want another way to see these ideas, 3Blue1Brown has a great video on <url href="https://www.youtube.com/watch?v=kYB8IZa5AuE" visual="youtube.com/watch?v=kYB8IZa5AuE">linear transformations and matrices</url>.
+    </p>
+  </introduction>
+
+  <xi:include href="./sections/sec-4-1.ptx" />
+  <xi:include href="./sections/sec-4-2.ptx" />
+  <xi:include href="./sections/sec-4-3.ptx" />
+</chapter>

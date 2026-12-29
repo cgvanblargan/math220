@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-4-3">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-4-3-b">
+    <title>Two Independent Columns</title>
+    <introduction>
+      <p>
+        Suppose <m>P(\vec{x}) = B\vec{x}</m>, where <m>B = \begin{bmatrix} 1 \amp 1 \\ 2 \amp -1 \\ 0 \amp 1 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Determine the rank and nullity of <m>P</m>.</p></statement>
+      <solution><p>The two columns are not multiples of each other, so they are linearly independent. The rank is <m>2</m>. There are <m>2</m> columns, so <m>2 + \operatorname{nullity} = 2</m>, and the nullity is <m>0</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Determine if <m>P</m> is one-to-one and/or onto.</p></statement>
+      <solution><p>
+          The matrix is <m>3 \times 2</m>, so <m>P: \R^2 \to \R^3</m>.
+          <ul>
+            <li><p>The rank is less than <m>3</m>, so <m>P</m> is <alert>not onto</alert>.</p></li>
+            <li><p>The nullity is <m>0</m>, so <m>P</m> is <alert>one-to-one</alert>.</p></li>
+          </ul>
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-4-3-c">
+    <title>A Redundant Column</title>
+    <introduction>
+      <p>
+        Suppose <m>Q(\vec{x}) = C\vec{x}</m>, where <m>C = \begin{bmatrix} 1 \amp 1 \amp 2 \\ 2 \amp -1 \amp 1 \\ 0 \amp 1 \amp 1 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Determine the rank and nullity of <m>Q</m>. (Hint: look for a relationship between the columns!)</p></statement>
+      <solution><p>The third column is the sum of the first two, so it is redundant. The first two are linearly independent. So the rank is <m>2</m>, and <m>2 + \operatorname{nullity} = 3</m> means that the nullity is <m>1</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Determine if <m>Q</m> is one-to-one and/or onto.</p></statement>
+      <solution><p>
+          The matrix is <m>3 \times 3</m>, so <m>Q: \R^3 \to \R^3</m>.
+          <ul>
+            <li><p>The rank is less than <m>3</m>, so <m>Q</m> is <alert>not onto</alert>.</p></li>
+            <li><p>The nullity is not <m>0</m>, so <m>Q</m> is <alert>not one-to-one</alert>.</p></li>
+          </ul>
+        </p></solution>
+    </task>
+  </exercise>
+
+</exercises>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-6-1" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>The Idea of Determinants and the 2x2 Formula</title>
+
+  <introduction>
+    <p>
+      What does a determinant actually measure? We start with area and volume, and then we learn our first formula.
+    </p>
+  </introduction>
+
+  <xi:include href="./6-1/sec1-idea.ptx"/>
+  <xi:include href="./6-1/sec2-higher-dimensions.ptx"/>
+  <xi:include href="./6-1/sec3-formula-2x2.ptx"/>
+  <xi:include href="./6-1/sec4-when-zero.ptx"/>
+  <xi:include href="./6-1/practice.ptx"/>
+  <xi:include href="./6-1/homework.ptx"/>
+</section>

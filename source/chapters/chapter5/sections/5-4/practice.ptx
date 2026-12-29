@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-5-4">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-5-4-both-ways">
+    <title>Finding an Inverse Both Ways</title>
+    <introduction>
+      <p>
+        Suppose <m>B = \begin{bmatrix} 0 \amp 6 \amp 0 \\ 1 \amp 1 \amp 0 \\ 3 \amp 3 \amp 1 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Perform row operations to reduce <m>B</m> to <m>I_3</m>, and keep track of the corresponding elementary matrices.</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 0 \amp 6 \amp 0 \\ 1 \amp 1 \amp 0 \\ 3 \amp 3 \amp 1 \end{bmatrix}</me>
+          Using <m>\Ro{1} \leftrightarrow \Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 1 \amp 0 \\ 0 \amp 6 \amp 0 \\ 3 \amp 3 \amp 1 \end{bmatrix}</me>
+          Using <m>\Ro{3} \to \Ro{3} - 3\Ro{1}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 1 \amp 0 \\ 0 \amp 6 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}</me>
+          Using <m>\tfrac{1}{6}\Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 1 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}</me>
+          Using <m>\Ro{1} \to \Ro{1} - \Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}</me>
+          The elementary matrices are
+          <me>\begin{aligned} E_1 \amp = \begin{bmatrix} 0 \amp 1 \amp 0 \\ 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix} \\[6pt] E_2 \amp = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ -3 \amp 0 \amp 1 \end{bmatrix} \\[6pt] E_3 \amp = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp \frac{1}{6} \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix} \\[6pt] E_4 \amp = \begin{bmatrix} 1 \amp -1 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}. \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Write out the appropriate product to determine <m>B^{-1}</m>. You can leave your answer as a product.</p></statement>
+      <solution><p><m>B^{-1} = E_4E_3E_2E_1</m>. The first one goes on the right!</p></solution>
+    </task>
+    <task>
+      <statement><p>Now find <m>B^{-1}</m> the faster way.</p></statement>
+      <solution><p>
+          Use the same row operations on <m>\left[\, B \mid I_3 \,\right]</m>:
+          <me>\left[\begin{array}{rrr|rrr} 0 \amp 6 \amp 0 \amp 1 \amp 0 \amp 0 \\ 1 \amp 1 \amp 0 \amp 0 \amp 1 \amp 0 \\ 3 \amp 3 \amp 1 \amp 0 \amp 0 \amp 1 \end{array}\right]</me>
+          Using <m>\Ro{1} \leftrightarrow \Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|rrr} 1 \amp 1 \amp 0 \amp 0 \amp 1 \amp 0 \\ 0 \amp 6 \amp 0 \amp 1 \amp 0 \amp 0 \\ 3 \amp 3 \amp 1 \amp 0 \amp 0 \amp 1 \end{array}\right]</me>
+          Using <m>\Ro{3} \to \Ro{3} - 3\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|rrr} 1 \amp 1 \amp 0 \amp 0 \amp 1 \amp 0 \\ 0 \amp 6 \amp 0 \amp 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \amp 0 \amp -3 \amp 1 \end{array}\right]</me>
+          Using <m>\tfrac{1}{6}\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|rrr} 1 \amp 1 \amp 0 \amp 0 \amp 1 \amp 0 \\ 0 \amp 1 \amp 0 \amp \frac{1}{6} \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \amp 0 \amp -3 \amp 1 \end{array}\right]</me>
+          Using <m>\Ro{1} \to \Ro{1} - \Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|rrr} 1 \amp 0 \amp 0 \amp -\frac{1}{6} \amp 1 \amp 0 \\ 0 \amp 1 \amp 0 \amp \frac{1}{6} \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \amp 0 \amp -3 \amp 1 \end{array}\right]</me>
+          So <m>B^{-1} = \begin{bmatrix} -\frac{1}{6} \amp 1 \amp 0 \\ \frac{1}{6} \amp 0 \amp 0 \\ 0 \amp -3 \amp 1 \end{bmatrix}</m>.
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-5-4-undo">
+    <title>Undoing Elementary Matrices</title>
+    <introduction>
+      <p>
+        Each matrix is an elementary matrix. State the row operation, and then find the inverse.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>E = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 7 \amp 0 \amp 1 \end{bmatrix}</m></p></statement>
+      <solution><p>The row operation is <m>\Ro{3} \to \Ro{3} + 7\Ro{1}</m>. To undo it, use <m>\Ro{3} \to \Ro{3} - 7\Ro{1}</m>, so <m>E^{-1} = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ -7 \amp 0 \amp 1 \end{bmatrix}</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>E = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \\ 0 \amp 1 \amp 0 \end{bmatrix}</m></p></statement>
+      <solution><p>The row operation is <m>\Ro{2} \leftrightarrow \Ro{3}</m>. To undo it, swap them back, so <m>E^{-1} = E</m>.</p></solution>
+    </task>
+  </exercise>
+
+</exercises>

@@ -12,4 +12,7 @@
   <xi:include href="./2-1/sec1-vectors.ptx"/>
   <xi:include href="./2-1/sec2-scalar-multiplication.ptx"/>
   <xi:include href="./2-1/sec3-linear-combinations.ptx"/>
+
+  <xi:include href="./2-1/practice.ptx"/>
+  <xi:include href="./2-1/homework.ptx"/>
 </section>

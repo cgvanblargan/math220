@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-2-3">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-2-eyeball">
+    <title>Eyeball It!</title>
+    <introduction>
+      <p>
+        Determine if each set of vectors is linearly independent or linearly dependent, without doing any row operations.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}, \begin{bmatrix} 2 \\ 4 \\ 6 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>Linearly dependent. The second vector is <m>2</m> times the first.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ 2 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>Linearly independent. There are two vectors, and they are not multiples of each other.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \begin{bmatrix} -1 \\ -3 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>Linearly dependent. The first two vectors already span all of <m>\R^2</m>, so the third vector cannot add to the span. When there are more vectors than
+        components, the set is always linearly dependent!</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>Linearly dependent. The zero vector doesn't add to the span. We can write <m>\begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} = 0\begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}</m>, so it is a linear combination of the other
+        vector.</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-2-pivot-test">
+    <title>Using the Pivot Test</title>
+    <statement>
+      <p>
+        Determine if the set of vectors is linearly independent or linearly dependent:
+        <me>\left\{ \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \\ 2 \end{bmatrix}, \begin{bmatrix} 0 \\ 2 \\ 2 \end{bmatrix} \right\}</me>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Put the vectors in the columns of a matrix, and get it into echelon form:
+        <me>\begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 2 \\ 0 \amp 2 \amp 2 \end{bmatrix}</me>
+        Using <m>\Ro{3} \to \Ro{3} - 2\Ro{2}</m>:
+        <me>\leadsto \begin{bmatrix} \boxed{1} \amp 0 \amp 0 \\ 0 \amp \boxed{1} \amp 2 \\ 0 \amp 0 \amp \boxed{-2} \end{bmatrix}</me>
+        There is a pivot in every column, so the only solution to <m>c_1\vec{v}_1 + c_2\vec{v}_2 + c_3\vec{v}_3 = \vec{0}</m> is <m>c_1 = c_2 = c_3 = 0</m>. The set is
+        <alert>linearly independent</alert>.
+      </p>
+      <p>
+        If it had been linearly dependent, we would keep going to reduced echelon form to find <m>c_1, c_2, c_3</m>.
+      </p>
+    </solution>
+  </exercise>
+</exercises>

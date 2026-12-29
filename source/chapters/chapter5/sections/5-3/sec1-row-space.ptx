@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-row-space">
+  <title>The Row Space and the Rank of the Transpose</title>
+
+  <p>
+    Just as the column space of a matrix is the span of the columns, the row space is the span of the rows. We learn an important fact: the rank of <m>A</m> is equal to the rank of <m>A^T</m>! So the number of linearly independent columns is always the same as the number of linearly independent
+    rows.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-row-space">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="ovyTn2RGuvA" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <definition xml:id="def-row-space">
+    <title>Row Space</title>
+    <statement><p>
+        The <term>row space</term> of <m>A</m> is the span of the rows of <m>A</m>. The rows of <m>A</m> are the columns of <m>A^T</m>, so the row space of <m>A</m> is the same thing as the column space of <m>A^T</m>.
+      </p></statement>
+  </definition>
+
+  <theorem xml:id="thm-rank-transpose">
+    <title>The Rank of the Transpose</title>
+    <statement><p>
+        The rank of <m>A^T</m> equals the rank of <m>A</m>. That is, the row space of <m>A</m> has the <alert>same dimension</alert> as the column space of <m>A</m>.
+      </p></statement>
+  </theorem>
+
+  <p>
+    Why is this true? Let's look at a matrix in reduced echelon form:
+    <me>\begin{bmatrix} \boxed{1} \amp 0 \amp 0 \amp 0 \\ 0 \amp \boxed{1} \amp 2 \amp 0 \\ 0 \amp 0 \amp 0 \amp \boxed{1} \\ 0 \amp 0 \amp 0 \amp 0 \end{bmatrix}</me>
+    There are <m>3</m> pivots, so the dimension of the column space is <m>3</m>. Now look at the rows. The rows with pivots are linearly independent, and the other rows are all zeros. So the dimension of the row space is also the number of pivots, which is <m>3</m>!
+  </p>
+
+  <example xml:id="ex-why-row-space">
+    <title>Filling in the Details</title>
+    <introduction>
+      <p>
+        There are two things here to think about. Try to explain them on your own first!
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Why don't row operations change the row space?</p></statement>
+      <solution><p>After a row operation, each new row is just a linear combination of the old rows. So we never get anything that wasn't already in the span. And we can always undo a row operation, so we never lose anything either.</p></solution>
+    </task>
+    <task>
+      <statement><p>Why are the rows with pivots linearly independent?</p></statement>
+      <solution><p>In reduced echelon form, each of these rows has a <m>1</m> in its pivot column, and all of the other rows have a <m>0</m> there. So you can't make one of these rows out of the others!</p></solution>
+    </task>
+  </example>
+
+  <remark xml:id="warn-row-vs-column-space">
+    <title>Rows and Columns Behave Differently</title>
+    <p>
+      Row operations can change the column space, but they don't change its <em>dimension</em>. The row space is even better, because it doesn't change at all!
+    </p>
+  </remark>
+
+  <fact xml:id="fact-rank-by-rows">
+    <title>Another Way to Find the Rank</title>
+    <statement><p>
+        The rank is the maximal number of linearly independent columns. It is also the maximal number of linearly independent <alert>rows</alert>.
+      </p></statement>
+  </fact>
+
+  <example xml:id="ex-rank-by-rows">
+    <title>Finding the Rank by Looking at the Rows</title>
+    <statement>
+      <p>
+        Find the rank of <m>\begin{bmatrix} 1 \amp 2 \amp 3 \\ 2 \amp 4 \amp 6 \\ 1 \amp 1 \amp 1 \end{bmatrix}</m>. Do you notice anything about the rows?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        The second row is <m>2</m> times the first row, so it is redundant. The first and third rows are not multiples of each other, so they are linearly independent. The maximal number of linearly independent rows is <m>2</m>, so the rank is <alert><m>2</m></alert>.
+      </p>
+      <p>
+        We can always go back to counting pivots, but looking at the rows can be a lot faster!
+      </p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-biggest-rank">
+    <title>What is the Biggest Possible Rank?</title>
+    <introduction>
+      <p>
+        What is the biggest possible rank of a matrix with each size?
+      </p>
+    </introduction>
+    <task>
+      <statement><p>A <m>3 \times 4</m> matrix</p></statement>
+      <solution><p>There are only <m>3</m> rows, so there can't be more than <m>3</m> linearly independent rows. The biggest possible rank is the minimum of <m>3</m> and <m>4</m>, which is <alert><m>3</m></alert>.</p></solution>
+    </task>
+    <task>
+      <statement><p>A <m>7 \times 5</m> matrix</p></statement>
+      <solution><p>There are only <m>5</m> columns. The biggest possible rank is the minimum of <m>7</m> and <m>5</m>, which is <alert><m>5</m></alert>.</p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-row-space">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>The row space of <m>A</m> is the span of the rows. It is the column space of <m>A^T</m>.</p></li>
+        <li><p><m>\operatorname{rank}(A^T) = \operatorname{rank}(A)</m></p></li>
+        <li><p>You can find the rank by counting linearly independent rows <em>or</em> linearly independent columns.</p></li>
+        <li><p>The rank of an <m>m \times n</m> matrix is at most the minimum of <m>m</m> and <m>n</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-row-space" iframe="question-form.html?page=The+Row+Space+and+the+Rank+of+the+Transpose" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

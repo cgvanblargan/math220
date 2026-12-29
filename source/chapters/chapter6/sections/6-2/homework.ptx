@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-6-2">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-6-2-elementary">
+    <title>Determinants of Elementary Matrices</title>
+    <introduction>
+      <p>
+        Each matrix below is an elementary matrix. State which row operation the elementary matrix corresponds to, and then state the determinant of the elementary matrix.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>E = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp -5 \amp 1 \end{bmatrix}</m></p></statement>
+      <answer><p><m>\Ro{3} \to \Ro{3} - 5\Ro{2}</m>, and the determinant is <m>1</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>E = \begin{bmatrix} 0 \amp 1 \amp 0 \\ 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}</m></p></statement>
+      <answer><p><m>\Ro{1} \leftrightarrow \Ro{2}</m>, and the determinant is <m>-1</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>E = \begin{bmatrix} -5 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}</m></p></statement>
+      <answer><p><m>-5\Ro{1}</m>, and the determinant is <m>-5</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-6-2-row-ops">
+    <title>Following the Row Operations</title>
+    <introduction>
+      <p>
+        Suppose <m>B = \begin{bmatrix} a \amp b \amp c \\ d \amp e \amp f \\ g \amp h \amp i \end{bmatrix}</m> and <m>\det(B) = 5</m>. Compute the following determinants.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{vmatrix} a \amp b \amp c \\ d \amp e \amp f \\ g+2a \amp h+2b \amp i+2c \end{vmatrix}</m></p></statement>
+      <answer><p><m>5</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\begin{vmatrix} a \amp b \amp c \\ 2d \amp 2e \amp 2f \\ 4g \amp 4h \amp 4i \end{vmatrix}</m></p></statement>
+      <answer><p><m>40</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\begin{vmatrix} a \amp b \amp c \\ 4g \amp 4h \amp 4i \\ 2d \amp 2e \amp 2f \end{vmatrix}</m></p></statement>
+      <answer><p><m>-40</m></p></answer>
+    </task>
+  </exercise>
+
+</exercises>

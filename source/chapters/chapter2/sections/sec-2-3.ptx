@@ -11,4 +11,7 @@
 
   <xi:include href="./2-3/sec1-linear-independence.ptx"/>
   <xi:include href="./2-3/sec2-pivot-test.ptx"/>
+
+  <xi:include href="./2-3/practice.ptx"/>
+  <xi:include href="./2-3/homework.ptx"/>
 </section>

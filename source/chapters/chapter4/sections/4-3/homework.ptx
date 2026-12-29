@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-4-3">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-4-3-everything">
+    <title>Putting It All Together</title>
+    <introduction>
+      <p>
+        For each linear transformation below, answer <em>all</em> of these questions:
+        <ol><li><p>Find the standard matrix.</p></li><li><p>State the domain and codomain.</p></li><li><p>Identify the rank and nullity. Then give a geometric description of the range and the null space (a <em>blank</em>-dimensional space living in <em>blank</em>).</p></li><li><p>Determine if the transformation is one-to-one, onto, both, or neither. Make sure to use the rank and nullity to justify your answer.</p></li></ol>
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>T\left(\begin{bmatrix} x \\ y \end{bmatrix}\right) = \begin{bmatrix} x - y \\ -y \\ y \end{bmatrix}</m></p></statement>
+      <answer><p><ol><li><p><m>\begin{bmatrix} 1 \amp -1 \\ 0 \amp -1 \\ 0 \amp 1 \end{bmatrix}</m></p></li><li><p>The domain is <m>\R^2</m>, and the codomain is <m>\R^3</m>.</p></li><li><p>The rank is <m>2</m>, and the nullity is <m>0</m>. The range is a plane living in <m>\R^3</m>. The null space is a point (the origin) living in <m>\R^2</m>.</p></li><li><p>One-to-one, but not onto</p></li></ol></p></answer>
+    </task>
+    <task>
+      <statement><p><m>S\left(\begin{bmatrix} x \\ y \\ z \end{bmatrix}\right) = \begin{bmatrix} x + y \\ z \end{bmatrix}</m></p></statement>
+      <answer><p><ol><li><p><m>\begin{bmatrix} 1 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}</m></p></li><li><p>The domain is <m>\R^3</m>, and the codomain is <m>\R^2</m>.</p></li><li><p>The rank is <m>2</m>, and the nullity is <m>1</m>. The range is all of <m>\R^2</m>. The null space is a line living in <m>\R^3</m>.</p></li><li><p>Onto, but not one-to-one</p></li></ol></p></answer>
+    </task>
+    <task>
+      <statement><p><m>R\left(\begin{bmatrix} x \\ y \end{bmatrix}\right) = \begin{bmatrix} 2x - 2y \\ 3y \end{bmatrix}</m></p></statement>
+      <answer><p><ol><li><p><m>\begin{bmatrix} 2 \amp -2 \\ 0 \amp 3 \end{bmatrix}</m></p></li><li><p>The domain and codomain are both <m>\R^2</m>.</p></li><li><p>The rank is <m>2</m>, and the nullity is <m>0</m>. The range is all of <m>\R^2</m>. The null space is a point (the origin) living in <m>\R^2</m>.</p></li><li><p>Both one-to-one and onto</p></li></ol></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-4-3-true-false">
+    <title>True or False</title>
+    <introduction>
+      <p>
+        Determine whether each statement is true or false. Explain why in a sentence or two.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>If <m>A</m> is an <m>m \times n</m> matrix, then the range of <m>T(\vec{x}) = A\vec{x}</m> is always all of <m>\R^m</m>.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+    <task>
+      <statement><p>If <m>T: \R^4 \to \R^3</m> is linear, then <m>T</m> cannot be one-to-one.</p></statement>
+      <answer><p>True</p></answer>
+    </task>
+    <task>
+      <statement><p>If <m>T: \R^2 \to \R^5</m> is linear, then <m>T</m> can be onto.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+  </exercise>
+
+</exercises>

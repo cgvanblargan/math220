@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-cofactor">
+  <title>Computing the Determinant Using Cofactor Expansion</title>
+
+  <p>
+    There's another way to compute a determinant, which gives us a more concrete formula. It's especially nice when the matrix has a lot of zeros!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-cofactor">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="kIgZxAYGuqY" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video correction:</alert> At 4:07, the cofactor should be <m>C_{ij} = (-1)^{i+j}\det(A_{ij})</m>.
+  </p>
+
+  <theorem xml:id="thm-det-3x3">
+    <title>The Determinant of a 3x3 Matrix</title>
+    <statement><p>
+        <me>\begin{aligned} \begin{vmatrix} a_{11} \amp a_{12} \amp a_{13} \\ a_{21} \amp a_{22} \amp a_{23} \\ a_{31} \amp a_{32} \amp a_{33} \end{vmatrix} = \; \amp a_{11}\begin{vmatrix} a_{22} \amp a_{23} \\ a_{32} \amp a_{33} \end{vmatrix} \\[6pt] \amp - a_{12}\begin{vmatrix} a_{21} \amp a_{23} \\ a_{31} \amp a_{33} \end{vmatrix} \\[6pt] \amp + a_{13}\begin{vmatrix} a_{21} \amp a_{22} \\ a_{31} \amp a_{32} \end{vmatrix} \end{aligned}</me>
+      </p></statement>
+  </theorem>
+
+  <p>
+    This looks really hard to memorize! But there's an easy way to remember it. For each entry in the first row, <alert>cross out the row and column that it's in</alert>. What's left over is the smaller matrix that goes with it. The signs go plus, minus, plus.
+  </p>
+
+  <example xml:id="ex-cofactor-3x3">
+    <title>Crossing Out Rows and Columns</title>
+    <introduction>
+      <p>
+        Compute <m>\begin{vmatrix} 1 \amp 5 \amp 0 \\ 2 \amp 4 \amp -1 \\ 0 \amp -2 \amp 0 \end{vmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Cross out</title>
+      <statement><p>For each entry in the first row, cross out its row and column. What is left over?</p></statement>
+      <solution><p>
+          Here is what's left for each of the three terms:
+        </p>
+        <image source="cofactor-cross-out" width="95%">
+      <shortdescription>Three copies of the matrix. For the first term, row 1 and column 1 are crossed out, which leaves 4, -1, -2, 0. For the second term, row 1 and column 2 are crossed out, which leaves 2, -1, 0, 0. For the third term, row 1 and column 3 are crossed out, which leaves 2, 4, 0, -2.</shortdescription>
+    </image></solution>
+    </task>
+    <task>
+      <title>Step 2: Compute</title>
+      <statement><p>Write out the three terms, and compute.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \amp 1\begin{vmatrix} 4 \amp -1 \\ -2 \amp 0 \end{vmatrix} - 5\begin{vmatrix} 2 \amp -1 \\ 0 \amp 0 \end{vmatrix} + 0\begin{vmatrix} 2 \amp 4 \\ 0 \amp -2 \end{vmatrix} \\[6pt] \amp = 1(0 - 2) - 5(0 - 0) + 0 \\[6pt] \amp = -2 \end{aligned}</me>
+          We never had to compute the last one, because it gets multiplied by <m>0</m>! Also, the determinant is not <m>0</m>, so this matrix is invertible.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    To do this for bigger matrices, we need a name for these pieces.
+  </p>
+
+  <definition xml:id="def-cofactor">
+    <title>Cofactor</title>
+    <statement><p>
+        Let <m>A</m> be an <m>n \times n</m> matrix, and let <m>A_{ij}</m> be the smaller matrix you get by deleting row <m>i</m> and column <m>j</m> of <m>A</m>. The <m>(i, j)</m> <term>cofactor</term> of <m>A</m> is
+        <me>C_{ij} = (-1)^{i+j}\det(A_{ij}).</me>
+      </p></statement>
+  </definition>
+
+  <p>
+    The <m>(-1)^{i+j}</m> just gives you the sign. It's <m>1</m> when <m>i + j</m> is even, and it's <m>-1</m> when <m>i + j</m> is odd.
+  </p>
+
+  <example xml:id="ex-cofactors">
+    <title>Finding Cofactors</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} 2 \amp -2 \amp 3 \\ 3 \amp 1 \amp 2 \\ 1 \amp 3 \amp -1 \end{bmatrix}</m>. Find each cofactor.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>C_{11}</m></p></statement>
+      <solution><p>Delete row 1 and column 1: <me>\begin{aligned} C_{11} \amp = (-1)^{1+1}\begin{vmatrix} 1 \amp 2 \\ 3 \amp -1 \end{vmatrix} \\[6pt] \amp = 1(-1 - 6) \\[6pt] \amp = -7 \end{aligned}</me></p></solution>
+    </task>
+    <task>
+      <statement><p><m>C_{23}</m></p></statement>
+      <solution><p>Delete row 2 and column 3: <me>\begin{aligned} C_{23} \amp = (-1)^{2+3}\begin{vmatrix} 2 \amp -2 \\ 1 \amp 3 \end{vmatrix} \\[6pt] \amp = -1(6 + 2) \\[6pt] \amp = -8 \end{aligned}</me></p></solution>
+    </task>
+    <task>
+      <statement><p><m>C_{31}</m></p></statement>
+      <solution><p>Delete row 3 and column 1: <me>\begin{aligned} C_{31} \amp = (-1)^{3+1}\begin{vmatrix} -2 \amp 3 \\ 1 \amp 2 \end{vmatrix} \\[6pt] \amp = 1(-4 - 3) \\[6pt] \amp = -7 \end{aligned}</me></p></solution>
+    </task>
+  </example>
+
+  <theorem xml:id="thm-cofactor-expansion">
+    <title>Cofactor Expansion</title>
+    <statement><p>Suppose <m>A</m> is an <m>n \times n</m> matrix. You can compute <m>\det(A)</m> by expanding along <alert>any</alert> row or column:
+        <ul><li><p>Along row <m>i</m>: <m>\det(A) = a_{i1}C_{i1} + \cdots + a_{in}C_{in}</m></p></li><li><p>Along column <m>j</m>: <m>\det(A) = a_{1j}C_{1j} + \cdots + a_{nj}C_{nj}</m></p></li></ul></p></statement>
+  </theorem>
+
+  <p>
+    No matter which row or column you pick, you get the same answer. So pick the one with the most zeros!
+  </p>
+
+  <example xml:id="ex-cofactor-4x4">
+    <title>Picking a Good Row</title>
+    <introduction>
+      <p>
+        Compute <m>\begin{vmatrix} 4 \amp 0 \amp 0 \amp 5 \\ 1 \amp 7 \amp 2 \amp -5 \\ 3 \amp 0 \amp 0 \amp 0 \\ 8 \amp 3 \amp 1 \amp 7 \end{vmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Pick a row</title>
+      <statement><p>Which row or column should we expand along?</p></statement>
+      <solution><p>
+          The third row, because it's mostly zeros! The only term that doesn't disappear is the one with the <m>3</m>. It's in row 3 and column 1:
+          <me>3 \cdot (-1)^{3+1}\begin{vmatrix} 0 \amp 0 \amp 5 \\ 7 \amp 2 \amp -5 \\ 3 \amp 1 \amp 7 \end{vmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Expand again</title>
+      <statement><p>Now we have a smaller determinant. Do it again!</p></statement>
+      <solution><p>
+          The first row of this matrix has lots of zeros, so expand along that one. The <m>5</m> is in row 1 and column 3:
+          <me>\begin{aligned} 3 \cdot \left(5 \cdot (-1)^{1+3}\begin{vmatrix} 7 \amp 2 \\ 3 \amp 1 \end{vmatrix}\right) \amp = 3 \cdot 5 \cdot (7 - 6) \\[6pt] \amp = 15 \end{aligned}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-cofactor-column">
+    <title>Expanding Along a Column</title>
+    <introduction>
+      <p>
+        Compute <m>\begin{vmatrix} 3 \amp 5 \amp -6 \amp 4 \\ 0 \amp -2 \amp 2 \amp -3 \\ 0 \amp 0 \amp 1 \amp 5 \\ 0 \amp 0 \amp 0 \amp 3 \end{vmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Use cofactor expansion along the first column.</p></statement>
+      <solution><p>
+          Everything disappears except for the <m>3</m>, and then the <m>-2</m>:
+          <me>\begin{aligned} \amp 3 \cdot (-1)^{1+1}\begin{vmatrix} -2 \amp 2 \amp -3 \\ 0 \amp 1 \amp 5 \\ 0 \amp 0 \amp 3 \end{vmatrix} \\[6pt] \amp = 3 \cdot (-2) \cdot (-1)^{1+1}\begin{vmatrix} 1 \amp 5 \\ 0 \amp 3 \end{vmatrix} \\[6pt] \amp = 3 \cdot (-2) \cdot (3 - 0) \\[6pt] \amp = -18 \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Is there an easier way?</p></statement>
+      <solution><p>Yes! The matrix is already in echelon form, so we can just multiply along the diagonal: <m>3 \cdot (-2) \cdot 1 \cdot 3 = -18</m>.</p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-cofactor">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>For each entry in a row (or column), cross out its row and column, and take the determinant of what's left.</p></li>
+        <li><p>The sign is <m>(-1)^{i+j}</m>.</p></li>
+        <li><p>You can expand along any row or column. Pick one with lots of zeros!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-cofactor" iframe="question-form.html?page=Computing+the+Determinant+Using+Cofactor+Expansion" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

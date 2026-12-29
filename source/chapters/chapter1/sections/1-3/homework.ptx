@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-1-3">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-1-general-solution">
+    <title>General Solutions</title>
+    <introduction>
+      <p>
+        Find the general solution of the system with the given augmented matrix. State which variables are basic and which are free.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><me>\left[\begin{array}{rrrr|r} 1 \amp 2 \amp 0 \amp -1 \amp 3 \\ 0 \amp 0 \amp 1 \amp 4 \amp -2 \end{array}\right]</me></p></statement>
+      <answer><p><m>x_1 = 3 - 2x_2 + x_4</m> and <m>x_3 = -2 - 4x_4</m>, where <m>x_2, x_4</m> are free. The basic variables are
+        <m>x_1, x_3</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p><me>\left[\begin{array}{rrr|r} 1 \amp -3 \amp 2 \amp 4 \\ 2 \amp -6 \amp 5 \amp 7 \end{array}\right]</me></p></statement>
+      <answer><p><m>x_1 = 6 + 3x_2</m> and <m>x_3 = -1</m>, where <m>x_2</m> is free. The basic variables are <m>x_1, x_3</m>.</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-1-h-and-k">
+    <title>How Many Solutions?</title>
+    <introduction>
+      <p>
+        Consider the linear system
+        <md>
+          <mrow>x + hy \amp= 2</mrow>
+          <mrow>3x + 6y \amp= k</mrow>
+        </md>
+        Determine <alert>all</alert> possible values of <m>h</m> and <m>k</m> so that the linear system has
+      </p>
+    </introduction>
+    <task>
+      <statement><p>no solution.</p></statement>
+      <answer><p><m>h = 2</m> and <m>k \neq 6</m></p></answer>
+    </task>
+    <task>
+      <statement><p>a unique solution.</p></statement>
+      <answer><p><m>h \neq 2</m> (and <m>k</m> can be any real number)</p></answer>
+    </task>
+    <task>
+      <statement><p>infinitely many solutions.</p></statement>
+      <answer><p><m>h = 2</m> and <m>k = 6</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-1-mixture">
+    <title>A Mixture Problem</title>
+    <statement>
+      <p>
+        A chemist has one solution that is 20% hydrochloric acid and another solution that is 70% hydrochloric acid. How many ounces of
+        each solution should they use to produce 20 ounces of 50% hydrochloric acid solution?
+      </p>
+    </statement>
+    <answer><p>8 ounces of the 20% solution and 12 ounces of the 70% solution</p></answer>
+  </exercise>
+
+  <exercise xml:id="hw-1-traffic">
+    <title>Traffic Flow</title>
+    <introduction>
+      <p>
+        The network in the figure below shows the traffic flow (in vehicles per hour) over several one-way streets.
+      </p>
+      <image source="traffic-homework" width="70%">
+        <shortdescription>Traffic network with four intersections, A, B, C, and D. The flows are listed below the figure.</shortdescription>
+      </image>
+      <p>
+        The flows shown in the figure are:
+        <ul>
+          <li><p><em>Coming into the network:</em> 500 into A.</p></li>
+          <li><p><em>Going out of the network:</em> 400 out of B, and 100 out of C.</p></li>
+          <li><p><em>Between intersections:</em> <m>x_1</m> from A to B, <m>x_2</m> from A to D, <m>x_3</m> from A to C, <m>x_4</m> from D
+          to B, <m>x_5</m> from D to C, and <m>x_6</m> from C to B.</p></li>
+        </ul>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Write equations that describe the traffic flow. At each intersection, set the flow in equal to the flow out.</p></statement>
+      <answer>
+        <p>
+          <ul>
+            <li><p>A: <m>500 = x_1 + x_2 + x_3</m></p></li>
+            <li><p>B: <m>x_1 + x_4 + x_6 = 400</m></p></li>
+            <li><p>C: <m>x_3 + x_5 = 100 + x_6</m></p></li>
+            <li><p>D: <m>x_2 = x_4 + x_5</m></p></li>
+          </ul>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>Find the augmented matrix corresponding to the system of linear equations in part (a).</p></statement>
+      <answer>
+        <p>
+          With the equations in the order A, B, C, D (your rows may be in a different order):
+          <me>\left[\begin{array}{rrrrrr|r} 1 \amp 1 \amp 1 \amp 0 \amp 0 \amp 0 \amp 500 \\ 1 \amp 0 \amp 0 \amp 1 \amp 0 \amp 1 \amp 400 \\ 0 \amp 0 \amp 1 \amp 0 \amp 1 \amp -1 \amp 100 \\ 0 \amp 1 \amp 0 \amp -1 \amp -1 \amp 0 \amp 0 \end{array}\right]</me>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>[C] (You may use a calculator or computer algebra system to do the elimination process for this problem.) Give the reduced
+        echelon form of your augmented matrix.</p></statement>
+      <answer><p><me>\left[\begin{array}{rrrrrr|r} 1 \amp 0 \amp 0 \amp 1 \amp 0 \amp 1 \amp 400 \\ 0 \amp 1 \amp 0 \amp -1 \amp -1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \amp 0 \amp 1 \amp -1 \amp 100 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \amp 0 \end{array}\right]</me></p></answer>
+    </task>
+    <task>
+      <statement><p>Find the general solution of the linear system.</p></statement>
+      <answer><p><m>x_1 = 400 - x_4 - x_6</m>, <m>x_2 = x_4 + x_5</m>, and <m>x_3 = 100 - x_5 + x_6</m>, where <m>x_4, x_5, x_6</m> are free</p></answer>
+    </task>
+  </exercise>
+</exercises>

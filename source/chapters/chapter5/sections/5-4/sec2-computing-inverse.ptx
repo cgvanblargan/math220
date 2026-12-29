@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-computing-inverse">
+  <title>Computing the Inverse of a Matrix</title>
+
+  <p>
+    Now we can find the inverse of a bigger matrix! First we do it with a product of elementary matrices. Then we use that idea to find a much more efficient way.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-computing-inverse">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="5OjhKLLG5NU" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    If <m>A</m> is invertible, then we can use row operations to reduce it to the identity matrix. Each row operation corresponds to multiplying by an elementary matrix on the left. The first one gives us <m>E_1A</m>, then the next one gives us <m>E_2E_1A</m>, and we keep going until we get to <m>I_n</m>:
+    <me>(E_m \cdots E_2E_1)A = I_n</me>
+    But <m>A^{-1}</m> is the unique matrix that satisfies <m>A^{-1}A = I_n</m>. So the thing in the parentheses has to be <m>A^{-1}</m>!
+  </p>
+
+  <theorem xml:id="thm-inverse-elementary">
+    <title>The Inverse as a Product</title>
+    <statement><p>
+        Suppose <m>E_1, E_2, \ldots, E_m</m> are the elementary matrices for the row operations that reduce <m>A</m> to <m>I_n</m>, in order. Then
+        <me>A^{-1} = E_m \cdots E_2E_1.</me>
+        Notice that <m>E_1</m> is on the <alert>right</alert>, because it goes first.
+      </p></statement>
+  </theorem>
+
+  <example xml:id="ex-inverse-product">
+    <title>Method 1: A Product of Elementary Matrices</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} 0 \amp 2 \amp 0 \\ 1 \amp 0 \amp 0 \\ 0 \amp 2 \amp 4 \end{bmatrix}</m>. Write <m>A^{-1}</m> as a product of elementary matrices.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Row reduce</title>
+      <statement><p>Reduce <m>A</m> to <m>I_3</m>, and keep track of each row operation.</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 0 \amp 2 \amp 0 \\ 1 \amp 0 \amp 0 \\ 0 \amp 2 \amp 4 \end{bmatrix}</me>
+          Using <m>\Ro{1} \leftrightarrow \Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 2 \amp 0 \\ 0 \amp 2 \amp 4 \end{bmatrix}</me>
+          Using <m>\tfrac{1}{2}\Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 2 \amp 4 \end{bmatrix}</me>
+          Using <m>\Ro{3} \to \Ro{3} - 2\Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 4 \end{bmatrix}</me>
+          Using <m>\tfrac{1}{4}\Ro{3}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Find the elementary matrices</title>
+      <statement><p>Do each row operation to the identity matrix to get the elementary matrices.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} E_1 \amp = \begin{bmatrix} 0 \amp 1 \amp 0 \\ 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix} \\[6pt] E_2 \amp = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp \frac{1}{2} \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix} \\[6pt] E_3 \amp = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp -2 \amp 1 \end{bmatrix} \\[6pt] E_4 \amp = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp \frac{1}{4} \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Put them in order</title>
+      <statement><p>Write <m>A^{-1}</m> as a product. What order do they go in?</p></statement>
+      <solution><p>
+          The first one goes on the right:
+          <me>A^{-1} = E_4E_3E_2E_1</me>
+          To get the actual matrix, we would have to multiply all four of these together. That's a little too tedious to do by hand!
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    Is there a more efficient way? Yes! Think about what <m>E_4E_3E_2E_1</m> really means. Start with <m>E_1</m>, which is the first row operation done to <m>I_3</m>. Multiplying by <m>E_2</m> does the second row operation to that matrix, and so on. So the product is just what you get when you do all of the row
+    operations to the identity matrix!
+  </p>
+
+  <algorithm xml:id="alg-inverse">
+    <title>A Dependable Way to Find the Inverse</title>
+    <statement><p>Suppose <m>A</m> is an <m>n \times n</m> matrix.
+        <ol><li><p>Write <m>A</m> and <m>I_n</m> next to each other: <m>\left[\, A \mid I_n \,\right]</m>.</p></li><li><p>Use row operations to reduce the left side to <m>I_n</m>. Do the same row operations to the right side!</p></li><li><p>When you are done, the right side is the inverse: <m>\left[\, I_n \mid A^{-1} \,\right]</m>.</p></li></ol>If you can't reduce the left side to <m>I_n</m>, then <m>A</m> is singular.</p></statement>
+  </algorithm>
+
+  <example xml:id="ex-inverse-faster">
+    <title>Method 2: The Faster Way</title>
+    <introduction>
+      <p>
+        Find the inverse of <m>A = \begin{bmatrix} 0 \amp 2 \amp 0 \\ 1 \amp 0 \amp 0 \\ 0 \amp 2 \amp 4 \end{bmatrix}</m>. This is the same matrix as before!
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Row reduce</title>
+      <statement><p>Reduce <m>\left[\, A \mid I_3 \,\right]</m> until the left side is <m>I_3</m>.</p></statement>
+      <solution><p>
+          <me>\left[\begin{array}{rrr|rrr} 0 \amp 2 \amp 0 \amp 1 \amp 0 \amp 0 \\ 1 \amp 0 \amp 0 \amp 0 \amp 1 \amp 0 \\ 0 \amp 2 \amp 4 \amp 0 \amp 0 \amp 1 \end{array}\right]</me>
+          Using <m>\Ro{1} \leftrightarrow \Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|rrr} 1 \amp 0 \amp 0 \amp 0 \amp 1 \amp 0 \\ 0 \amp 2 \amp 0 \amp 1 \amp 0 \amp 0 \\ 0 \amp 2 \amp 4 \amp 0 \amp 0 \amp 1 \end{array}\right]</me>
+          Using <m>\tfrac{1}{2}\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|rrr} 1 \amp 0 \amp 0 \amp 0 \amp 1 \amp 0 \\ 0 \amp 1 \amp 0 \amp \frac{1}{2} \amp 0 \amp 0 \\ 0 \amp 2 \amp 4 \amp 0 \amp 0 \amp 1 \end{array}\right]</me>
+          Using <m>\Ro{3} \to \Ro{3} - 2\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|rrr} 1 \amp 0 \amp 0 \amp 0 \amp 1 \amp 0 \\ 0 \amp 1 \amp 0 \amp \frac{1}{2} \amp 0 \amp 0 \\ 0 \amp 0 \amp 4 \amp -1 \amp 0 \amp 1 \end{array}\right]</me>
+          Using <m>\tfrac{1}{4}\Ro{3}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|rrr} 1 \amp 0 \amp 0 \amp 0 \amp 1 \amp 0 \\ 0 \amp 1 \amp 0 \amp \frac{1}{2} \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \amp -\frac{1}{4} \amp 0 \amp \frac{1}{4} \end{array}\right]</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Read off the inverse</title>
+      <statement><p>What is <m>A^{-1}</m>?</p></statement>
+      <solution><p>
+          It's on the right side!
+          <me>A^{-1} = \begin{bmatrix} 0 \amp 1 \amp 0 \\ \frac{1}{2} \amp 0 \amp 0 \\ -\frac{1}{4} \amp 0 \amp \frac{1}{4} \end{bmatrix}</me>
+          You can check it by multiplying by <m>A</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-computing-inverse">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>A^{-1} = E_m \cdots E_2E_1</m>, where the <m>E</m>'s are the elementary matrices that reduce <m>A</m> to <m>I_n</m>.</p></li>
+        <li><p>The faster way is to reduce <m>\left[\, A \mid I_n \,\right]</m> to <m>\left[\, I_n \mid A^{-1} \,\right]</m>.</p></li>
+        <li><p>For a <m>2 \times 2</m> matrix, you can still use the formula!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-computing-inverse" iframe="question-form.html?page=Computing+the+Inverse+of+a+Matrix" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

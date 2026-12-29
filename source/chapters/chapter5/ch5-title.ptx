@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-matrix-operations" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Matrix Operations and Inverses</title>
+
+  <introduction>
+    <p>
+      In this chapter, we learn how to add, multiply, and invert matrices. Matrix multiplication comes from composing linear transformations, and the inverse comes from undoing them. By the end, we'll have <m>12</m> different ways to tell if a matrix is invertible!
+    </p>
+    <p>
+      If you want another way to see these ideas, 3Blue1Brown has great videos on <url href="https://www.youtube.com/watch?v=XkY2DOUCWMU" visual="youtube.com/watch?v=XkY2DOUCWMU">matrix multiplication as composition</url> and on <url href="https://www.youtube.com/watch?v=uQhTuRlWMxw" visual="youtube.com/watch?v=uQhTuRlWMxw">inverse matrices, column space, and null space</url>.
+    </p>
+  </introduction>
+
+  <xi:include href="./sections/sec-5-1.ptx" />
+  <xi:include href="./sections/sec-5-2.ptx" />
+  <xi:include href="./sections/sec-5-3.ptx" />
+  <xi:include href="./sections/sec-5-4.ptx" />
+</chapter>

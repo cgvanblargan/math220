@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-3-5">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-5-compare">
+    <title>Comparing Two Solution Sets</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} 1 \amp 2 \amp -1 \\ 2 \amp 4 \amp -2 \end{bmatrix}</m> and <m>\vec{b} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find the solution set of <m>A\vec{x} = \vec{b}</m>. Write your answer in parametric vector form.</p></statement>
+      <solution><p>
+          Start with the augmented matrix:
+          <me>\left[\begin{array}{rrr|r} 1 \amp 2 \amp -1 \amp 3 \\ 2 \amp 4 \amp -2 \amp 6 \end{array}\right]</me>
+          Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} \boxed{1} \amp 2 \amp -1 \amp 3 \\ 0 \amp 0 \amp 0 \amp 0 \end{array}\right]</me>
+          The variables <m>x_2, x_3</m> are free, and <m>x_1 = 3 - 2x_2 + x_3</m>. So
+          <me>\vec{x} = \begin{bmatrix} 3 \\ 0 \\ 0 \end{bmatrix} + x_2\begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix} + x_3\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}.</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>What is the solution set of <m>A\vec{x} = \vec{0}</m>? You shouldn't need any new computations!</p></statement>
+      <solution><p>
+          It's the same thing, but without the constant vector:
+          <me>\vec{x} = x_2\begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix} + x_3\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Give a geometric description of both solution sets. How are they related?</p></statement>
+      <solution><p>Both are planes living in <m>\R^3</m>. The solution set of <m>A\vec{x} = \vec{0}</m> goes through the origin. The solution set of <m>A\vec{x} = \vec{b}</m> is the same plane, just shifted over by <m>\begin{bmatrix} 3 \\ 0 \\ 0 \end{bmatrix}</m>. So the two planes
+        are parallel!</p></solution>
+    </task>
+  </exercise>
+
+</exercises>

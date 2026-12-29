@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-2-4">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-3-basis">
+    <title>Basis and Dimension</title>
+    <introduction>
+      <p>
+        Consider the subspace of <m>\R^4</m>
+        <me>W = \operatorname{span}\left\{ \begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 1 \\ 1 \\ 2 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 1 \\ 2 \\ 0 \end{bmatrix}, \begin{bmatrix} 3 \\ 2 \\ 4 \\ 0 \end{bmatrix} \right\}.</me>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find a basis for <m>W</m>. That is, find a set of linearly independent vectors from the four vectors above that has the same span.</p></statement>
+      <answer><p><m>\left\{ \begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 1 \\ 1 \\ 2 \\ 0 \end{bmatrix} \right\}</m> (Other answers are possible, but this is the one you get from the pivot columns.)</p></answer>
+    </task>
+    <task>
+      <statement><p>Identify the dimension of <m>W</m>, based off of what you found in part (a). Then give a geometric description of <m>W</m> in the form: <em><m>W</m> is a (what) living in (where)</em>.</p></statement>
+      <answer><p>The dimension is <m>2</m>, so <m>W</m> is a plane living in <m>\R^4</m>.</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-3-which-basis">
+    <title>Is It a Basis?</title>
+    <introduction>
+      <p>
+        Determine whether each set of vectors is a basis for <m>\R^3</m>. If it is not, explain what goes wrong.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 2 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 5 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>Not a basis. The set is linearly dependent, and it does not span <m>\R^3</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 3 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>It is a basis for <m>\R^3</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 2 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>Not a basis. The set is linearly independent, but it does not span <m>\R^3</m>.</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-3-coordinates">
+    <title>A New Coordinate System</title>
+    <introduction>
+      <p>
+        Recall <m>\vec{e}_1 = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}</m>, <m>\vec{e}_2 = \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}</m>, and <m>\vec{e}_3 = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}</m>. We know that <m>\{\vec{e}_1, \vec{e}_2, \vec{e}_3\}</m> forms a basis for <m>\R^3</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Come up with a basis <m>\{\vec{v}_1, \vec{v}_2, \vec{v}_3\}</m> for <m>\R^3</m> that does not involve <m>\vec{e}_1, \vec{e}_2, \vec{e}_3</m> (try to find something simple).</p></statement>
+      <answer><p>Answers will vary. One example is <m>\vec{v}_1 = \begin{bmatrix} 2 \\ 0 \\ 0 \end{bmatrix}</m>, <m>\vec{v}_2 = \begin{bmatrix} 0 \\ 2 \\ 0 \end{bmatrix}</m>, <m>\vec{v}_3 = \begin{bmatrix} 0 \\ 0 \\ 2 \end{bmatrix}</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>Because <m>\{\vec{e}_1, \vec{e}_2, \vec{e}_3\}</m> is a basis, every vector in <m>\R^3</m> can be <em>uniquely</em> written as a linear combination of the vectors in <m>\{\vec{e}_1, \vec{e}_2, \vec{e}_3\}</m>. For example,
+        <me>\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} = \vec{e}_1 + 2\vec{e}_2 + 3\vec{e}_3.</me>
+        Find <m>a, b, c</m> so that
+        <me>\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} = a\vec{v}_1 + b\vec{v}_2 + c\vec{v}_3.</me>
+        <alert>Show</alert> (using techniques you already know) that <m>a, b, c</m> is a <alert>unique</alert> solution. Congrats, you just found a new coordinate system for <m>\R^3</m>! The
+        coordinates for the vector above are <m>(a, b, c)</m>.</p></statement>
+      <answer><p>Answers will vary. For the example in part (a), <m>(a, b, c) = \left(\frac{1}{2}, 1, \frac{3}{2}\right)</m>.</p></answer>
+    </task>
+  </exercise>
+</exercises>

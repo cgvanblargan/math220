@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-lt-rank-nullity">
+  <title>Rank and Nullity of a Linear Transformation</title>
+
+  <p>
+    We already know about the rank and nullity of a matrix. Now we see what they mean for a linear transformation, and we get to be visual about it!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-lt-rank-nullity">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="rEUY3x1_6PY" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    Suppose <m>T(\vec{x}) = A\vec{x}</m>, where <m>A</m> is an <m>m \times n</m> matrix. In the equation <m>A\vec{x} = \vec{b}</m>, the vector <m>\vec{x}</m> is the input, and <m>\vec{b}</m> is the output.
+    <ul><li><p>The input <m>\vec{x}</m> has <m>n</m> components, so the <alert>domain</alert> is <m>\R^n</m>.</p></li><li><p>The output <m>\vec{b}</m> has <m>m</m> components, so the <alert>codomain</alert> is <m>\R^m</m>.</p></li><li><p>The <alert>range</alert> is all of the outputs you can get. That is every <m>\vec{b}</m> where <m>A\vec{x} = \vec{b}</m> has a solution, which is the column space of <m>A</m>!</p></li></ul>
+    Notice how the <m>m</m> and <m>n</m> swap around: an <m>m \times n</m> matrix goes with <m>T: \R^n \to \R^m</m>.
+  </p>
+
+  <definition xml:id="def-lt-rank">
+    <title>Rank and Nullity of a Linear Transformation</title>
+    <statement><p>Suppose <m>T(\vec{x}) = A\vec{x}</m>.
+        <ul><li><p>The <term>rank</term> of <m>T</m> is the dimension of its range. This is equal to the rank of <m>A</m>.</p></li><li><p>The <term>null space</term> of <m>T</m> is the set of all vectors <m>\vec{v}</m> so that <m>T(\vec{v}) = \vec{0}</m>. This is equal to the null space of <m>A</m>.</p></li><li><p>The <term>nullity</term> of <m>T</m> is the dimension of its null space. This is equal to the nullity of <m>A</m>.</p></li></ul></p></statement>
+  </definition>
+
+  <p>
+    You can think of the null space as everything that <q>collapses</q> to the zero vector.
+  </p>
+
+  <p>
+    In each example, we find the rank and nullity in two ways. The <em>fun way</em> is to picture what is happening, and the <em>boring way</em> is to use the matrix. Try the fun way first!
+  </p>
+
+  <example xml:id="ex-rank-projection">
+    <title>Projecting onto the x-Axis</title>
+    <introduction>
+      <p>
+        <m>T: \R^2 \to \R^2</m> projects vectors onto the <m>x</m>-axis. Find the rank and nullity.
+      </p>
+    </introduction>
+    <task>
+      <title>The fun way</title>
+      <statement><p>What does the range look like? What gets sent to the zero vector?</p></statement>
+      <solution><p>
+          <ul><li><p>Everything lands on the <m>x</m>-axis, so the range is a line. The <alert>rank is <m>1</m></alert>.</p></li><li><p>Everything on the <m>y</m>-axis gets sent to <m>\vec{0}</m>, so the null space is a line. The <alert>nullity is <m>1</m></alert>.</p></li></ul>
+        </p>
+        <image source="rank-nullity-projection" width="80%">
+      <shortdescription>Two graphs. In the domain, the y-axis is highlighted as the null space. In the codomain, the x-axis is highlighted as the range, and the whole null space goes to the origin.</shortdescription>
+    </image></solution>
+    </task>
+    <task>
+      <title>The boring way</title>
+      <statement><p>Use the matrix.</p></statement>
+      <solution><p>
+          <me>A = \begin{bmatrix} \boxed{1} \amp 0 \\ 0 \amp 0 \end{bmatrix}</me>
+          There is <m>1</m> pivot, so the rank is <m>1</m>. There is <m>1</m> pivot-free column, so the nullity is <m>1</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-rank-vertical-scale">
+    <title>Scaling Vertically</title>
+    <introduction>
+      <p>
+        <m>T: \R^2 \to \R^2</m> scales vectors vertically by a factor of <m>2</m>. Find the rank and nullity.
+      </p>
+    </introduction>
+    <task>
+      <title>The fun way</title>
+      <statement><p>What does the range look like? What gets sent to the zero vector?</p></statement>
+      <solution><p>
+          <ul><li><p>If you stretch the whole plane, you still have the whole plane! The range is <m>\R^2</m>, so the <alert>rank is <m>2</m></alert>.</p></li><li><p>The only vector that gets sent to <m>\vec{0}</m> is <m>\vec{0}</m> itself. That is just a point, so the <alert>nullity is <m>0</m></alert>.</p></li></ul>
+        </p></solution>
+    </task>
+    <task>
+      <title>The boring way</title>
+      <statement><p>Use the matrix.</p></statement>
+      <solution><p>
+          <me>A = \begin{bmatrix} \boxed{1} \amp 0 \\ 0 \amp \boxed{2} \end{bmatrix}</me>
+          There are <m>2</m> pivots, so the rank is <m>2</m>. There are no pivot-free columns, so the nullity is <m>0</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-rank-r3-r2">
+    <title>From Three Dimensions to Two</title>
+    <introduction>
+      <p>
+        <m>T: \R^3 \to \R^2</m> is given by <m>T(\vec{x}) = A\vec{x}</m>, where <m>A = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \end{bmatrix}</m>. Find the rank and nullity.
+      </p>
+    </introduction>
+    <task>
+      <title>The fun way</title>
+      <statement><p>First figure out what <m>T</m> does to <m>\begin{bmatrix} x \\ y \\ z \end{bmatrix}</m>. Then picture it!</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \end{bmatrix}\begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} x \\ y \end{bmatrix}</me>
+          It just forgets about <m>z</m>. You can think of it as squishing everything in <m>\R^3</m> down onto the <m>xy</m>-plane.
+          <ul><li><p>You can get any vector in <m>\R^2</m> this way, so the range is <m>\R^2</m>. The <alert>rank is <m>2</m></alert>.</p></li><li><p>Everything on the <m>z</m>-axis gets sent to <m>\vec{0}</m>. For example, <m>T(0, 0, 2) = (0, 0)</m>. The null space is a line, so the <alert>nullity is <m>1</m></alert>.</p></li></ul>
+        </p></solution>
+    </task>
+    <task>
+      <title>The boring way</title>
+      <statement><p>Use the matrix.</p></statement>
+      <solution><p>
+          <me>A = \begin{bmatrix} \boxed{1} \amp 0 \amp 0 \\ 0 \amp \boxed{1} \amp 0 \end{bmatrix}</me>
+          There are <m>2</m> pivots, so the rank is <m>2</m>. There is <m>1</m> pivot-free column, so the nullity is <m>1</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-lt-rank-nullity">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>If <m>A</m> is <m>m \times n</m>, then <m>T(\vec{x}) = A\vec{x}</m> goes from <m>\R^n</m> to <m>\R^m</m>.</p></li>
+        <li><p>The range is the column space, and the rank is its dimension.</p></li>
+        <li><p>The null space is everything that gets sent to the zero vector, and the nullity is its dimension.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-lt-rank-nullity" iframe="question-form.html?page=Rank+and+Nullity+of+a+Linear+Transformation" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

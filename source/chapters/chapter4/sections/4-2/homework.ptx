@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-4-2">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-4-2-reflect-project">
+    <title>Reflect, Then Project</title>
+    <introduction>
+      <p>
+        Let <m>T: \R^2 \to \R^2</m> be the linear transformation that first reflects vectors over the <m>y</m>-axis, and then projects onto the <m>x</m>-axis. (Hint: first figure out <m>T(\vec{e}_1)</m> and <m>T(\vec{e}_2)</m>. You can follow where the vectors go with a picture, or you can
+        use matrix-vector products.)
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find the standard matrix of <m>T</m>.</p></statement>
+      <answer><p><m>\begin{bmatrix} -1 \amp 0 \\ 0 \amp 0 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Use the standard matrix to compute <m>T(1, 1)</m>.</p></statement>
+      <answer><p><m>(-1, 0)</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-4-2-describe">
+    <title>Describe the Transformation</title>
+    <introduction>
+      <p>
+        Describe how each transformation acts on any vector <m>\vec{x} = \begin{bmatrix} x \\ y \end{bmatrix}</m> in <m>\R^2</m>. For example, an answer could look like <q><m>T</m> first reflects vectors over the <m>y</m>-axis, and then projects onto the <m>x</m>-axis.</q>
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>T(\vec{x}) = \begin{bmatrix} 3 \amp 0 \\ 0 \amp 5 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix}</m></p></statement>
+      <answer><p><m>T</m> stretches vectors horizontally by <m>3</m> and vertically by <m>5</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p><m>T(\vec{x}) = \begin{bmatrix} 0 \amp -1 \\ 1 \amp 0 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix}</m></p></statement>
+      <answer><p><m>T</m> rotates vectors counterclockwise by <m>\frac{\pi}{2}</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p><m>T(\vec{x}) = \begin{bmatrix} 5 \amp 0 \\ 0 \amp 0 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix}</m></p></statement>
+      <answer><p><m>T</m> stretches vectors horizontally by <m>5</m>, and then projects onto the <m>x</m>-axis. (The other order works here too!)</p></answer>
+    </task>
+  </exercise>
+
+</exercises>

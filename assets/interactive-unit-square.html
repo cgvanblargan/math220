@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happens to the unit square?</title>
+<!-- Pick a transformation of the plane and watch the unit square. Add ?area=1 to the address to also show the signed area (used in the determinants chapter). -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.6.0/jsxgraph.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.6.0/jsxgraphcore.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.45; color: #2c3e50; }
+  main { padding: 12px; border: 1px solid #76838c; border-radius: 4px; }
+  #box { width: 100%; max-width: 440px; aspect-ratio: 1; margin: 0 auto 10px; border: 1px solid #76838c; background: #fff; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 8px 0; min-height: 34px; }
+  label, .name { font-weight: bold; }
+  .b { color: #1a4e8a; } .p { color: #6a1b9a; } .g { color: #1b6b3a; }
+  select { font: inherit; max-width: 100%; padding: 5px 8px; border: 1px solid #76838c; border-radius: 3px; color: #2c3e50; background: #fff; }
+  input[type=range] { width: 160px; height: 24px; accent-color: #1a5276; }
+  output { min-width: 3.2em; font-weight: bold; }
+  .br { position: relative; padding: 2px 8px; }
+  .br::before, .br::after { content: ""; position: absolute; top: 0; bottom: 0; width: 7px; border: 2px solid #2c3e50; }
+  .br::before { left: 0; border-right: 0; } .br::after { right: 0; border-left: 0; }
+  table.m { border-collapse: collapse; }
+  table.m td { padding: 1px 12px; text-align: center; font-weight: bold; min-width: 3.4em; }
+  .imgs { text-align: center; font-weight: bold; margin: 6px 0; }
+  .imgs span { margin: 0 8px; white-space: nowrap; }
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  #msg { margin: 8px auto 0; max-width: 34em; padding: 8px 12px; background: #eef4f9; border-left: 4px solid #1a5276; }
+</style>
+</head>
+<body>
+<main>
+  <div id="box" class="jxgbox" role="img" aria-describedby="msg"></div>
+  <div class="row"><label for="kind">Transformation:</label><select id="kind"></select></div>
+  <div class="row" id="srow"><label for="k" id="klab">k =</label><input type="range" id="k"><output id="kout" for="k"></output></div>
+  <div class="row"><span class="name">A =</span><div class="br"><table class="m" role="presentation"><tbody><tr><td class="b" id="a"></td><td class="p" id="b"></td></tr><tr><td class="b" id="c"></td><td class="p" id="d"></td></tr></tbody></table></div></div>
+  <p class="imgs"><span class="b" id="t1"></span> <span class="p" id="t2"></span></p>
+  <p id="msg" role="status"></p>
+</main>
+<script>
+var AREA = /[?&]area=1/.test(location.search);
+var $ = function (id) { return document.getElementById(id); };
+var S = function (k) { return [0, 0, k]; };
+// each one: name, [min, max, step, start] for the slider (or null), and the matrix [a, b, c, d]
+var K = [
+  ["Horizontal shear", [-2, 2, 0.5, 1], function (k) { return [1, k, 0, 1]; }],
+  ["Vertical shear", [-2, 2, 0.5, 1], function (k) { return [1, 0, k, 1]; }],
+  ["Horizontal stretch or shrink", [AREA ? -3 : 0.25, 3, 0.25, 2], function (k) { return [k, 0, 0, 1]; }],
+  ["Vertical stretch or shrink", [AREA ? -3 : 0.25, 3, 0.25, 2], function (k) { return [1, 0, 0, k]; }],
+  ["Reflection over the y-axis", null, function () { return [-1, 0, 0, 1]; }],
+  ["Reflection over the x-axis", null, function () { return [1, 0, 0, -1]; }],
+  ["Projection onto the x-axis", null, function () { return [1, 0, 0, 0]; }],
+  ["Projection onto the y-axis", null, function () { return [0, 0, 0, 1]; }],
+  ["Counterclockwise rotation", [-180, 180, 15, 45], function (t) { var r = t * Math.PI / 180; return [Math.cos(r), -Math.sin(r), Math.sin(r), Math.cos(r)]; }]
+];
+if (AREA) { K.unshift(K.splice(2, 1)[0]); }
+K.forEach(function (x, i) { var o = document.createElement("option"); o.value = i; o.textContent = x[0]; $("kind").appendChild(o); });
+var cur = 0, k = K[0][1][3], M = [1, 0, 0, 1];
+var num = function (x) { var r = Math.round(x * 100) / 100; if (r === 0) r = 0; return String(r).replace("-", "\u2212"); };
+var B = JXG.JSXGraph.initBoard("box", { boundingbox: [-3.4, 3.4, 3.4, -3.4], axis: false, keepaspectratio: true, showNavigation: false, showCopyright: false, pan: { enabled: false }, zoom: { wheel: false, pinch: false }, keyboard: { enabled: false } });
+var F = { fixed: true, highlight: false }, mix = function (o) { var r = {}, q; for (q in F) r[q] = F[q]; for (q in o) r[q] = o[q]; return r; };
+for (var i = -3; i <= 3; i++) { B.create("segment", [[i, -3.4], [i, 3.4]], mix({ strokeColor: "#dfe5ea", strokeWidth: 1 })); B.create("segment", [[-3.4, i], [3.4, i]], mix({ strokeColor: "#dfe5ea", strokeWidth: 1 })); }
+B.create("line", [[0, 0], [1, 0]], mix({ strokeColor: "#4a5560", strokeWidth: 1.5 })); B.create("line", [[0, 0], [0, 1]], mix({ strokeColor: "#4a5560", strokeWidth: 1.5 }));
+for (i = -3; i <= 3; i++) if (i) { B.create("text", [i, -0.2, num(i)], mix({ fontSize: 12, anchorX: "middle", strokeColor: "#4a5560" })); B.create("text", [-0.12, i, num(i)], mix({ fontSize: 12, anchorX: "right", strokeColor: "#4a5560" })); }
+var P = function (f, g) { return B.create("point", [f, g], { visible: false, fixed: true, withLabel: false }); };
+var O = P(0, 0), e1 = P(function () { return M[0]; }, function () { return M[2]; }), e2 = P(function () { return M[1]; }, function () { return M[3]; }), e3 = P(function () { return M[0] + M[1]; }, function () { return M[2] + M[3]; });
+var side = { vertices: { visible: false }, hasInnerPoints: false };
+B.create("polygon", [O, P(1, 0), P(1, 1), P(0, 1)], mix({ fillColor: "none", fillOpacity: 0, vertices: side.vertices, hasInnerPoints: false, borders: { strokeColor: "#66717a", strokeWidth: 1.5, dash: 2, fixed: true, highlight: false } }));
+B.create("polygon", [O, e1, e3, e2], mix({ fillColor: "#1b6b3a", fillOpacity: 0.25, vertices: side.vertices, hasInnerPoints: false, borders: { strokeColor: "#1b6b3a", strokeWidth: 2, fixed: true, highlight: false } }));
+var L1 = function () { return Math.hypot(M[0], M[2]); }, L2 = function () { return Math.hypot(M[1], M[3]); };
+B.create("arrow", [O, e1], mix({ strokeColor: "#1a4e8a", strokeWidth: 4, visible: function () { return L1() > 0.01; } }));
+B.create("arrow", [O, e2], mix({ strokeColor: "#6a1b9a", strokeWidth: 4, visible: function () { return L2() > 0.01; } }));
+B.create("point", [0, 0], mix({ name: "", size: 5, strokeColor: "#1a4e8a", fillColor: "#1a4e8a", visible: function () { return L1() <= 0.01; } }));
+B.create("point", [0, 0], mix({ name: "", size: 5, strokeColor: "#6a1b9a", fillColor: "#6a1b9a", visible: function () { return L2() <= 0.01; } }));
+// labels sit just past the tip of each arrow, pushed away from the other arrow
+function spot(p, q) {
+  var n = Math.hypot(p[0], p[1]), m = Math.hypot(q[0], q[1]); if (n < 0.01) return [-0.55, -0.5];
+  var u = [p[0] / n, p[1] / n], cr = u[0] * q[1] - u[1] * q[0], s = cr > 0 ? 1 : -1, w = [s * u[1], -s * u[0]];
+  var x = p[0] * 0.75 + w[0] * 0.45, y = p[1] * 0.75 + w[1] * 0.34; return [Math.max(-2.95, Math.min(2.95, x)), Math.max(-3.15, Math.min(3.15, y))];
+}
+var lab = function (f, t, c) { B.create("text", [function () { return f()[0]; }, function () { return f()[1]; }, t], mix({ fontSize: 16, anchorX: "middle", anchorY: "middle", strokeColor: c, cssStyle: "font-weight:bold;font-family:Georgia,serif;background:rgba(255,255,255,.8);padding:0 2px" })); };
+lab(function () { return spot([M[0], M[2]], [M[1], M[3]]); }, "T(e\u2081)", "#1a4e8a"); lab(function () { return spot([M[1], M[3]], [M[0], M[2]]); }, "T(e\u2082)", "#6a1b9a");
+var det = function () { return M[0] * M[3] - M[1] * M[2]; };
+if (AREA) {   // curved arrow from T(e1) to T(e2)
+  var a1 = function () { return Math.atan2(M[2], M[0]); }, da = function () { var d = Math.atan2(M[3], M[1]) - a1(); while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
+  B.create("curve", [function (t) { return 0.5 * Math.cos(a1() + t * da()); }, function (t) { return 0.5 * Math.sin(a1() + t * da()); }, 0, 1], mix({ strokeColor: "#a3211a", strokeWidth: 2.5, lastArrow: { type: 2, size: 5 }, visible: function () { return Math.abs(det()) > 0.001; } }));
+}
+function say() {
+  var n = K[cur][0], d = num(det()), s;
+  if (AREA) {
+    if (Math.abs(det()) < 0.001) return "The square collapses to a line segment, so the area is 0. The determinant is 0!";
+    s = "The area is now " + num(Math.abs(det())) + ". ";
+    return s + (det() > 0 ? "T(e\u2081) still turns counterclockwise to get to T(e\u2082), so the orientation is preserved. The determinant is " + d + "." : "Now T(e\u2081) turns clockwise to get to T(e\u2082), so the orientation is reversed. The determinant is " + d + "!");
+  }
+  if (/stretch/.test(n)) { s = /Horiz/.test(n) ? "horizontally" : "vertically"; return k === 1 ? "When k = 1, nothing changes!" : "The square " + (k > 1 ? "stretches " : "shrinks ") + s + " by a factor of " + num(k) + "."; }
+  if (/shear/.test(n)) return k === 0 ? "When k = 0, nothing changes!" : (/Horiz/.test(n) ? "e\u2081 stays the same, but e\u2082 slants to the " + (k > 0 ? "right" : "left") : "e\u2082 stays the same, but e\u2081 slants " + (k > 0 ? "up" : "down")) + ". The sides stay parallel!";
+  if (/Reflection/.test(n)) return "The square flips over the " + (/y-axis/.test(n) ? "y-axis. The x-components change sign." : "x-axis. The y-components change sign.");
+  if (/Projection/.test(n)) return "The whole square gets flattened onto the " + (/x-axis/.test(n) ? "x-axis, and e\u2082 goes to the zero vector." : "y-axis, and e\u2081 goes to the zero vector.");
+  return k === 0 ? "When the angle is 0, nothing changes!" : "The square rotates " + num(Math.abs(k)) + "\u00b0 " + (k > 0 ? "counterclockwise." : "clockwise, because the angle is negative.");
+}
+function draw() {
+  var s = K[cur][1]; M = K[cur][2](k);
+  $("srow").style.visibility = s ? "visible" : "hidden"; $("k").disabled = !s;
+  if (s) { var rot = s[1] === 180; $("klab").textContent = rot ? "Angle =" : "k ="; $("kout").textContent = num(k) + (rot ? "\u00b0" : ""); $("k").setAttribute("aria-valuetext", num(k) + (rot ? " degrees" : "")); }
+  [["a", 0], ["b", 1], ["c", 2], ["d", 3]].forEach(function (q) { $(q[0]).textContent = num(M[q[1]]); });
+  $("t1").textContent = "T(e\u2081) = (" + num(M[0]) + ", " + num(M[2]) + ")"; $("t2").textContent = "T(e\u2082) = (" + num(M[1]) + ", " + num(M[3]) + ")";
+  $("box").setAttribute("aria-label", K[cur][0] + " of the unit square. T of e1 is (" + num(M[0]) + ", " + num(M[2]) + ") and T of e2 is (" + num(M[1]) + ", " + num(M[3]) + ").");
+  var m = say(); if ($("msg").textContent !== m) $("msg").textContent = m;
+  B.fullUpdate(); fit();
+}
+function pick() { cur = +$("kind").value; var s = K[cur][1]; if (s) { var r = $("k"); r.min = s[0]; r.max = s[1]; r.step = s[2]; r.value = s[3]; k = s[3]; } draw(); }
+$("kind").addEventListener("change", pick);
+$("k").addEventListener("input", function () { k = parseFloat(this.value); draw(); });
+function fit() { try { var f = window.frameElement; if (f) { f.style.width = "100%"; f.style.aspectRatio = "auto"; f.style.height = document.querySelector("main").offsetHeight + 4 + "px"; } } catch (err) {} }
+window.addEventListener("resize", function () { var b = $("box"); B.resizeContainer(b.clientWidth, b.clientHeight, true); B.setBoundingBox([-3.4, 3.4, 3.4, -3.4], true); fit(); });
+new ResizeObserver(fit).observe(document.querySelector("main"));
+pick();
+</script>
+</body>
+</html>

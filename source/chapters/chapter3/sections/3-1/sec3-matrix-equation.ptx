@@ -74,7 +74,7 @@
 
   <p>
     For example, here is the same product from before, done with the columns:
-    <me>\begin{aligned} \begin{bmatrix} 2 \amp -3 \\ 8 \amp 0 \\ -5 \amp 2 \end{bmatrix}\begin{bmatrix} 4 \\ 7 \end{bmatrix} \amp = 4\begin{bmatrix} 2 \\ 8 \\ -5 \end{bmatrix} + 7\begin{bmatrix} -3 \\ 0 \\ 2 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 8 \\ 32 \\ -20 \end{bmatrix} + \begin{bmatrix} -21 \\ 0 \\ 14 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} -13 \\ 32 \\ 6 \end{bmatrix} \end{aligned}</me>
+    <me>\begin{aligned} \begin{bmatrix} 2 \amp -3 \\ 8 \amp 0 \\ -5 \amp 2 \end{bmatrix}\begin{bmatrix} 4 \\ 7 \end{bmatrix} \amp = 4\begin{bmatrix} 2 \\ 8 \\ -5 \end{bmatrix} + 7\begin{bmatrix} -3 \\ 0 \\ 2 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 8 \\ 32 \\ -20 \end{bmatrix} + \begin{bmatrix} -21 \\ 0 \\ 14 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} -13 \\ 32 \\ -6 \end{bmatrix} \end{aligned}</me>
     We get the same answer as we did with dot products! Use whichever way works for you when you compute. But this second way is going to be really important for understanding what
     <m>A\vec{x} = \vec{b}</m> means.
   </p>

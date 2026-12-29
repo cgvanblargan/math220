@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-supplemental">
+  <title>Supplemental Notes: Putting Rank and Nullity Together</title>
+
+  <p>
+    <alert>These notes are important for the homework!</alert> There is no video for this page. The definitions in this section are short, but they connect to almost everything we've learned so far. Here, we go through the
+    questions you'll be asked, and how to think about each one.
+  </p>
+
+  <!-- NOTES -->
+  <paragraphs>
+    <title>Two spaces with two different homes</title>
+    <p>
+      The column space and the null space of a matrix are very different! Suppose <m>A</m> is <m>m \times n</m>, and think about the equation <m>A\vec{x} = \vec{b}</m>:
+      <ul>
+        <li><p><m>\operatorname{Col}(A)</m> is made of <m>\vec{b}</m>'s: all of the <m>\vec{b}</m>'s that you can get from <m>A\vec{x}</m>. It lives in <m>\R^m</m>, where <m>m</m> is the number of <alert>rows</alert>.</p></li>
+        <li><p><m>\operatorname{Nul}(A)</m> is made of <m>\vec{x}</m>'s: all of the <m>\vec{x}</m>'s with <m>A\vec{x} = \vec{0}</m>. It lives in <m>\R^n</m>, where <m>n</m> is the number of <alert>columns</alert>.</p></li>
+      </ul>
+      We also find them in very different ways, so let's find both for the same matrix.
+    </p>
+  </paragraphs>
+
+  <example xml:id="ex-both-spaces">
+    <title>Finding Both Spaces</title>
+    <introduction>
+      <p>
+        Let <m>A =  \begin{bmatrix} 1 \amp 2 \amp 4 \\ 0 \amp 0 \amp 1 \\ -2 \amp -4 \amp 0 \end{bmatrix}</m>. Find a basis for <m>\operatorname{Col}(A)</m> and a basis for <m>\operatorname{Nul}(A)</m>, and describe each space.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Row reduce</title>
+      <statement><p>We need this for both of them. Get the matrix into reduced echelon form.</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 1 \amp 2 \amp 4 \\ 0 \amp 0 \amp 1 \\ -2 \amp -4 \amp 0 \end{bmatrix}</me>
+          Using <m>\Ro{3} \to \Ro{3} + 2\Ro{1}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 2 \amp 4 \\ 0 \amp 0 \amp 1 \\ 0 \amp 0 \amp 8 \end{bmatrix}</me>
+          Using <m>\Ro{3} \to \Ro{3} - 8\Ro{2}</m> and <m>\Ro{1} \to \Ro{1} - 4\Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} \boxed{1} \amp 2 \amp 0 \\ 0 \amp 0 \amp \boxed{1} \\ 0 \amp 0 \amp 0 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: The column space</title>
+      <statement><p>Find a basis for the column space, and describe it.</p></statement>
+      <solution><p>
+          The pivots are in columns 1 and 3, so we use columns 1 and 3 of the <em>original</em> matrix:
+          <me>\text{basis for } \operatorname{Col}(A) = \left\{ \begin{bmatrix} 1 \\ 0 \\ -2 \end{bmatrix}, \begin{bmatrix} 4 \\ 1 \\ 0 \end{bmatrix} \right\}</me>
+          The second column is redundant, because it is <m>2</m> times the first. There are <m>2</m> vectors in the basis, so the rank is <m>2</m>, and <m>\operatorname{Col}(A)</m> is a plane living in <m>\R^3</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: The null space</title>
+      <statement><p>Find a basis for the null space, and describe it.</p></statement>
+      <solution><p>
+          There is no shortcut here! We can't just pick out columns. We have to solve <m>A\vec{x} = \vec{0}</m> and write it in parametric vector form. The basic variables are <m>x_1</m> and <m>x_3</m>, and <m>x_2</m> is free:
+          <ul>
+            <li><p><m>x_1 + 2x_2 = 0</m>, so <m>x_1 = -2x_2</m>.</p></li>
+            <li><p><m>x_3 = 0</m></p></li>
+          </ul>
+          <me>\vec{x} = \begin{bmatrix} -2x_2 \\ x_2 \\ 0 \end{bmatrix} = x_2\begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}</me>
+          <me>\text{basis for } \operatorname{Nul}(A) = \left\{ \begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix} \right\}</me>
+          There is <m>1</m> vector in the basis, so the nullity is <m>1</m>, and <m>\operatorname{Nul}(A)</m> is a line living in <m>\R^3</m>. As a check, the rank plus the nullity is <m>2 + 1 = 3</m>, which is the number of columns!
+        </p></solution>
+    </task>
+  </example>
+
+  <exercise xml:id="check-where-null-lives">
+    <title>Quick Check: Where Does It Live?</title>
+    <statement>
+      <p>
+        Suppose <m>A</m> is a <m>4 \times 5</m> matrix. Where does the null space of <m>A</m> live?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement><p><m>\R^5</m></p></statement>
+        <feedback><p>Yes! The null space is made of <m>\vec{x}</m>'s, and <m>\vec{x}</m> has one component for each of the <m>5</m> columns.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>\R^4</m></p></statement>
+        <feedback><p>Close! That's where the <em>column space</em> lives. The null space is made of <m>\vec{x}</m>'s, and <m>\vec{x}</m> has one component for each <em>column</em>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p>It depends on the nullity.</p></statement>
+        <feedback><p>Careful! The nullity tells you the <em>dimension</em> of the null space, but not where it lives. Where it lives only depends on the size of <m>A</m>.</p></feedback>
+      </choice>
+    </choices>
+  </exercise>
+
+  <p>
+    When you <alert>describe a space</alert>, say its dimension and where it lives. Zero-dimensional spaces are points, <m>1</m>-dimensional spaces are lines, and <m>2</m>-dimensional spaces are planes. After that, just say the number, like
+    <q>a <m>4</m>-dimensional space living in <m>\R^6</m>.</q> If it fills up the entire space, say that: <q>all of <m>\R^3</m>.</q>
+  </p>
+
+  <paragraphs>
+    <title>Is <m>A\vec{x} = \vec{b}</m> always consistent? Compare the rank to the rows</title>
+    <p>
+      We know that <m>A\vec{x} = \vec{b}</m> is consistent when <m>\vec{b}</m> is in <m>\operatorname{Col}(A)</m>. So it is <em>always</em> consistent when <m>\operatorname{Col}(A)</m> fills up the entire space it lives in. The dimension is the rank, and it lives in
+      <m>\R^m</m>, so we compare the rank to the number of rows:
+      <ul>
+        <li><p>If the rank <alert>equals</alert> the number of rows, then <m>\operatorname{Col}(A)</m> is all of <m>\R^m</m>, and <m>A\vec{x} = \vec{b}</m> is always consistent.</p></li>
+        <li><p>If the rank is <alert>less than</alert> the number of rows, then <m>\operatorname{Col}(A)</m> does not fill up the space. So some <m>\vec{b}</m>'s work, and some don't.</p></li>
+      </ul>
+    </p>
+  </paragraphs>
+
+  <example xml:id="ex-always-consistent">
+    <title>Using the Rank</title>
+    <introduction>
+      <p>
+        For each matrix, give a geometric description of <m>\operatorname{Col}(A)</m>. Then determine if <m>A\vec{x} = \vec{b}</m> is always consistent.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>A</m> is a <m>4 \times 5</m> matrix, and the maximum number of linearly independent columns is <m>4</m>.</p></statement>
+      <solution><p>
+          The number of linearly independent columns is the rank, so the rank is <m>4</m>, and <m>\operatorname{Col}(A)</m> is <m>4</m>-dimensional. There are <m>4</m> rows, so it lives in <m>\R^4</m>. A <m>4</m>-dimensional space living in
+          <m>\R^4</m> is all of <m>\R^4</m>!
+        </p>
+        <p>
+          Every vector in <m>\R^4</m> is in <m>\operatorname{Col}(A)</m>, so <m>A\vec{x} = \vec{b}</m> is <alert>always consistent</alert>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>A</m> is a <m>4 \times 2</m> matrix, and all of the columns are linearly independent.</p></statement>
+      <solution><p>
+          There are <m>2</m> columns, and they are linearly independent, so the rank is <m>2</m>. There are <m>4</m> rows, so <m>\operatorname{Col}(A)</m> is a plane living in <m>\R^4</m>.
+        </p>
+        <p>
+          A plane does not fill up <m>\R^4</m>, so <m>A\vec{x} = \vec{b}</m> is <alert>not always consistent</alert>. We can also see this because the rank (<m>2</m>) is less than the number of rows (<m>4</m>).
+        </p></solution>
+    </task>
+  </example>
+
+  <exercise xml:id="check-always-consistent">
+    <title>Quick Check: Always Consistent?</title>
+    <statement>
+      <p>
+        Suppose <m>A</m> is a <m>3 \times 5</m> matrix with rank <m>3</m>. Is <m>A\vec{x} = \vec{b}</m> consistent for every <m>\vec{b}</m> in <m>\R^3</m>?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement><p>Yes, because the rank equals the number of rows.</p></statement>
+        <feedback><p>Yes! <m>\operatorname{Col}(A)</m> is a <m>3</m>-dimensional space living in <m>\R^3</m>, so it is all of <m>\R^3</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p>No, because the rank is less than the number of columns.</p></statement>
+        <feedback><p>Careful! For this question, compare the rank to the number of <em>rows</em>. Having fewer pivots than columns tells you that there are free variables, but it does not make a system inconsistent.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p>We can't tell without seeing the matrix.</p></statement>
+        <feedback><p>We actually can! The rank and the size of the matrix are enough. Where does <m>\operatorname{Col}(A)</m> live, and what is its dimension?</p></feedback>
+      </choice>
+    </choices>
+  </exercise>
+
+  <paragraphs>
+    <title>Are the solutions unique? Compare the rank to the columns</title>
+    <p>
+      Free variables come from pivot-free columns. So this time, we compare the rank to the number of columns:
+      <ul>
+        <li><p>If the rank <alert>equals</alert> the number of columns, then every column has a pivot. The nullity is <m>0</m>, the columns are linearly independent, and <m>\operatorname{Nul}(A)</m> is just a point, the zero vector. When
+        <m>A\vec{x} = \vec{b}</m> has a solution, it is unique.</p></li>
+        <li><p>If the rank is <alert>less than</alert> the number of columns, then there is a free variable. The nullity is bigger than <m>0</m>, and the columns are linearly dependent. When <m>A\vec{x} = \vec{b}</m> has a solution, it has infinitely
+        many.</p></li>
+      </ul>
+    </p>
+  </paragraphs>
+
+  <exercise xml:id="check-independent-columns">
+    <title>Quick Check: Can They Be Independent?</title>
+    <statement>
+      <p>
+        Suppose <m>A</m> is a <m>3 \times 5</m> matrix. Can the columns of <m>A</m> be linearly independent?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement><p>No, never.</p></statement>
+        <feedback><p>Right! There are only <m>3</m> rows, so there are at most <m>3</m> pivots. That means at least <m>2</m> of the <m>5</m> columns are pivot-free, so the columns are always linearly dependent.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p>Yes, if the rank is <m>3</m>.</p></statement>
+        <feedback><p>Not quite. Rank <m>3</m> means that there are only <m>3</m> linearly independent columns, but there are <m>5</m> columns. For all of the columns to be linearly independent, the rank would have to be <m>5</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p>Yes, if the rank is <m>5</m>.</p></statement>
+        <feedback><p>You're comparing the rank to the right number, the number of columns! But can the rank of this matrix be <m>5</m>? There are only <m>3</m> rows, and each row has at most one pivot.</p></feedback>
+      </choice>
+    </choices>
+  </exercise>
+
+  <paragraphs>
+    <title>What can you figure out from the null space?</title>
+    <p>
+      A lot! If you know the null space, you know the nullity. Then the rank-nullity theorem gives you the rank, and the rank tells you about the column space.
+    </p>
+  </paragraphs>
+
+  <example xml:id="ex-from-null-space">
+    <title>Answering Questions from the Null Space</title>
+    <introduction>
+      <p>
+        Suppose <m>A</m> is a <m>4 \times 5</m> matrix such that the solution set to <m>A\vec{x} = \vec{0}</m> consists of the vectors in the form
+        <me>\vec{x} = s\begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \\ 5 \end{bmatrix} + t\begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \\ 0 \end{bmatrix}</me>
+        for any real numbers <m>s, t</m>. Notice that these vectors have <m>5</m> components, since <m>A</m> has <m>5</m> columns.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find a basis for the null space, and give a geometric description of it.</p></statement>
+      <solution><p>The solution set is already in parametric vector form! So a basis is <m>\left\{ \begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \\ 5 \end{bmatrix}, \begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \\ 0 \end{bmatrix} \right\}</m>, and <m>\operatorname{Nul}(A)</m> is a plane living in <m>\R^5</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>What is the nullity of <m>A</m>? What is the rank of <m>A</m>?</p></statement>
+      <solution><p>The nullity is <m>2</m>, because the null space is <m>2</m>-dimensional. There are <m>5</m> columns, so <m>\operatorname{rank}(A) + 2 = 5</m>, and the rank is <m>3</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Are the columns of <m>A</m> linearly independent or linearly dependent?</p></statement>
+      <solution><p><alert>Linearly dependent.</alert> There are <m>5</m> columns, but the rank is only <m>3</m>. The rank would need to be <m>5</m> for the columns to be linearly independent.</p></solution>
+    </task>
+    <task>
+      <statement><p>Give a geometric description of the column space of <m>A</m>.</p></statement>
+      <solution><p>The dimension is the rank, which is <m>3</m>. There are <m>4</m> rows, so it lives in <m>\R^4</m>. So <m>\operatorname{Col}(A)</m> is a <m>3</m>-dimensional space living in <m>\R^4</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Suppose <m>\vec{b}</m> is any vector in <m>\R^4</m>. Is <m>A\vec{x} = \vec{b}</m> always consistent?</p></statement>
+      <solution><p><alert>No.</alert> <m>\operatorname{Col}(A)</m> does not fill up the space that it lives in, so some vectors <m>\vec{b}</m> are not in it. We can also see this because the rank (<m>3</m>) is less than the number of rows (<m>4</m>).</p></solution>
+    </task>
+  </example>
+
+  <exercise xml:id="check-rank-from-null">
+    <title>Quick Check: From the Null Space to the Rank</title>
+    <statement>
+      <p>
+        Suppose <m>A</m> is a <m>6 \times 4</m> matrix, and <m>\operatorname{Nul}(A)</m> is a line. What is the rank of <m>A</m>?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement><p><m>3</m></p></statement>
+        <feedback><p>Yes! A line is <m>1</m>-dimensional, so the nullity is <m>1</m>. There are <m>4</m> columns, so the rank is <m>4 - 1 = 3</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>5</m></p></statement>
+        <feedback><p>It looks like you used the <m>6</m> rows. In the rank-nullity theorem, the rank and nullity add up to the number of <em>columns</em>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>1</m></p></statement>
+        <feedback><p>That's the nullity! A line is <m>1</m>-dimensional, so the <em>nullity</em> is <m>1</m>. Now use the rank-nullity theorem to find the rank.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>4</m></p></statement>
+        <feedback><p>If the rank were <m>4</m>, then every column would have a pivot, and the null space would just be a point. But here it is a line.</p></feedback>
+      </choice>
+    </choices>
+  </exercise>
+
+  <table xml:id="table-rank-summary">
+    <title>What the rank tells you, for an <m>m \times n</m> matrix <m>A</m></title>
+    <tabular halign="left" top="minor" bottom="minor">
+      <col width="26%"/><col width="37%"/><col width="37%"/>
+      <row header="yes" bottom="minor"><cell><p>Compare</p></cell><cell><p>If they are equal</p></cell><cell><p>If the rank is smaller</p></cell></row>
+      <row bottom="minor"><cell><p>Rank and <alert>rows</alert> (<m>m</m>)</p></cell><cell><p><m>\operatorname{Col}(A)</m> is all of <m>\R^m</m>. <m>A\vec{x} = \vec{b}</m> is always consistent.</p></cell><cell><p><m>\operatorname{Col}(A)</m> does not fill up <m>\R^m</m>. <m>A\vec{x} = \vec{b}</m> is not always consistent.</p></cell></row>
+      <row><cell><p>Rank and <alert>columns</alert> (<m>n</m>)</p></cell><cell><p>The nullity is <m>0</m>, and the columns are linearly independent. Solutions are unique, when they exist.</p></cell><cell><p>The nullity is <m>n - \text{rank}</m>, and the columns are linearly dependent. If there is a solution, there are infinitely many.</p></cell></row>
+    </tabular>
+  </table>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-supplemental">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>\operatorname{Col}(A)</m> lives in <m>\R^m</m> (rows), and its dimension is the rank. <m>\operatorname{Nul}(A)</m> lives in <m>\R^n</m> (columns), and its dimension is the nullity.</p></li>
+        <li><p>Always consistent? Compare the rank to the <alert>rows</alert>. Unique or independent? Compare the rank to the <alert>columns</alert>.</p></li>
+        <li><p>If you know the rank or the nullity, the rank-nullity theorem gives you the other one. From there, you can figure out almost everything else!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-supplemental" iframe="question-form.html?page=Supplemental+Notes:+Putting+Rank+and+Nullity+Together" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

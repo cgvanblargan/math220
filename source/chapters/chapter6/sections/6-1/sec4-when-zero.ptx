@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-determinant-zero">
+  <title>When the Determinant is 0</title>
+
+  <p>
+    We don't have a formula for bigger matrices yet. But we can already tell when a determinant is <m>0</m>, and it connects to almost everything we've learned!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-determinant-zero">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="lueL9jVbKP4" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    When the determinant is <m>0</m>, things collapse, and the dimension is reduced. That's the same as the rank being less than <m>n</m>. And we already know a lot of things that are equivalent to that!
+  </p>
+
+  <theorem xml:id="thm-det-zero">
+    <title>When the Determinant is 0</title>
+    <statement><p>
+        Suppose <m>A</m> is an <m>n \times n</m> matrix. Then <m>\det(A) = 0</m> if and only if <m>\operatorname{rank}(A) \lt n</m>. As a consequence, <m>\det(A) = 0</m> is equivalent to each of these:
+        <ul><li><p><m>A</m> is singular (not invertible).</p></li><li><p>The rows are linearly dependent.</p></li><li><p>The columns are linearly dependent.</p></li></ul>
+      </p></statement>
+  </theorem>
+
+  <p>
+    So we get to add one more thing to the list in <xref ref="subsec-imt" text="title"/>!
+  </p>
+
+  <theorem xml:id="thm-imt-13">
+    <title>The Invertible Matrix Theorem, Continued</title>
+    <statement><p>
+        Suppose <m>A</m> is an <m>n \times n</m> matrix. This is also equivalent to <m>A</m> being invertible:
+        <me>\text{13. } \; \det(A) \neq 0</me>
+      </p></statement>
+  </theorem>
+
+  <example xml:id="ex-det-zero">
+    <title>Finding a Determinant Without a Formula</title>
+    <introduction>
+      <p>
+        Compute the determinant of each matrix. Look for something that tells you the matrix is singular!
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp 2 \amp 3 \\ 2 \amp 4 \amp 6 \\ 1 \amp 1 \amp 1 \end{bmatrix}</m></p></statement>
+      <solution><p>Row 2 is <m>2</m> times row 1, so the rows are linearly dependent. That means the matrix is singular, so the determinant is <alert><m>0</m></alert>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp 0 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \amp 0 \\ 1 \amp 1 \amp 1 \amp 1 \\ 0 \amp 0 \amp 0 \amp 0 \end{bmatrix}</m></p></statement>
+      <solution><p>There is a row of all zeros, so the rows are linearly dependent. The matrix is singular, so the determinant is <alert><m>0</m></alert>. Cool!</p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-determinant-zero">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>\det(A) = 0</m> means that <m>A</m> is singular.</p></li>
+        <li><p>If the rows or columns are linearly dependent, then the determinant is <m>0</m>. No computation needed!</p></li>
+        <li><p><m>\det(A) \neq 0</m> is the 13th way to say that <m>A</m> is invertible.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-determinant-zero" iframe="question-form.html?page=When+the+Determinant+is+0" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

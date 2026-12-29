@@ -14,4 +14,7 @@
   <xi:include href="./1-3/sec1-inconsistent.ptx"/>
   <xi:include href="./1-3/sec2-infinitely-many.ptx"/>
   <xi:include href="./1-3/sec3-unique-summary.ptx"/>
+
+  <xi:include href="./1-3/practice.ptx"/>
+  <xi:include href="./1-3/homework.ptx"/>
 </section>

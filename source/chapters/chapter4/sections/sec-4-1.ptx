@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-4-1" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Linear Transformations</title>
+
+  <introduction>
+    <p>
+      What makes a transformation linear? We learn the definition, and we see that every linear transformation comes from a matrix!
+    </p>
+  </introduction>
+
+  <xi:include href="./4-1/sec1-linear-transformations.ptx"/>
+  <xi:include href="./4-1/sec2-properties.ptx"/>
+  <xi:include href="./4-1/sec3-standard-matrix.ptx"/>
+  <xi:include href="./4-1/practice.ptx"/>
+  <xi:include href="./4-1/homework.ptx"/>
+</section>

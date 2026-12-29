@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-5-4" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Elementary Matrices and Computing Inverses</title>
+
+  <introduction>
+    <p>
+      We see that row operations are really matrix multiplication, and we use this to find the inverse of any invertible matrix.
+    </p>
+  </introduction>
+
+  <xi:include href="./5-4/sec1-elementary-matrices.ptx"/>
+  <xi:include href="./5-4/sec2-computing-inverse.ptx"/>
+  <xi:include href="./5-4/practice.ptx"/>
+  <xi:include href="./5-4/homework.ptx"/>
+</section>

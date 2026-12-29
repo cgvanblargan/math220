@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-determinants" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Determinants</title>
+
+  <introduction>
+    <p>
+      The determinant is one number that tells you a lot about a matrix! It measures how a linear transformation changes area and volume, and it tells you if the matrix is invertible. In this chapter, we start with what it means, and then we learn how to compute it.
+    </p>
+    <p>
+      If you want another way to see these ideas, 3Blue1Brown has a great video on <url href="https://www.youtube.com/watch?v=Ip3X9LOh2dk" visual="youtube.com/watch?v=Ip3X9LOh2dk">the determinant</url>.
+    </p>
+  </introduction>
+
+  <xi:include href="./sections/sec-6-1.ptx" />
+  <xi:include href="./sections/sec-6-2.ptx" />
+  <xi:include href="./sections/sec-6-3.ptx" />
+</chapter>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-6-2" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Elementary Matrices, Products, and Row Operations</title>
+
+  <introduction>
+    <p>
+      We learn how products and row operations change the determinant. This is what lets us compute bigger determinants!
+    </p>
+  </introduction>
+
+  <xi:include href="./6-2/sec1-elementary.ptx"/>
+  <xi:include href="./6-2/sec2-products.ptx"/>
+  <xi:include href="./6-2/sec3-row-operations.ptx"/>
+  <xi:include href="./6-2/practice.ptx"/>
+  <xi:include href="./6-2/homework.ptx"/>
+</section>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-4-1">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-4-1-standard">
+    <title>Finding the Standard Matrix from a Formula</title>
+    <introduction>
+      <p>
+        Suppose <me>P\left(\begin{bmatrix} u \\ v \end{bmatrix}\right) = \begin{bmatrix} u + v \\ 2u - v \\ v \end{bmatrix}.</me>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>State the domain and codomain of <m>P</m>.</p></statement>
+      <solution><p>The input has <m>2</m> components, and the output has <m>3</m>. So the domain is <m>\R^2</m>, and the codomain is <m>\R^3</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Find the standard matrix by plugging in <m>\vec{e}_1</m> and <m>\vec{e}_2</m>.</p></statement>
+      <solution><p>
+          <me>P\left(\begin{bmatrix} 1 \\ 0 \end{bmatrix}\right) = \begin{bmatrix} 1 \\ 2 \\ 0 \end{bmatrix}, \quad P\left(\begin{bmatrix} 0 \\ 1 \end{bmatrix}\right) = \begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}</me>
+          These are the columns, so the standard matrix is <m>\begin{bmatrix} 1 \amp 1 \\ 2 \amp -1 \\ 0 \amp 1 \end{bmatrix}</m>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Find the standard matrix in another way: split up the terms with <m>u</m> and the terms with <m>v</m>.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} P\left(\begin{bmatrix} u \\ v \end{bmatrix}\right) \amp = \begin{bmatrix} u \\ 2u \\ 0 \end{bmatrix} + \begin{bmatrix} v \\ -v \\ v \end{bmatrix} \\[6pt] \amp = u\begin{bmatrix} 1 \\ 2 \\ 0 \end{bmatrix} + v\begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 1 \amp 1 \\ 2 \amp -1 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} u \\ v \end{bmatrix} \end{aligned}</me>
+          We get the same matrix!
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-4-1-linear">
+    <title>Using Linearity</title>
+    <introduction>
+      <p>
+        Let <m>T: \R^2 \to \R^2</m> be a linear transformation with <m>T(\vec{u}) = \begin{bmatrix} 3 \\ -1 \end{bmatrix}</m> and <m>T(\vec{v}) = \begin{bmatrix} 0 \\ 4 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find <m>T(5\vec{u})</m>.</p></statement>
+      <solution><p><m>T(5\vec{u}) = 5T(\vec{u}) = 5\begin{bmatrix} 3 \\ -1 \end{bmatrix} = \begin{bmatrix} 15 \\ -5 \end{bmatrix}</m></p></solution>
+    </task>
+    <task>
+      <statement><p>Find <m>T(5\vec{u} - 2\vec{v})</m>.</p></statement>
+      <solution><p>
+          <me>5T(\vec{u}) - 2T(\vec{v}) = \begin{bmatrix} 15 \\ -5 \end{bmatrix} - \begin{bmatrix} 0 \\ 8 \end{bmatrix} = \begin{bmatrix} 15 \\ -13 \end{bmatrix}</me>
+          Notice that we never had to know what <m>\vec{u}</m> and <m>\vec{v}</m> are!
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-4-1-check">
+    <title>Is It Linear?</title>
+    <introduction>
+      <p>
+        Determine whether each transformation is linear.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>T(x, y) = (3x,\; y - 2)</m></p></statement>
+      <solution><p>Not linear. <m>T(0, 0) = (0, -2)</m>, which is not the zero vector.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>T(x, y, z) = (x - 4z,\; 2y)</m></p></statement>
+      <solution><p>Linear! We can write it as a matrix times a vector, <m>T(\vec{x}) = \begin{bmatrix} 1 \amp 0 \amp -4 \\ 0 \amp 2 \amp 0 \end{bmatrix}\vec{x}</m>, and every transformation in that form is linear.</p></solution>
+    </task>
+  </exercise>
+
+</exercises>

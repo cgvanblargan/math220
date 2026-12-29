@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-determining-onto">
+  <title>Determining Onto and One-to-One with Rank and Nullity</title>
+
+  <p>
+    We don't have to picture every transformation. If we know the rank and nullity, then we can quickly figure out if a linear transformation is onto, one-to-one, both, or neither!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-determining-onto">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="RYPnETi29G4" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video correction:</alert> At 4:25, the matrix is not in echelon form yet. It needs one more row operation, <m>\Ro{3} \to \Ro{3} - \Ro{2}</m>. The rank is still <m>2</m>, so the answers don't change.
+  </p>
+
+  <theorem xml:id="thm-onto-criterion">
+    <title>Onto Criterion</title>
+    <statement><p>
+        A linear transformation <m>T: \R^n \to \R^m</m> is <alert>onto</alert> when the rank of <m>T</m> equals <m>m</m>.
+      </p></statement>
+  </theorem>
+
+  <p>
+    Why? Onto means that the range fills up all of <m>\R^m</m>, so its dimension has to be <m>m</m>.
+  </p>
+
+  <theorem xml:id="thm-one-to-one-criterion">
+    <title>One-to-One Criterion</title>
+    <statement><p>
+        A linear transformation <m>T: \R^n \to \R^m</m> is <alert>one-to-one</alert> when the nullity of <m>T</m> equals <m>0</m>. By the rank-nullity theorem, this is equivalent to the rank of <m>T</m> being <m>n</m>.
+      </p></statement>
+  </theorem>
+
+  <example xml:id="ex-why-one-to-one">
+    <title>Why is Nullity 0 Enough?</title>
+    <statement>
+      <p>
+        If the nullity is <m>0</m>, then <m>\vec{0}</m> is the only vector that gets sent to <m>\vec{0}</m>. Why does this mean that <em>every</em> output has a unique input? (Hint: think about what the solution set to <m>A\vec{x} = \vec{b}</m> looks like.)
+      </p>
+    </statement>
+    <solution>
+      <p>
+        If <m>A\vec{x} = \vec{b}</m> is consistent, then its solution set is a translation of the null space of <m>A</m>. If the null space is just a point, then the solution set is just a point too! So there is only one solution, which means that there is only one input <m>\vec{x}</m> for the output <m>\vec{b}</m>.
+      </p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-determine-onto-one-to-one">
+    <title>Onto, One-to-One, Both, or Neither?</title>
+    <introduction>
+      <p>
+        For each matrix, determine whether <m>T(\vec{x}) = A\vec{x}</m> is onto and/or one-to-one.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>A = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 2 \amp 1 \amp 1 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          The matrix is <m>2 \times 3</m>, so <m>T: \R^3 \to \R^2</m>. Get it into echelon form:
+          <me>\begin{bmatrix} 1 \amp 0 \amp 0 \\ 2 \amp 1 \amp 1 \end{bmatrix}</me>
+          Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>:
+          <me>\leadsto \begin{bmatrix} \boxed{1} \amp 0 \amp 0 \\ 0 \amp \boxed{1} \amp 1 \end{bmatrix}</me>
+          <ul><li><p>The rank is <m>2</m>, which is the dimension of the codomain <m>\R^2</m>. So it is <alert>onto</alert>.</p></li><li><p>There is <m>1</m> pivot-free column, so the nullity is <m>1</m>. So it is <alert>not one-to-one</alert>. (You could also say that the rank is not <m>3</m>.)</p></li></ul>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>A = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \\ 0 \amp 1 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          The matrix is <m>3 \times 2</m>, so <m>T: \R^2 \to \R^3</m>. Get it into echelon form:
+          <me>\begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \\ 0 \amp 1 \end{bmatrix}</me>
+          Using <m>\Ro{3} \to \Ro{3} - \Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} \boxed{1} \amp 0 \\ 0 \amp \boxed{1} \\ 0 \amp 0 \end{bmatrix}</me>
+          <ul><li><p>The rank is <m>2</m>, but the codomain is <m>\R^3</m>. So it is <alert>not onto</alert>.</p></li><li><p>There are no pivot-free columns, so the nullity is <m>0</m>. So it is <alert>one-to-one</alert>.</p></li></ul>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>A = \begin{bmatrix} 1 \amp 0 \amp 2 \\ 0 \amp 1 \amp 0 \\ 0 \amp 1 \amp 2 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          The matrix is <m>3 \times 3</m>, so <m>T: \R^3 \to \R^3</m>. Get it into echelon form:
+          <me>\begin{bmatrix} 1 \amp 0 \amp 2 \\ 0 \amp 1 \amp 0 \\ 0 \amp 1 \amp 2 \end{bmatrix}</me>
+          Using <m>\Ro{3} \to \Ro{3} - \Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} \boxed{1} \amp 0 \amp 2 \\ 0 \amp \boxed{1} \amp 0 \\ 0 \amp 0 \amp \boxed{2} \end{bmatrix}</me>
+          The rank is <m>3</m> and the nullity is <m>0</m>. So it is <alert>onto <em>and</em> one-to-one</alert>!
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    This isn't really a whole new thing to memorize! It's the same rule we used in <xref ref="subsec-supplemental" text="title"/>. Onto compares the rank to the number of <em>rows</em>, and one-to-one compares the rank to the number of <em>columns</em>.
+  </p>
+
+  <table xml:id="table-onto-one-to-one">
+    <title>Suppose <m>T: \R^n \to \R^m</m>, so <m>A</m> is <m>m \times n</m></title>
+    <tabular halign="center" top="minor" bottom="minor">
+      <row header="yes" bottom="minor"><cell></cell><cell>Onto</cell><cell>One-to-one</cell></row>
+      <row><cell>Rank</cell><cell><m>m</m> (a pivot in every row)</cell><cell><m>n</m> (a pivot in every column)</cell></row>
+      <row><cell>What it means</cell><cell>The range is all of <m>\R^m</m></cell><cell>Only <m>\vec{0}</m> collapses to <m>\vec{0}</m></cell></row>
+      <row><cell><m>A\vec{x} = \vec{b}</m></cell><cell>Always consistent</cell><cell>Never more than one solution</cell></row>
+    </tabular>
+  </table>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-determining-onto">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>T: \R^n \to \R^m</m> is onto when the rank is <m>m</m>, the dimension of the codomain.</p></li>
+        <li><p><m>T</m> is one-to-one when the nullity is <m>0</m>, or when the rank is <m>n</m>, the dimension of the domain.</p></li>
+        <li><p>To check, get the standard matrix into echelon form and count the pivots!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-determining-onto" iframe="question-form.html?page=Determining+Onto+and+One-to-One+with+Rank+and+Nullity" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

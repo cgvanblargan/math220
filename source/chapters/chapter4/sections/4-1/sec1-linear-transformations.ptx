@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-linear-transformations">
+  <title>Transformations and Linear Transformations</title>
+
+  <p>
+    Linear transformations are really at the heart of linear algebra! We start with what a transformation is, which is just another word for a function. Then we learn what makes one <em>linear</em>.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-linear-transformations">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="XqTT0XvmwIw" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    Let's start with a function you've seen many times, <m>f(x) = x^2</m>. You put in a real number, and you get out a real number, so we write <m>f: \R \to \R</m>. The input <m>2</m> gets sent to <m>f(2) = 4</m>, so we say that <m>4</m> is the <em>image</em> of
+    <m>2</m>.
+  </p>
+
+  <image source="lt-parabola" width="45%">
+      <shortdescription>Graph of the parabola f(x) = x squared, with the point (2, 4) marked to show that f(2) = 4.</shortdescription>
+    </image>
+
+  <p>
+    Both the inputs and the outputs come from <m>\R</m>. But we only ever get outputs that are <m>0</m> or bigger, so the <em>range</em> is <m>[0, \infty)</m>. Now let's do the same thing, but with vectors!
+  </p>
+
+  <definition xml:id="def-transformation">
+    <title>Transformation</title>
+    <statement><p>
+        A <term>transformation</term> (or function, or mapping) <m>T</m> from <m>\R^n</m> to <m>\R^m</m> is a rule that assigns to each vector <m>\vec{x}</m> in <m>\R^n</m> a vector <m>T(\vec{x})</m> in <m>\R^m</m>. We write <m>T: \R^n \to \R^m</m>.
+        <ul><li><p><m>\R^n</m> is the <term>domain</term>. This is where the inputs live.</p></li><li><p><m>\R^m</m> is the <term>codomain</term>. This is where the outputs live.</p></li><li><p><m>T(\vec{x})</m> is the <term>image</term> of <m>\vec{x}</m>.</p></li><li><p>The set of all images is the <term>range</term> of <m>T</m>.</p></li></ul>
+      </p></statement>
+  </definition>
+
+  <image source="lt-mapping" width="70%">
+      <shortdescription>A diagram with two ovals. The left oval is the domain, and it contains a vector x. An arrow labeled T goes from x to T(x) in the right oval, which is the codomain. A shaded region inside the codomain is labeled range.</shortdescription>
+    </image>
+
+  <p>
+    The range lives inside the codomain, but it might not fill up the whole thing. For <m>f(x) = x^2</m>, the codomain is all of <m>\R</m>, but the range is only <m>[0, \infty)</m>.
+  </p>
+
+  <definition xml:id="def-linear-transformation">
+    <title>Linear Transformation</title>
+    <statement><p>
+        A transformation <m>T</m> is <term>linear</term> if
+        <ol><li><p><m>T(c\vec{u}) = cT(\vec{u})</m></p></li><li><p><m>T(\vec{u} + \vec{v}) = T(\vec{u}) + T(\vec{v})</m></p></li></ol>
+        for all vectors <m>\vec{u}, \vec{v}</m> and all scalars <m>c</m>.
+      </p></statement>
+  </definition>
+
+  <p>
+    So for a linear transformation, you can pull scalars out, and you can split up sums!
+  </p>
+
+  <example xml:id="ex-is-it-linear">
+    <title>Is It Linear?</title>
+    <introduction>
+      <p>
+        Let <m>T(x, y) = (x + y,\; -2x,\; y)</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Understand the transformation</title>
+      <statement><p>What are the domain and codomain of <m>T</m>? What is the image of <m>(1, 2)</m>?</p></statement>
+      <solution><p>
+          The input has two components, and the output has three. So <m>T: \R^2 \to \R^3</m>. The domain is <m>\R^2</m>, and the codomain is <m>\R^3</m>.
+        </p>
+        <p>
+          <me>\begin{aligned} T(1, 2) \amp = (1 + 2,\; -2 \cdot 1,\; 2) \\[6pt] \amp = (3, -2, 2) \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Scalar multiplication</title>
+      <statement><p>Check the first property. Let <m>\vec{u} = (x, y)</m>. Is <m>T(c\vec{u}) = cT(\vec{u})</m>?</p></statement>
+      <solution><p>
+          <me>\begin{aligned} T(c\vec{u}) \amp = T(cx, cy) \\[6pt] \amp = (cx + cy,\; -2(cx),\; cy) \\[6pt] \amp = (c(x + y),\; c(-2x),\; cy) \\[6pt] \amp = c(x + y,\; -2x,\; y) \\[6pt] \amp = cT(\vec{u}) \end{aligned}</me>
+          Every component has a <m>c</m> in it, so we can factor it out. The first property works!
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Addition</title>
+      <statement><p>Check the second property. Let <m>\vec{u} = (x_1, y_1)</m> and <m>\vec{v} = (x_2, y_2)</m>. Is <m>T(\vec{u} + \vec{v}) = T(\vec{u}) + T(\vec{v})</m>?</p></statement>
+      <solution><p>
+          <me>\begin{aligned} T(\vec{u} + \vec{v}) \amp = T(x_1 + x_2,\; y_1 + y_2) \\[6pt] \amp = \begin{bmatrix} (x_1 + x_2) + (y_1 + y_2) \\ -2(x_1 + x_2) \\ y_1 + y_2 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} x_1 + y_1 \\ -2x_1 \\ y_1 \end{bmatrix} + \begin{bmatrix} x_2 + y_2 \\ -2x_2 \\ y_2 \end{bmatrix} \\[6pt] \amp = T(\vec{u}) + T(\vec{v}) \end{aligned}</me>
+          We just put the terms with a <m>1</m> together and the terms with a <m>2</m> together. Both properties work, so <m>T</m> <alert>is linear</alert>!
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    What does it look like when a transformation is <em>not</em> linear? There's a quick check that catches a lot of them.
+  </p>
+
+  <fact xml:id="fact-t-of-zero">
+    <title>A Quick Check</title>
+    <statement><p>
+        If <m>T</m> is linear, then <m>T(\vec{0}) = \vec{0}</m>. So if <m>T(\vec{0})</m> is <em>not</em> the zero vector, then <m>T</m> is not linear!
+      </p></statement>
+  </fact>
+
+  <example xml:id="ex-not-linear">
+    <title>A Transformation That is Not Linear</title>
+    <introduction>
+      <p>
+        Let <m>T(x, y) = (x + 1,\; y)</m>. This just moves every point one unit to the right.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Is <m>T</m> linear?</p></statement>
+      <solution><p>
+          Plug in the zero vector:
+          <me>\begin{aligned} T(0, 0) \amp = (0 + 1,\; 0) \\[6pt] \amp = (1, 0) \end{aligned}</me>
+          This is not the zero vector, so <m>T</m> is <alert>not linear</alert>!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Why does a linear transformation always send <m>\vec{0}</m> to <m>\vec{0}</m>?</p></statement>
+      <solution><p>Use the first property with <m>c = 0</m>. Then <m>T(\vec{0}) = T(0\vec{u}) = 0T(\vec{u}) = \vec{0}</m>.</p></solution>
+    </task>
+  </example>
+
+  <warning xml:id="warn-t-of-zero">
+    <title>Careful!</title>
+    <p>
+      This check only goes one way. If <m>T(\vec{0}) = \vec{0}</m>, then <m>T</m> <em>might</em> be linear, but you still have to check both properties. For example, <m>f(x) = x^2</m> has <m>f(0) = 0</m>, but it's not linear, because
+      <m>f(2 \cdot 1) = 4</m> and <m>2f(1) = 2</m>.
+    </p>
+  </warning>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-linear-transformations">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>A transformation <m>T: \R^n \to \R^m</m> takes in vectors from the domain <m>\R^n</m>, and gives you vectors in the codomain <m>\R^m</m>.</p></li>
+        <li><p>The range is all of the outputs you actually get.</p></li>
+        <li><p><m>T</m> is linear if you can pull out scalars and split up sums.</p></li>
+        <li><p>If <m>T(\vec{0}) \neq \vec{0}</m>, then <m>T</m> is not linear.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-linear-transformations" iframe="question-form.html?page=Transformations+and+Linear+Transformations" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

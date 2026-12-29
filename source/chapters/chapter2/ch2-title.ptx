@@ -14,13 +14,8 @@
     </p>
   </introduction>
 
-  <!-- Week 2 -->
   <xi:include href="./sections/sec-2-1.ptx" />
   <xi:include href="./sections/sec-2-2.ptx" />
   <xi:include href="./sections/sec-2-3.ptx" />
-  <xi:include href="./sections/practice-2.ptx" />
-  <xi:include href="./sections/homework-2.ptx" />
-
-  <!-- Week 3 -->
-  <xi:include href="./sections/sec-2-6.ptx" />
+  <xi:include href="./sections/sec-2-4.ptx" />
 </chapter>

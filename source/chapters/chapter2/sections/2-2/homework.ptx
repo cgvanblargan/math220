@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-2-2">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-2-true-false">
+    <title>True or False</title>
+    <introduction>
+      <p>
+        Determine whether each statement is true or false. Explain why in a sentence or two.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>The zero vector is in the span of any set of vectors.</p></statement>
+      <answer><p>True</p></answer>
+    </task>
+    <task>
+      <statement><p>If <m>\vec{v}</m> and <m>\vec{w}</m> are nonzero vectors in <m>\R^3</m>, then <m>\operatorname{span}\{\vec{v}, \vec{w}\}</m> is always a plane.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+    <task>
+      <statement><p>The span of three nonzero vectors in <m>\R^3</m> is always all of <m>\R^3</m>.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+    <task>
+      <statement><p>A plane through the origin in <m>\R^3</m> is the same thing as <m>\R^2</m>.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-2-combination">
+    <title>Linear Combinations and Span</title>
+    <introduction>
+      <p>
+        Let <m>\vec{a}_1 = \begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}</m>, <m>\vec{a}_2 = \begin{bmatrix} 3 \\ 1 \\ 2 \end{bmatrix}</m>, and <m>\vec{b} = \begin{bmatrix} -1 \\ 3 \\ -4 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find four different vectors in <m>\operatorname{span}\{\vec{a}_1, \vec{a}_2\}</m>. For each one, say which weights you used.</p></statement>
+      <answer><p>Answers will vary. Any vectors in the form <m>x_1\vec{a}_1 + x_2\vec{a}_2</m> work, such as <m>\begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}</m>, <m>\begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}</m>,
+        <m>\begin{bmatrix} 3 \\ 1 \\ 2 \end{bmatrix}</m>, and <m>\begin{bmatrix} 4 \\ 3 \\ 1 \end{bmatrix}</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>Can <m>\vec{b}</m> be written as a linear combination of <m>\vec{a}_1</m> and <m>\vec{a}_2</m>? Start by writing a vector equation. If the answer is yes, find the
+        weights.</p></statement>
+      <answer><p>Yes, <m>\vec{b} = 2\vec{a}_1 - \vec{a}_2</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-2-span">
+    <title>Describing a Span</title>
+    <introduction>
+      <p>
+        Provide a geometric description of each span. In each part, it will either be a point, a line, a plane, or a 3D space, and it will live in either <m>\R^2</m> or
+        <m>\R^3</m>. So a sample answer would look like <em>a plane in <m>\R^3</m></em>. Justify your response, perhaps by removing any <em>redundant</em> vectors first.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>A plane in <m>\R^3</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \end{bmatrix}, \begin{bmatrix} 3 \\ 3 \end{bmatrix}, \begin{bmatrix} 5 \\ 5 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>A line in <m>\R^2</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 3 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>A plane, which is all of <m>\R^2</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 3 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>A line in <m>\R^2</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 2 \\ 0 \end{bmatrix}, \begin{bmatrix} 1 \\ 1 \\ 3 \end{bmatrix} \right\}</m></p></statement>
+      <answer><p>3D space, which is all of <m>\R^3</m></p></answer>
+    </task>
+  </exercise>
+</exercises>

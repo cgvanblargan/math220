@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-computing-2x2">
+  <title>Computing Matrix Multiplication for 2x2 Matrices</title>
+
+  <p>
+    We see another way to compute a matrix product, one component at a time. In practice, this is probably the easiest way to do the computation. But the last video is much more important for understanding the concepts!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-computing-2x2">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="GmLXy5ZqXKc" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video correction:</alert> At 1:10, the second component should be <m>b_{21}a_{11} + b_{22}a_{21}</m>.
+  </p>
+
+  <p>
+    Let's look closely at the columns of <m>BA</m>. The first column is
+    <me>\begin{aligned} B\vec{a}_1 \amp = \begin{bmatrix} b_{11} \amp b_{12} \\ b_{21} \amp b_{22} \end{bmatrix}\begin{bmatrix} a_{11} \\ a_{21} \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} b_{11}a_{11} + b_{12}a_{21} \\ b_{21}a_{11} + b_{22}a_{21} \end{bmatrix}. \end{aligned}</me>
+    These are dot products! The first component is the first row of <m>B</m> dotted with the first column of <m>A</m>. The second component is the second row of <m>B</m> dotted with the first column of <m>A</m>. The second column of <m>BA</m> works the same way, but with the second column of <m>A</m>.
+  </p>
+
+  <algorithm xml:id="alg-product-2x2">
+    <title>Computing the Product</title>
+    <statement><p>To find the component of <m>BA</m> in a certain row and column, take the dot product of that <alert>row of <m>B</m></alert> with that <alert>column of <m>A</m></alert>:
+        <me>BA = \begin{bmatrix} (\text{row 1}) \cdot (\text{col 1}) \amp (\text{row 1}) \cdot (\text{col 2}) \\ (\text{row 2}) \cdot (\text{col 1}) \amp (\text{row 2}) \cdot (\text{col 2}) \end{bmatrix}</me>
+        The rows come from <m>B</m>, and the columns come from <m>A</m>.</p></statement>
+  </algorithm>
+
+  <example xml:id="ex-product-2x2">
+    <title>A Quick Example</title>
+    <statement>
+      <p>
+        Compute <m>\begin{bmatrix} 2 \amp 1 \\ 0 \amp -1 \end{bmatrix}\begin{bmatrix} 1 \amp 3 \\ -2 \amp 2 \end{bmatrix}</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <me>\begin{aligned} \amp \begin{bmatrix} (2, 1) \cdot (1, -2) \amp (2, 1) \cdot (3, 2) \\ (0, -1) \cdot (1, -2) \amp (0, -1) \cdot (3, 2) \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 2 - 2 \amp 6 + 2 \\ 0 + 2 \amp 0 - 2 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 0 \amp 8 \\ 2 \amp -2 \end{bmatrix} \end{aligned}</me>
+        We usually don't write the first step. You can go straight to the second one!
+      </p>
+    </solution>
+  </example>
+
+  <p>
+    Let's get some more practice, and see how this is useful for linear transformations.
+  </p>
+
+  <example xml:id="ex-rotate-then-reflect-matrix">
+    <title>Rotate, Then Reflect</title>
+    <introduction>
+      <p>
+        Find the matrix <m>C</m> so that <m>T_C(\vec{x}) = C\vec{x}</m> first rotates a vector counterclockwise by <m>\frac{\pi}{2}</m>, and then reflects it over the <m>x</m>-axis. Then compute <m>T_C(2, 1)</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Set it up</title>
+      <statement><p>Write down the matrix for each transformation. What order do they go in?</p></statement>
+      <solution><p>
+          Let <m>A = \begin{bmatrix} 0 \amp -1 \\ 1 \amp 0 \end{bmatrix}</m> be the rotation, and let <m>B = \begin{bmatrix} 1 \amp 0 \\ 0 \amp -1 \end{bmatrix}</m> be the reflection. The rotation goes first, so it goes on the right: <m>C = BA</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Multiply</title>
+      <statement><p>Compute the product.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} C \amp = \begin{bmatrix} 1 \amp 0 \\ 0 \amp -1 \end{bmatrix}\begin{bmatrix} 0 \amp -1 \\ 1 \amp 0 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 1 \cdot 0 + 0 \cdot 1 \amp 1(-1) + 0 \cdot 0 \\ 0 \cdot 0 + (-1)1 \amp 0(-1) + (-1)0 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 0 \amp -1 \\ -1 \amp 0 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Use it</title>
+      <statement><p>Compute <m>T_C(2, 1)</m>.</p></statement>
+      <solution><p>
+          <me>T_C(2, 1) = \begin{bmatrix} 0 \amp -1 \\ -1 \amp 0 \end{bmatrix}\begin{bmatrix} 2 \\ 1 \end{bmatrix} = \begin{bmatrix} -1 \\ -2 \end{bmatrix}</me>
+          Now that we have the product, it's really easy to see where any vector goes!
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-reflect-then-rotate-matrix">
+    <title>Now Switch the Order</title>
+    <introduction>
+      <p>
+        Find the matrix <m>D</m> so that <m>T_D(\vec{x}) = D\vec{x}</m> first reflects a vector over the <m>x</m>-axis, and then rotates it counterclockwise by <m>\frac{\pi}{2}</m>. Then compute <m>T_D(2, 1)</m>. Really try this one on your own before you look!
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find <m>D</m>.</p></statement>
+      <solution><p>
+          We have the same <m>A</m> and <m>B</m>, but now the reflection <m>B</m> goes first. So <m>D = AB</m>:
+          <me>\begin{aligned} D \amp = \begin{bmatrix} 0 \amp -1 \\ 1 \amp 0 \end{bmatrix}\begin{bmatrix} 1 \amp 0 \\ 0 \amp -1 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 0 \cdot 1 + (-1)0 \amp 0 \cdot 0 + (-1)(-1) \\ 1 \cdot 1 + 0 \cdot 0 \amp 1 \cdot 0 + 0(-1) \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 0 \amp 1 \\ 1 \amp 0 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Compute <m>T_D(2, 1)</m>.</p></statement>
+      <solution><p><me>T_D(2, 1) = \begin{bmatrix} 0 \amp 1 \\ 1 \amp 0 \end{bmatrix}\begin{bmatrix} 2 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</me></p></solution>
+    </task>
+  </example>
+
+  <warning xml:id="warn-not-commutative">
+    <title>Matrix Multiplication is Not Commutative!!</title>
+    <p>
+      We used the same two matrices, but <m>BA = \begin{bmatrix} 0 \amp -1 \\ -1 \amp 0 \end{bmatrix}</m> and <m>AB = \begin{bmatrix} 0 \amp 1 \\ 1 \amp 0 \end{bmatrix}</m>. In general, <me>AB \neq BA.</me> You might want this to be true, but it's definitely not!
+    </p>
+  </warning>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-computing-2x2">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Each component of <m>BA</m> is a row of <m>B</m> dotted with a column of <m>A</m>.</p></li>
+        <li><p>The transformation you do first goes on the right.</p></li>
+        <li><p><m>AB</m> and <m>BA</m> are usually different.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-computing-2x2" iframe="question-form.html?page=Computing+Matrix+Multiplication+for+2x2+Matrices" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

@@ -14,6 +14,10 @@
     <video youtube="o8cUsRPGQS0" width="100%" preview="default"/>
   </figure>
 
+  <p>
+    <alert>Video correction:</alert> Around 1:20, the last component of the vector accidentally turns into a positive <m>2</m>. It should stay <m>-2</m>. It's really easy to drop a minus sign, so go slowly!
+  </p>
+
   <!-- NOTES -->
   <example xml:id="ex-product-practice-1">
     <title>A Matrix with 2 Rows and 4 Columns</title>
@@ -40,14 +44,6 @@
         </p></solution>
     </task>
   </example>
-
-  <note xml:id="note-video-sign">
-    <title>A Correction to the Video</title>
-    <p>
-      In the video, the last component of the vector accidentally turns into a positive <m>2</m> partway through this example. The work above is the correct version. It's really
-      easy to drop a minus sign, so go slowly!
-    </p>
-  </note>
 
   <example xml:id="ex-product-practice-2">
     <title>Two More Products</title>

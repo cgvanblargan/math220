@@ -11,4 +11,7 @@
 
   <xi:include href="./2-2/sec1-span.ptx"/>
   <xi:include href="./2-2/sec2-what-span-looks-like.ptx"/>
+
+  <xi:include href="./2-2/practice.ptx"/>
+  <xi:include href="./2-2/homework.ptx"/>
 </section>

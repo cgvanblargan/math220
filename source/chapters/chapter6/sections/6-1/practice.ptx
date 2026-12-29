@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-6-1">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-6-1-find-h">
+    <title>When is It Invertible?</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} -3 \amp h \\ h-5 \amp 2 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find the determinant of <m>A</m>.</p></statement>
+      <solution><p><me>\begin{aligned} \det(A) \amp = (-3)(2) - h(h - 5) \\[6pt] \amp = -6 - h^2 + 5h \end{aligned}</me></p></solution>
+    </task>
+    <task>
+      <statement><p>Find <em>all</em> values of <m>h</m> for which <m>A</m> is invertible.</p></statement>
+      <solution><p>
+          We need the determinant to <em>not</em> be <m>0</m>:
+          <me>\begin{aligned} -h^2 + 5h - 6 \amp \neq 0 \\ h^2 - 5h + 6 \amp \neq 0 \\ (h - 3)(h - 2) \amp \neq 0 \end{aligned}</me>
+          So <m>A</m> is invertible when <m>h \neq 3</m> and <m>h \neq 2</m>.
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-6-1-inspect">
+    <title>No Formula Needed!</title>
+    <introduction>
+      <p>
+        Find each determinant without using a formula. Explain how you know!
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\det(A)</m>, where <m>A</m> is the standard matrix for the reflection over the <m>x</m>-axis</p></statement>
+      <solution><p>The area of the unit square doesn't change, but the orientation is reversed. So the determinant is <m>-1</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{vmatrix} 1 \amp 4 \amp 5 \\ 2 \amp 0 \amp 2 \\ 3 \amp 1 \amp 4 \end{vmatrix}</m></p></statement>
+      <solution><p>The third column is the sum of the first two, so the columns are linearly dependent. The determinant is <m>0</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{vmatrix} 6 \amp 0 \\ 0 \amp 6 \end{vmatrix}</m></p></statement>
+      <solution><p>Both sides of the unit square get scaled by <m>6</m>, so the area is <m>36</m>. The orientation is preserved, so the determinant is <m>36</m>.</p></solution>
+    </task>
+  </exercise>
+
+</exercises>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-determinant-idea">
+  <title>The Idea of Determinants</title>
+
+  <p>
+    Before we learn any formulas, we want to understand what a determinant <em>means</em>. If you end up using determinants in the future, understanding the meaning and properties is much more important than being able to do the computation!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-determinant-idea">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="auZ3beRAgIQ" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    Let's start by seeing how a linear transformation changes area. We watch the unit square, which has area <m>1</m>.
+  </p>
+
+  <example xml:id="ex-area-5">
+    <title>How Does the Area Change?</title>
+    <statement>
+      <p>
+        How does <m>T(\vec{x}) = A\vec{x}</m> change area, where <m>A = \begin{bmatrix} 5 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m>?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        This is a horizontal stretch by a factor of <m>5</m>. The square becomes a rectangle with width <m>5</m> and height <m>1</m>, so the new area is <m>5</m>.
+      </p>
+      <image source="det-stretch-5" width="95%">
+      <shortdescription>Before: the unit square with sides e1 = (1, 0) and e2 = (0, 1). After: a rectangle with sides T(e1) = (5, 0) and T(e2) = (0, 1), which has area 5.</shortdescription>
+    </image>
+      <p>
+        So <m>T</m> scales areas by a factor of <alert><m>5</m></alert>. Because it's a linear transformation, it also scales the area of any <em>other</em> shape by that same factor of <m>5</m>!
+      </p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-area-neg-5">
+    <title>What if There is a Negative?</title>
+    <statement>
+      <p>
+        How does <m>T(\vec{x}) = A\vec{x}</m> change area, where <m>A = \begin{bmatrix} -5 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m>?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Now <m>T</m> stretches vectors horizontally by <m>5</m>, and then reflects them over the <m>y</m>-axis. The new area is still <m>5</m>, but the picture got flipped over.
+      </p>
+      <image source="det-stretch-neg5" width="95%">
+      <shortdescription>Before: the unit square with sides e1 = (1, 0) and e2 = (0, 1). After: a rectangle on the left side of the y-axis with sides T(e1) = (-5, 0) and T(e2) = (0, 1), which has area 5.</shortdescription>
+    </image>
+    </solution>
+  </example>
+
+  <p>
+    We say that the <term>orientation</term> is reversed. We're not going to formally define this, but you can see what's happening. At first, you rotate <m>\vec{e}_1</m> <em>counterclockwise</em> to get to <m>\vec{e}_2</m>. After the transformation, you have to rotate <m>T(\vec{e}_1)</m> <em>clockwise</em> to get to <m>T(\vec{e}_2)</m>. When the
+    orientation is reversed, we say that the <term>signed area</term> is negative. So this transformation changes signed area by a factor of <alert><m>-5</m></alert>.
+  </p>
+
+  <definition xml:id="def-determinant-informal">
+    <title>The Informal Meaning of a Determinant</title>
+    <statement><p>
+        Suppose <m>A</m> is an <m>n \times n</m> matrix. The <term>determinant</term> of <m>A</m> measures how signed area (or volume) is changed under the transformation <m>T(\vec{x}) = A\vec{x}</m>. We write it as <m>\det(A)</m>.
+      </p></statement>
+  </definition>
+
+  <p>
+    So <m>\det\left(\begin{bmatrix} 5 \amp 0 \\ 0 \amp 1 \end{bmatrix}\right) = 5</m> and <m>\det\left(\begin{bmatrix} -5 \amp 0 \\ 0 \amp 1 \end{bmatrix}\right) = -5</m>. We will learn how to compute determinants more systematically later. Right now, we're just looking at the main idea!
+  </p>
+
+  <example xml:id="ex-det-inspect">
+    <title>Finding Determinants by Looking at the Unit Square</title>
+    <introduction>
+      <p>
+        Figure out what each determinant should be. Does the area change? Does the orientation change?
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{bmatrix} 2 \amp 0 \\ 0 \amp 3 \end{bmatrix}</m>, which scales horizontally by <m>2</m> and vertically by <m>3</m></p></statement>
+      <solution><p>
+          The square becomes a rectangle with width <m>2</m> and height <m>3</m>, so the area is <m>6</m>. Nothing got flipped, so the orientation is preserved. The determinant is <alert><m>6</m></alert>.
+        </p>
+        <image source="det-scale" width="68%">
+      <shortdescription>Before: the unit square. After: a rectangle with sides T(e1) = (2, 0) and T(e2) = (0, 3), which has area 6.</shortdescription>
+    </image></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} \cos\left(\frac{\pi}{4}\right) \amp -\sin\left(\frac{\pi}{4}\right) \\[4pt] \sin\left(\frac{\pi}{4}\right) \amp \cos\left(\frac{\pi}{4}\right) \end{bmatrix}</m>, which rotates counterclockwise by <m>\frac{\pi}{4}</m></p></statement>
+      <solution><p>
+          We're just rotating the square, so the area is still <m>1</m>, and the orientation is preserved. The determinant is <alert><m>1</m></alert>.
+        </p>
+        <image source="lt-rotate" width="75%">
+      <shortdescription>Before: the unit square. After: the same square rotated by 45 degrees, with the same area.</shortdescription>
+    </image></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp 0 \\ 0 \amp 0 \end{bmatrix}</m>, which projects onto the <m>x</m>-axis</p></statement>
+      <solution><p>
+          The whole square becomes a line segment. It has no height, so the area is <m>0</m>. The determinant is <alert><m>0</m></alert>.
+        </p>
+        <image source="lt-project-x" width="68%">
+      <shortdescription>Before: the unit square. After: only a line segment along the x-axis, which has no area.</shortdescription>
+    </image></solution>
+    </task>
+  </example>
+
+  <fact xml:id="fact-det-collapse">
+    <title>When Things Collapse</title>
+    <statement><p>
+        Suppose <m>A</m> is a <m>2 \times 2</m> matrix. If <m>\operatorname{rank}(A) \lt 2</m>, then the range is only a line or a point, which has no area. So <m>\det(A) = 0</m>.
+      </p></statement>
+  </fact>
+
+  <p>
+    <alert>Try it!</alert> This is the same unit square from before, but now it also tells you the signed area. Can you make the determinant negative? Can you make it <m>0</m>? Then try a shear. What do you notice?
+  </p>
+
+  <interactive xml:id="interactive-signed-area" iframe="interactive-unit-square.html?area=1" width="100%" aspect="3:4">
+    <shortdescription>Graph of the unit square and its image, with a curved arrow from the image of e1 to the image of e2. Controls pick a transformation and change its size or angle. The matrix and a sentence describing the area, orientation, and determinant are shown below the graph.</shortdescription>
+  </interactive>
+
+  <p>
+    3Blue1Brown has a great video on <url href="https://www.youtube.com/watch?v=Ip3X9LOh2dk" visual="youtube.com/watch?v=Ip3X9LOh2dk">the determinant</url> that shows this same idea. It's optional, but it's really worth watching!
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-determinant-idea">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>The determinant measures how signed area (or volume) changes under a linear transformation.</p></li>
+        <li><p>The determinant is negative when the orientation is reversed.</p></li>
+        <li><p>If everything collapses to a line or a point, the determinant is <m>0</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-determinant-idea" iframe="question-form.html?page=The+Idea+of+Determinants" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

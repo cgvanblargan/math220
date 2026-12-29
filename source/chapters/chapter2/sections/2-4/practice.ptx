@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-2-4">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-3-basis">
+    <title>Finding a Basis</title>
+    <introduction>
+      <p>
+        Suppose <m>W</m> is a subspace of <m>\R^4</m> so that
+        <me>W = \operatorname{span}\left\{ \begin{bmatrix} 1 \\ 2 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 3 \\ 2 \\ -4 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 3 \\ 3 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 0 \\ 0 \end{bmatrix} \right\}.</me>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find a basis for <m>W</m>.</p></statement>
+      <solution><p>
+          Put the vectors in the columns of a matrix, and get it into echelon form:
+          <me>\begin{bmatrix} 1 \amp 3 \amp 0 \amp 0 \amp 0 \\ 2 \amp 2 \amp 3 \amp 0 \amp 0 \\ 0 \amp -4 \amp 3 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \amp 0 \end{bmatrix}</me>
+          Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 3 \amp 0 \amp 0 \amp 0 \\ 0 \amp -4 \amp 3 \amp 0 \amp 0 \\ 0 \amp -4 \amp 3 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \amp 0 \end{bmatrix}</me>
+          Using <m>\Ro{3} \to \Ro{3} - \Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} 1 \amp 3 \amp 0 \amp 0 \amp 0 \\ 0 \amp -4 \amp 3 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \amp 0 \end{bmatrix}</me>
+          Using <m>\Ro{3} \leftrightarrow \Ro{4}</m>, we get echelon form:
+          <me>\leadsto \begin{bmatrix} \boxed{1} \amp 3 \amp 0 \amp 0 \amp 0 \\ 0 \amp \boxed{-4} \amp 3 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp \boxed{1} \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \end{bmatrix}</me>
+          The pivots are in columns 1, 2, and 4. Use the <em>original</em> columns!!
+          <me>\text{basis} = \left\{ \begin{bmatrix} 1 \\ 2 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 3 \\ 2 \\ -4 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 0 \\ 1 \end{bmatrix} \right\}</me>
+          Remember, row operations change the span, but they don't change <em>where</em> the pivot columns are.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Give a geometric description of <m>W</m>.</p></statement>
+      <solution><p>There are <m>3</m> vectors in the basis, and the vectors have <m>4</m> components. So <m>W</m> is a <m>3</m>-dimensional space living in <m>\R^4</m>.</p></solution>
+    </task>
+  </exercise>
+</exercises>

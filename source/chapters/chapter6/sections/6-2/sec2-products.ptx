@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-determinant-products">
+  <title>The Determinant of Products</title>
+
+  <p>
+    What happens to the determinant when we multiply two matrices? It works out as nicely as you could hope!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-determinant-products">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="KFBvbgEUkXg" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <theorem xml:id="thm-det-product">
+    <title>The Determinant of a Product</title>
+    <statement><p>
+        If <m>A</m> and <m>B</m> are both <m>n \times n</m> matrices, then
+        <me>\det(AB) = \det(A)\det(B).</me>
+      </p></statement>
+  </theorem>
+
+  <p>
+    Why should this be true? Remember that <m>AB</m> corresponds to doing <m>T_B</m> first, and then <m>T_A</m>. Let's follow the unit square. First, <m>T_B</m> turns it into a parallelogram with area <m>|\det(B)|</m>. Then <m>T_A</m> scales that area by <m>|\det(A)|</m>. So the final area is
+    <m>|\det(A)|\,|\det(B)|</m>!
+  </p>
+
+  <image source="det-product" width="95%">
+      <shortdescription>Three graphs in a row. The unit square has area 1. After T_B, it is a parallelogram with area equal to the absolute value of det(B). After T_A, it is a parallelogram with area equal to the absolute value of det(A) times the absolute value of det(B).</shortdescription>
+    </image>
+
+  <p>
+    We left orientation out of this discussion. But if you account for it, the signs work out too.
+  </p>
+
+  <example xml:id="ex-det-product">
+    <title>Splitting Up a Determinant</title>
+    <introduction>
+      <p>
+        Compute each determinant.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\det\left( \begin{bmatrix} 0 \amp 0 \amp 0 \amp 1 \\ 0 \amp 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \amp 0 \\ 1 \amp 0 \amp 0 \amp 0 \end{bmatrix}\begin{bmatrix} 1 \amp 0 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \amp 0 \\ 0 \amp 4 \amp 1 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \end{bmatrix} \right)</m></p></statement>
+      <solution><p>
+          Split it up into the product of two determinants. We don't even have to multiply the matrices!
+          <ul>
+            <li><p>The first matrix is an elementary matrix for a row swap (rows 1 and 4), so its determinant is <m>-1</m>.</p></li>
+            <li><p>The second matrix is an elementary matrix for the row replacement <m>\Ro{3} \to \Ro{3} + 4\Ro{2}</m>, so its determinant is <m>1</m>.</p></li>
+          </ul>
+          So the answer is <m>(-1)(1) = -1</m>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{vmatrix} 5 \amp 0 \amp 0 \\ 0 \amp 2 \amp 0 \\ 0 \amp 0 \amp -3 \end{vmatrix}</m></p></statement>
+      <solution><p>
+          We can write this as a product of three elementary matrices, one for each row scaling:
+          <me>\begin{bmatrix} 5 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}\begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 2 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}\begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp -3 \end{bmatrix}</me>
+          The determinants are <m>5</m>, <m>2</m>, and <m>-3</m>. So the answer is <m>5 \cdot 2 \cdot (-3) = -30</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-determinant-products">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>\det(AB) = \det(A)\det(B)</m></p></li>
+        <li><p>The areas multiply, because one transformation happens after the other.</p></li>
+        <li><p>For a diagonal matrix, the determinant is the product of the entries along the diagonal.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-determinant-products" iframe="question-form.html?page=The+Determinant+of+Products" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-multiplication-composition">
+  <title>Matrix Multiplication for Composition of Linear Transformations</title>
+
+  <p>
+    Things get more interesting when you multiply two matrices together. The whole motivation for matrix multiplication is to find the standard matrix for a composition of transformations!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-multiplication-composition">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="NozJ3bXFPIc" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video correction:</alert> Around 3:48, the two matrices are written in the wrong order. It should be <m>BA = \begin{bmatrix} -1 \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} 0 \amp -1 \\ 1 \amp 0 \end{bmatrix} = \begin{bmatrix} 0 \amp 1 \\ 1 \amp 0 \end{bmatrix}</m>.
+  </p>
+
+  <p>
+    Suppose <m>T_A(\vec{x}) = A\vec{x}</m> and <m>T_B(\vec{x}) = B\vec{x}</m>. If we do <m>T_A</m> first and then <m>T_B</m>, we get the <em>composition</em>, <m>T_B \circ T_A</m>. That just means <m>T_B(T_A(\vec{x}))</m>. We know that a composition of linear transformations has a standard matrix. What is it?
+  </p>
+
+  <example xml:id="ex-composition-matrix">
+    <title>The Matrix of a Composition</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} 0 \amp -1 \\ 1 \amp 0 \end{bmatrix}</m>, which rotates vectors counterclockwise by <m>\frac{\pi}{2}</m>. Let <m>B = \begin{bmatrix} -1 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m>, which reflects vectors over the <m>y</m>-axis. Find a matrix <m>C</m> so that <m>T_C = T_B \circ T_A</m>. That is, first
+        rotate, and then reflect.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: The first column</title>
+      <statement><p>Find <m>T_C(\vec{e}_1)</m>.</p></statement>
+      <solution><p>
+          Do <m>T_A</m> first, and then use that answer in <m>T_B</m>:
+          <me>\begin{aligned} T_C(\vec{e}_1) \amp = T_B\left(\begin{bmatrix} 0 \amp -1 \\ 1 \amp 0 \end{bmatrix}\begin{bmatrix} 1 \\ 0 \end{bmatrix}\right) \\[6pt] \amp = T_B\left(\begin{bmatrix} 0 \\ 1 \end{bmatrix}\right) \\[6pt] \amp = \begin{bmatrix} -1 \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 1 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: The second column</title>
+      <statement><p>Find <m>T_C(\vec{e}_2)</m>.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} T_C(\vec{e}_2) \amp = T_B\left(\begin{bmatrix} 0 \amp -1 \\ 1 \amp 0 \end{bmatrix}\begin{bmatrix} 0 \\ 1 \end{bmatrix}\right) \\[6pt] \amp = T_B\left(\begin{bmatrix} -1 \\ 0 \end{bmatrix}\right) \\[6pt] \amp = \begin{bmatrix} -1 \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} -1 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Put it together</title>
+      <statement><p>What is the standard matrix <m>C</m>?</p></statement>
+      <solution><p>
+          Put them in the columns:
+          <me>C = \begin{bmatrix} 0 \amp 1 \\ 1 \amp 0 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    We call this matrix the <alert>product</alert> <m>BA</m>. So
+    <me>BA = \begin{bmatrix} -1 \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} 0 \amp -1 \\ 1 \amp 0 \end{bmatrix} = \begin{bmatrix} 0 \amp 1 \\ 1 \amp 0 \end{bmatrix}.</me>
+    Look closely! We don't just multiply component by component, like we did with addition.
+  </p>
+
+  <warning xml:id="warn-ba-order">
+    <title>Read It from Right to Left!</title>
+    <p>
+      In <m>BA</m>, the matrix on the <em>right</em> goes first. This is just like <m>T_B(T_A(\vec{x}))</m>, where the inside function goes first. If you switch the order, you get <m>AB = \begin{bmatrix} 0 \amp -1 \\ -1 \amp 0 \end{bmatrix}</m>, which is a different matrix! Rotating and then reflecting is not the same as
+      reflecting and then rotating.
+    </p>
+  </warning>
+
+  <p>
+    Now let's figure out what happens for any two matrices.
+  </p>
+
+  <example xml:id="ex-derive-product">
+    <title>Finding a Formula</title>
+    <introduction>
+      <p>
+        Suppose <m>A</m> and <m>B</m> are <m>2 \times 2</m> matrices, and let <m>\vec{a}_1, \vec{a}_2</m> be the columns of <m>A</m>. Find the columns of <m>BA</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>The first column of <m>BA</m> is <m>T_B(T_A(\vec{e}_1))</m>. Simplify it.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} B\left(\begin{bmatrix} \vec{a}_1 \amp \vec{a}_2 \end{bmatrix}\begin{bmatrix} 1 \\ 0 \end{bmatrix}\right) \amp = B(1\vec{a}_1 + 0\vec{a}_2) \\[6pt] \amp = B\vec{a}_1 \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>The second column of <m>BA</m> is <m>T_B(T_A(\vec{e}_2))</m>. Simplify it.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} B\left(\begin{bmatrix} \vec{a}_1 \amp \vec{a}_2 \end{bmatrix}\begin{bmatrix} 0 \\ 1 \end{bmatrix}\right) \amp = B(0\vec{a}_1 + 1\vec{a}_2) \\[6pt] \amp = B\vec{a}_2 \end{aligned}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <definition xml:id="def-product-2x2">
+    <title>The Product of <m>2 \times 2</m> Matrices</title>
+    <statement><p>
+        Suppose <m>A</m> and <m>B</m> are <m>2 \times 2</m> matrices, and <m>A</m> has columns <m>\vec{a}_1, \vec{a}_2</m>. The <term>product</term> of <m>B</m> with <m>A</m> is the <m>2 \times 2</m> matrix
+        <me>BA = \begin{bmatrix} B\vec{a}_1 \amp B\vec{a}_2 \end{bmatrix}.</me>
+        It is defined so that <m>(BA)\vec{x} = B(A\vec{x})</m>.
+      </p></statement>
+  </definition>
+
+  <p>
+    What's nice is that we don't even have to talk about transformations when we compute a product. We can just multiply <m>B</m> by each column of <m>A</m>!
+  </p>
+
+  <p>
+    If you want to see this idea move, 3Blue1Brown has a great video on <url href="https://www.youtube.com/watch?v=XkY2DOUCWMU" visual="youtube.com/watch?v=XkY2DOUCWMU">matrix multiplication as composition</url>.
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-multiplication-composition">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>BA</m> is the standard matrix of <m>T_B \circ T_A</m>, which does <m>T_A</m> first and then <m>T_B</m>.</p></li>
+        <li><p>The columns of <m>BA</m> are <m>B\vec{a}_1</m> and <m>B\vec{a}_2</m>, where <m>\vec{a}_1, \vec{a}_2</m> are the columns of <m>A</m>.</p></li>
+        <li><p>Don't just multiply component by component!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-multiplication-composition" iframe="question-form.html?page=Matrix+Multiplication+for+Composition+of+Linear+Transformations" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

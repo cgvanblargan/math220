@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-determinant-row-ops">
+  <title>Effect of Row Operations on the Determinant</title>
+
+  <p>
+    We know that a row operation is the same as multiplying by an elementary matrix. So now we can figure out exactly how each row operation changes the determinant!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-determinant-row-ops">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="xZLMllCrx6k" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video corrections:</alert>
+    <ul><li><p>At 0:32, <m>\det(EA)</m> should be <m>r\det(A)</m>, not <m>rA</m>.</p></li><li><p>At 5:40, the second row of the matrix should be <m>d - a, \; e - b, \; f - c</m>.</p></li></ul>
+  </p>
+
+  <theorem xml:id="thm-det-row-ops">
+    <title>Row Operations and the Determinant</title>
+    <statement><p>Suppose <m>A</m> is an <m>n \times n</m> matrix.
+        <ul><li><p>If you <alert>scale</alert> a single row of <m>A</m> by <m>r</m>, the determinant is scaled by <m>r</m>.</p></li><li><p>If you <alert>swap</alert> two rows of <m>A</m>, the determinant changes sign.</p></li><li><p>If you do a <alert>row replacement</alert>, the determinant does not change.</p></li></ul></p></statement>
+  </theorem>
+
+  <example xml:id="ex-why-det-row-ops">
+    <title>Why Does This Work?</title>
+    <statement>
+      <p>
+        Use elementary matrices to explain the first one. Then try the other two!
+      </p>
+    </statement>
+    <solution>
+      <p>
+        If <m>E</m> scales a row by <m>r</m>, then <m>EA</m> is <m>A</m> with that row scaled. And
+        <me>\det(EA) = \det(E)\det(A) = r\det(A).</me>
+        The other two work the same way. For a row swap, <m>\det(E) = -1</m>, so <m>\det(EA) = -\det(A)</m>. For a row replacement, <m>\det(E) = 1</m>, so <m>\det(EA) = \det(A)</m>.
+      </p>
+    </solution>
+  </example>
+
+  <fact xml:id="fact-det-scale-matrix">
+    <title>Scaling an Entire Matrix</title>
+    <statement><p>
+        If <m>A</m> is an <m>n \times n</m> matrix, then <m>\det(rA) = r^n\det(A)</m>.
+      </p></statement>
+  </fact>
+
+  <p>
+    Be careful with this one! There are <m>n</m> rows, and <em>each</em> row gets scaled by <m>r</m>. That's why we get <m>n</m> copies of <m>r</m>.
+  </p>
+
+  <example xml:id="ex-det-scaling">
+    <title>Examples with Row Scaling</title>
+    <introduction>
+      <p>
+        Suppose <m>\begin{vmatrix} a \amp b \amp c \\ d \amp e \amp f \\ g \amp h \amp i \end{vmatrix} = 7</m>. Compute each determinant.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{vmatrix} 3a \amp 3b \amp 3c \\ d \amp e \amp f \\ g \amp h \amp i \end{vmatrix}</m></p></statement>
+      <solution><p>Factor the <m>3</m> out of the first row: <m>3\begin{vmatrix} a \amp b \amp c \\ d \amp e \amp f \\ g \amp h \amp i \end{vmatrix} = 3 \cdot 7 = 21</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{vmatrix} 3a \amp 3b \amp 3c \\ 3d \amp 3e \amp 3f \\ g \amp h \amp i \end{vmatrix}</m></p></statement>
+      <solution><p>Factor a <m>3</m> out of the first row and out of the second row. That gives us <m>3 \cdot 3 \cdot 7 = 3^2 \cdot 7 = 63</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{vmatrix} 3a \amp 3b \amp 3c \\ 3d \amp 3e \amp 3f \\ 3g \amp 3h \amp 3i \end{vmatrix}</m></p></statement>
+      <solution><p>Now there is a factor of <m>3</m> for each row: <m>3^3 \cdot 7 = 189</m>. This is the same as <m>\det(3A) = 3^3\det(A)</m>!</p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-det-scaling-4x4">
+    <title>Scaling a 4x4 Matrix</title>
+    <introduction>
+      <p>
+        Try these on your own first!
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Suppose <m>A</m> is a <m>4 \times 4</m> matrix where <m>\det(A) = 3</m>. Find <m>\det(2A)</m>.</p></statement>
+      <solution><p>There are <m>4</m> rows, so <m>\det(2A) = 2^4\det(A) = 2^4 \cdot 3 = 48</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Suppose <m>A, B, C</m> are <m>4 \times 4</m> matrices where <m>\det(A) = 3</m>, <m>\det(B) = 4</m>, and <m>\det(C) = 5</m>. Find <m>\det(2ABC)</m>.</p></statement>
+      <solution><p>
+          Think of it as scaling the matrix <m>ABC</m>, and then split up the product:
+          <me>\begin{aligned} \det(2ABC) \amp = 2^4\det(ABC) \\[6pt] \amp = 2^4\det(A)\det(B)\det(C) \\[6pt] \amp = 2^4 \cdot 3 \cdot 4 \cdot 5 \\[6pt] \amp = 2^4 \cdot 60 = 960 \end{aligned}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-det-other-row-ops">
+    <title>What Row Operation Was It?</title>
+    <introduction>
+      <p>
+        Suppose <m>\begin{vmatrix} a \amp b \amp c \\ d \amp e \amp f \\ g \amp h \amp i \end{vmatrix} = 7</m>. Figure out which row operations were performed, and then compute each determinant.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{vmatrix} a \amp b \amp c \\ d-a \amp e-b \amp f-c \\ g \amp h \amp i \end{vmatrix}</m></p></statement>
+      <solution><p>The row operation is <m>\Ro{2} \to \Ro{2} - \Ro{1}</m>. Row replacement does not change the determinant, so it is still <m>7</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{vmatrix} g \amp h \amp i \\ d \amp e \amp f \\ a \amp b \amp c \end{vmatrix}</m></p></statement>
+      <solution><p>The row operation is <m>\Ro{1} \leftrightarrow \Ro{3}</m>. A row swap changes the sign, so the determinant is <m>-7</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{vmatrix} g \amp h \amp i \\ a \amp b \amp c \\ d \amp e \amp f \end{vmatrix}</m></p></statement>
+      <solution><p>This is more than one swap. First do <m>\Ro{1} \leftrightarrow \Ro{3}</m> to get the last matrix, and then do <m>\Ro{2} \leftrightarrow \Ro{3}</m>. The first swap gives us <m>-7</m>, and the second swap changes the sign again, so the determinant is <m>7</m>. With two row swaps, the negatives cancel out!</p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-determinant-row-ops">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Scaling one row by <m>r</m> scales the determinant by <m>r</m>.</p></li>
+        <li><p>A row swap changes the sign of the determinant.</p></li>
+        <li><p>A row replacement does not change the determinant.</p></li>
+        <li><p><m>\det(rA) = r^n\det(A)</m>. Don't forget the <m>n</m>!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-determinant-row-ops" iframe="question-form.html?page=Effect+of+Row+Operations+on+the+Determinant" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

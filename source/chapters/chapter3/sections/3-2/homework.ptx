@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-3-2">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-3-setup">
+    <title>Population Models: Set Up Only</title>
+    <introduction>
+      <p>
+        For each part, you only need to set it up. <alert>Do not solve anything!</alert>
+      </p>
+    </introduction>
+    <task>
+      <statement><p><em>Reading a matrix.</em> The matrix below describes how the weather changes from one day to the next, where each day is either Sunny (S) or Rainy (R). In words, what does the <m>0.4</m> tell you?
+        <me>\begin{array}{c|rr}  \amp S \amp R \\ \hline S \amp 0.8 \amp 0.4 \\ R \amp 0.2 \amp 0.6 \end{array}</me></p></statement>
+      <answer><p>If it is rainy one day, there is a <m>40\%</m> chance that it is sunny the next day.</p></answer>
+    </task>
+    <task>
+      <statement><p><em>Bikes.</em> A bike share has stations at the Library (L), the Gym (G), and Downtown (D). Each day, of the bikes at the Library, <m>60\%</m> stay, <m>30\%</m> end up at the Gym, and <m>10\%</m> end up Downtown.
+        Of the bikes at the Gym, <m>50\%</m> stay, and <m>50\%</m> end up at the Library. Of the bikes Downtown, <m>80\%</m> stay, and <m>20\%</m> end up at the Library. Today, there are <m>40</m> bikes at the
+        Library, <m>30</m> at the Gym, and <m>20</m> Downtown. Find the population transition matrix <m>A</m> and the initial vector <m>\vec{x}_0</m>, using the order L, G, D.</p></statement>
+      <answer><p><m>A = \begin{bmatrix} 0.6 \amp 0.5 \amp 0.2 \\ 0.3 \amp 0.5 \amp 0 \\ 0.1 \amp 0 \amp 0.8 \end{bmatrix}</m> and <m>\vec{x}_0 = \begin{bmatrix} 40 \\ 30 \\ 20 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p><em>Rabbits.</em> Each month, <m>50\%</m> of young rabbits (Y) survive and become adults (A). Each adult has <m>4</m> babies, and <m>80\%</m> of adults survive. Young rabbits do not have babies. Find the population
+        transition matrix, using the order Y, A.</p></statement>
+      <answer><p><m>\begin{bmatrix} 0 \amp 4 \\ 0.5 \amp 0.8 \end{bmatrix}</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-3-dining">
+    <title>Population Models: Set Up and Solve</title>
+    <introduction>
+      <p>
+        Every day, students on a meal plan eat lunch at either the North (N) or South (S) dining hall. Of the students who eat at North, <m>70\%</m> eat at North again the next day, and <m>30\%</m> switch to South. Of the students who
+        eat at South, <m>80\%</m> eat at South again the next day, and <m>20\%</m> switch to North.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Set up the population transition matrix <m>A</m>. Label the rows and columns in the order N, S.</p></statement>
+      <answer><p><m>A = \begin{bmatrix} 0.7 \amp 0.2 \\ 0.3 \amp 0.8 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>On Monday, <m>100</m> students eat at each dining hall. Find the initial vector <m>\vec{x}_0</m>.</p></statement>
+      <answer><p><m>\vec{x}_0 = \begin{bmatrix} 100 \\ 100 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>How many students eat at each dining hall on Tuesday?</p></statement>
+      <answer><p><m>90</m> at North and <m>110</m> at South</p></answer>
+    </task>
+    <task>
+      <statement><p>How many students eat at each dining hall on Wednesday?</p></statement>
+      <answer><p><m>85</m> at North and <m>115</m> at South</p></answer>
+    </task>
+  </exercise>
+</exercises>

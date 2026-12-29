@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-2-4" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Basis and Dimension</title>
+
+  <introduction>
+    <p>
+      A basis spans a subspace without any redundant vectors. We learn how to find one, how to use it to describe a span, and what a basis really means.
+    </p>
+  </introduction>
+
+  <xi:include href="./2-4/sec1-basis.ptx"/>
+  <xi:include href="./2-4/sec2-describe-span.ptx"/>
+  <xi:include href="./2-4/sec3-what-basis-means.ptx"/>
+
+  <xi:include href="./2-4/practice.ptx"/>
+  <xi:include href="./2-4/homework.ptx"/>
+</section>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-4-3" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Rank, Onto, and One-to-One</title>
+
+  <introduction>
+    <p>
+      We use the rank and nullity to understand what a linear transformation does.
+    </p>
+  </introduction>
+
+  <xi:include href="./4-3/sec1-rank-nullity.ptx"/>
+  <xi:include href="./4-3/sec2-onto-one-to-one.ptx"/>
+  <xi:include href="./4-3/sec3-determining.ptx"/>
+  <xi:include href="./4-3/practice.ptx"/>
+  <xi:include href="./4-3/homework.ptx"/>
+</section>

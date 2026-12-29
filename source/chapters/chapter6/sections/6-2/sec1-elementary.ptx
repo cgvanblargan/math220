@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-determinant-elementary">
+  <title>The Determinant of Elementary Matrices</title>
+
+  <p>
+    We figure out the determinant of each type of elementary matrix. We use areas and volumes in <m>\R^2</m> and <m>\R^3</m> to see why they make sense, and then we decide that they should be true in higher dimensions too.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-determinant-elementary">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="jVKJKaAtGls" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <theorem xml:id="thm-det-elementary">
+    <title>Determinants of Elementary Matrices</title>
+    <statement><p>
+        The determinant of the identity matrix is <m>\det(I_n) = 1</m>. The determinant of an elementary matrix depends on the type of row operation, as shown in the table.
+      </p></statement>
+  </theorem>
+
+  <table xml:id="table-det-elementary">
+    <title>The Determinant of Each Type of Elementary Matrix</title>
+    <tabular halign="left" top="minor" bottom="minor">
+      <row header="yes" bottom="minor"><cell>Row operation</cell><cell>Determinant</cell><cell>Why?</cell></row>
+      <row><cell>Scale a row by <m>r</m></cell><cell><m>r</m></cell><cell>One side gets scaled by <m>r</m>.</cell></row>
+      <row><cell>Row swap</cell><cell><m>-1</m></cell><cell>The orientation is reversed.</cell></row>
+      <row><cell>Row replacement</cell><cell><m>1</m></cell><cell>A shear keeps the same area.</cell></row>
+    </tabular>
+  </table>
+
+  <p>
+    We already saw why the determinant of the identity matrix is <m>1</m>. Everything stays the same! Let's look at the other three.
+  </p>
+
+  <example xml:id="ex-det-e-scale">
+    <title>Row Scaling</title>
+    <introduction>
+      <p>
+        Find the determinant of each elementary matrix.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>E = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 4 \end{bmatrix}</m></p></statement>
+      <solution><p>This scales the third row of <m>I_3</m> by <m>4</m>. We already did this one! The height of the unit cube gets scaled by <m>4</m>, so the determinant is <alert><m>4</m></alert>. In general, row scaling scales one of the <m>\vec{e}_i</m>'s, which scales the volume by the same amount.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>E = \begin{bmatrix} 1 \amp 0 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp -4 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \end{bmatrix}</m></p></statement>
+      <solution><p>This scales the third row of <m>I_4</m> by <m>-4</m>, so the determinant is <alert><m>-4</m></alert>.</p></solution>
+    </task>
+  </example>
+
+  <p>
+    What does it mean when <m>r</m> is negative? The volume gets scaled by <m>|r|</m>, and the orientation is reversed. Put those together, and you get <m>r</m>!
+  </p>
+
+  <example xml:id="ex-det-e-swap">
+    <title>Row Swap</title>
+    <introduction>
+      <p>
+        Find the determinant of each elementary matrix.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>E = \begin{bmatrix} 0 \amp 1 \\ 1 \amp 0 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          This swaps the rows of <m>I_2</m>. So <m>\vec{e}_1</m> goes where <m>\vec{e}_2</m> was, and <m>\vec{e}_2</m> goes where <m>\vec{e}_1</m> was. The area stays the same, but the orientation is reversed. The determinant is <alert><m>-1</m></alert>.
+        </p>
+        <image source="det-swap" width="68%">
+      <shortdescription>Before: the unit square with e1 along the x-axis and e2 along the y-axis. After: the same square, but T(e1) is along the y-axis and T(e2) is along the x-axis.</shortdescription>
+    </image></solution>
+    </task>
+    <task>
+      <statement><p><m>E = \begin{bmatrix} 0 \amp 0 \amp 1 \amp 0 \\ 0 \amp 1 \amp 0 \amp 0 \\ 1 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \end{bmatrix}</m></p></statement>
+      <solution><p>This swaps rows 1 and 3 of <m>I_4</m>, so the determinant is <alert><m>-1</m></alert>.</p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-det-e-replace">
+    <title>Row Replacement</title>
+    <introduction>
+      <p>
+        Find the determinant of each elementary matrix. The answer might surprise you!
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>E = \begin{bmatrix} 1 \amp -2 \\ 0 \amp 1 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          This does <m>\Ro{1} \to \Ro{1} - 2\Ro{2}</m> to <m>I_2</m>. You might recognize it as a horizontal shear! <m>\vec{e}_1</m> stays the same, and <m>\vec{e}_2</m> slants over to <m>\begin{bmatrix} -2 \\ 1 \end{bmatrix}</m>.
+        </p>
+        <image source="det-shear" width="85%">
+      <shortdescription>Before: the unit square. After: a parallelogram with sides T(e1) = (1, 0) and T(e2) = (-2, 1). It still has a width of 1 and a height of 1.</shortdescription>
+    </image>
+        <p>
+          We get a parallelogram, but its width is still <m>1</m> and its height is still <m>1</m>. So the area is <m>1 \cdot 1 = 1</m>, and the orientation is preserved. The determinant is <alert><m>1</m></alert>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>E = \begin{bmatrix} 1 \amp 0 \amp 0 \amp -2 \\ 0 \amp 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \end{bmatrix}</m></p></statement>
+      <solution><p>This does <m>\Ro{1} \to \Ro{1} - 2\Ro{4}</m> to <m>I_4</m>. It's a row replacement, so the determinant is just <alert><m>1</m></alert>.</p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-determinant-elementary">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Scaling a row by <m>r</m> has determinant <m>r</m>.</p></li>
+        <li><p>A row swap has determinant <m>-1</m>.</p></li>
+        <li><p>A row replacement has determinant <m>1</m>, because it's a shear.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-determinant-elementary" iframe="question-form.html?page=The+Determinant+of+Elementary+Matrices" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

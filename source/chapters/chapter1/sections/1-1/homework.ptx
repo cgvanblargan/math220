@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-1-1">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-1-true-false">
+    <title>True or False</title>
+    <introduction>
+      <p>Determine whether each statement is true or false. Explain why in a sentence or two.</p>
+    </introduction>
+    <task>
+      <statement><p>A <m>3 \times 7</m> matrix has three columns.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+    <task>
+      <statement><p>If two students correctly row reduce the same matrix to echelon form, they must get the same matrix.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+    <task>
+      <statement><p>If two students correctly row reduce the same matrix to reduced echelon form, they must get the same matrix.</p></statement>
+      <answer><p>True</p></answer>
+    </task>
+    <task>
+      <statement><p>A linear system can have exactly two solutions.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-1-row-ops">
+    <title>Row Operations and Undoing Them</title>
+    <introduction>
+      <p>
+        Find the elementary row operation that transforms the first matrix into the second. Then find the row operation that
+        transforms the second matrix back into the first.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><me>\begin{bmatrix} 0 \amp 2 \amp 6 \\ 1 \amp 4 \amp -3 \end{bmatrix} \quad \text{and} \quad \begin{bmatrix} 1 \amp 4 \amp -3 \\ 0 \amp 2 \amp 6 \end{bmatrix}</me></p></statement>
+      <answer><p><m>\Ro{1} \leftrightarrow \Ro{2}</m>, undone by <m>\Ro{1} \leftrightarrow \Ro{2}</m></p></answer>
+    </task>
+    <task>
+      <statement><p><me>\begin{bmatrix} 1 \amp -2 \amp 5 \\ 3 \amp 1 \amp 4 \end{bmatrix} \quad \text{and} \quad \begin{bmatrix} 1 \amp -2 \amp 5 \\ 0 \amp 7 \amp -11 \end{bmatrix}</me></p></statement>
+      <answer><p><m>\Ro{2} \to \Ro{2} - 3\Ro{1}</m>, undone by <m>\Ro{2} \to \Ro{2} + 3\Ro{1}</m></p></answer>
+    </task>
+    <task>
+      <statement><p><me>\begin{bmatrix} 1 \amp 3 \amp 2 \\ 0 \amp -4 \amp 8 \end{bmatrix} \quad \text{and} \quad \begin{bmatrix} 1 \amp 3 \amp 2 \\ 0 \amp 1 \amp -2 \end{bmatrix}</me></p></statement>
+      <answer><p><m>-\tfrac{1}{4}\Ro{2}</m>, undone by <m>-4\Ro{2}</m></p></answer>
+    </task>
+  </exercise>
+</exercises>

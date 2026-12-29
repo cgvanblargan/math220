@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-determinant-2x2">
+  <title>The Determinant Formula for 2x2 Matrices</title>
+
+  <p>
+    Now we learn a formula! We also see a really useful connection: the determinant tells us if a matrix is invertible.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-determinant-2x2">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="JRuGbt65bfs" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <!-- CHECK THE AUDIO AT 2:54. If the video says "isn't invertible", move this line out of the comment:
+  <p>
+    <alert>Video correction:</alert> At 2:54, the matrix <em>is</em> invertible, because its determinant is <m>10</m>, not <m>0</m>.
+  </p>
+  -->
+
+  <theorem xml:id="thm-det-2x2">
+    <title>The Determinant of a 2x2 Matrix</title>
+    <statement><p>
+        The determinant of <m>A = \begin{bmatrix} a \amp b \\ c \amp d \end{bmatrix}</m> is
+        <me>\det(A) = \begin{vmatrix} a \amp b \\ c \amp d \end{vmatrix} = ad - bc.</me>
+        The straight bars around the matrix are another way to write the determinant.
+      </p></statement>
+  </theorem>
+
+  <p>
+    We're not going to go through why this is the formula, but it really does measure how signed area changes. There are a lot of resources you can look up if you're interested in the derivation!
+  </p>
+
+  <fact xml:id="fact-det-invertible-2x2">
+    <title>The Determinant and Invertibility</title>
+    <statement><p>
+        <ul><li><p><m>\det(A) = 0</m> is equivalent to <m>A</m> being <alert>singular</alert>.</p></li><li><p><m>\det(A) \neq 0</m> is equivalent to <m>A</m> being <alert>invertible</alert>.</p></li></ul>
+      </p></statement>
+  </fact>
+
+  <p>
+    This makes sense! If <m>\det(A) = 0</m>, then things collapse, so the rank is less than <m>2</m>. And we know that means <m>A</m> is singular.
+  </p>
+
+  <example xml:id="ex-det-2x2">
+    <title>Computing Determinants</title>
+    <introduction>
+      <p>
+        Compute the determinant of each matrix. Then determine if the matrix is invertible.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{bmatrix} 3 \amp 6 \\ 2 \amp 4 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          Multiply along the diagonal that goes from left to right, and then subtract the product along the other diagonal:
+          <me>\begin{vmatrix} 3 \amp 6 \\ 2 \amp 4 \end{vmatrix} = 3 \cdot 4 - 6 \cdot 2 = 0</me>
+          The determinant is <m>0</m>, so the matrix is <alert>singular</alert>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} -5 \amp 0 \\ 10 \amp -2 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          <me>\begin{vmatrix} -5 \amp 0 \\ 10 \amp -2 \end{vmatrix} = (-5)(-2) - 0 \cdot 10 = 10</me>
+          This is not <m>0</m>, so the matrix is <alert>invertible</alert>.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    Something about this formula should look a little bit familiar! In <xref ref="subsec-inverse-2x2" text="title"/>, we learned that
+    <me>A^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d \amp -b \\ -c \amp a \end{bmatrix}.</me>
+    We were dividing by the determinant this whole time! The inverse doesn't exist when <m>ad - bc = 0</m>, which is exactly when <m>\det(A) = 0</m>.
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-determinant-2x2">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>\begin{vmatrix} a \amp b \\ c \amp d \end{vmatrix} = ad - bc</m></p></li>
+        <li><p><m>A</m> is invertible exactly when <m>\det(A) \neq 0</m>.</p></li>
+        <li><p>Straight bars mean the determinant. Square brackets mean the matrix.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-determinant-2x2" iframe="question-form.html?page=The+Determinant+Formula+for+2x2+Matrices" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

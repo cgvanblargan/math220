@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <section xml:id="sec-3-5" xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title>Column Space and Rank</title>
+  <title>Non-Homogeneous Systems</title>
 
   <introduction>
     <p>
-      The columns of a matrix tell us a lot! We use them to figure out when a system is consistent.
+      Now we solve systems where the right side is not the zero vector, and we see how the solution sets are related to the null space.
     </p>
   </introduction>
 
-  <xi:include href="./3-5/sec1-column-space.ptx"/>
-  <xi:include href="./3-5/sec2-rank.ptx"/>
+  <xi:include href="./3-5/sec1-non-homogeneous.ptx"/>
+  <xi:include href="./3-5/sec2-geometry.ptx"/>
+
+  <xi:include href="./3-5/practice.ptx"/>
+  <xi:include href="./3-5/homework.ptx"/>
 </section>

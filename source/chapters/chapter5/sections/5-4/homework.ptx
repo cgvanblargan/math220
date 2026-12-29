@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-5-4">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-5-4-elementary">
+    <title>Elementary Matrices</title>
+    <introduction>
+      <p>
+        Suppose <m>B = \begin{bmatrix} 2 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \\ 0 \amp 1 \amp 1 \end{bmatrix}</m>. For each row operation, determine the corresponding <m>3 \times 3</m> elementary matrix <m>E</m>. Then compute <m>EB</m>, and verify that <m>EB</m> is the matrix that results in performing the row operation to <m>B</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\Ro{1} \leftrightarrow \Ro{2}</m></p></statement>
+      <answer><p><m>E = \begin{bmatrix} 0 \amp 1 \amp 0 \\ 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}</m> and <m>EB = \begin{bmatrix} 0 \amp 0 \amp 1 \\ 2 \amp 0 \amp 0 \\ 0 \amp 1 \amp 1 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\tfrac{1}{2}\Ro{1}</m></p></statement>
+      <answer><p><m>E = \begin{bmatrix} \frac{1}{2} \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}</m> and <m>EB = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \\ 0 \amp 1 \amp 1 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\Ro{3} \to \Ro{3} - \Ro{1}</m></p></statement>
+      <answer><p><m>E = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ -1 \amp 0 \amp 1 \end{bmatrix}</m> and <m>EB = \begin{bmatrix} 2 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \\ -2 \amp 1 \amp 1 \end{bmatrix}</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-5-4-product">
+    <title>The Inverse as a Product</title>
+    <introduction>
+      <p>
+        Suppose <m>B = \begin{bmatrix} 2 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \\ 0 \amp 1 \amp 1 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Perform row operations to reduce <m>B</m> to <m>I_3</m>. Keep track of the corresponding elementary matrices, <m>E_1, E_2, \ldots</m></p></statement>
+      <answer><p>
+          One way is <m>\tfrac{1}{2}\Ro{1}</m>, then <m>\Ro{2} \leftrightarrow \Ro{3}</m>, then <m>\Ro{2} \to \Ro{2} - \Ro{3}</m>, which gives
+          <me>\begin{aligned} E_1 \amp = \begin{bmatrix} \frac{1}{2} \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}, \\[6pt] E_2 \amp = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 1 \\ 0 \amp 1 \amp 0 \end{bmatrix}, \\[6pt] E_3 \amp = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp -1 \\ 0 \amp 0 \amp 1 \end{bmatrix}. \end{aligned}</me>
+          (Other answers are possible.)
+        </p></answer>
+    </task>
+    <task>
+      <statement><p>Write out the appropriate product to determine <m>B^{-1}</m>. You can leave your answer as the product, and not actually compute it.</p></statement>
+      <answer><p><m>B^{-1} = E_3E_2E_1</m>. (If you do compute it, you get <m>\begin{bmatrix} \frac{1}{2} \amp 0 \amp 0 \\ 0 \amp -1 \amp 1 \\ 0 \amp 1 \amp 0 \end{bmatrix}</m>.)</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-5-4-inverse">
+    <title>Computing an Inverse</title>
+    <statement>
+      <p>
+        Find the inverse of <m>A = \begin{bmatrix} 1 \amp -2 \amp 0 \\ 0 \amp 1 \amp 3 \\ -1 \amp 2 \amp 1 \end{bmatrix}</m> by reducing <m>\left[\, A \mid I_3 \,\right]</m>.
+      </p>
+    </statement>
+    <answer><p><m>\begin{bmatrix} -5 \amp 2 \amp -6 \\ -3 \amp 1 \amp -3 \\ 1 \amp 0 \amp 1 \end{bmatrix}</m></p></answer>
+  </exercise>
+
+  <exercise xml:id="hw-5-4-true-false">
+    <title>True or False</title>
+    <introduction>
+      <p>
+        Determine whether each statement is true or false. Explain why in a sentence or two.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Every elementary matrix is invertible.</p></statement>
+      <answer><p>True</p></answer>
+    </task>
+    <task>
+      <statement><p>The product of two elementary matrices is always an elementary matrix.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+  </exercise>
+
+</exercises>

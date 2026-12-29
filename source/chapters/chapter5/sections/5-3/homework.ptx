@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-5-3">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-5-3-rank-concepts">
+    <title>Rows, Columns, and Rank</title>
+    <introduction>
+      <p>
+        These are quick concept checks about the row space and the rank of the transpose.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Suppose you have a <m>5 \times 6</m> matrix with rank <m>4</m>. State the dimension of each of the following: the null space, the column space, and the row space.</p></statement>
+      <answer><p>The null space has dimension <m>2</m>, and the column space and row space both have dimension <m>4</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>Suppose <m>A</m> is a <m>6 \times 7</m> matrix with rank <m>4</m>. How many rows and columns does <m>A^T</m> have? What is the rank and nullity of <m>A^T</m>?</p></statement>
+      <answer><p><m>A^T</m> has <m>7</m> rows and <m>6</m> columns. The rank is <m>4</m>, and the nullity is <m>2</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>Suppose the rank of a <m>4 \times 3</m> matrix is <m>3</m>. Do the rows form a linearly independent or dependent set?</p></statement>
+      <answer><p>Dependent</p></answer>
+    </task>
+    <task>
+      <statement><p>Suppose the rank of a <m>3 \times 4</m> matrix is <m>3</m>. Do the rows form a linearly independent or dependent set?</p></statement>
+      <answer><p>Independent</p></answer>
+    </task>
+    <task>
+      <statement><p>What is the largest possible rank of a <m>3 \times 9</m> matrix? Of a <m>7 \times 4</m> matrix?</p></statement>
+      <answer><p><m>3</m>, and <m>4</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-5-3-singular">
+    <title>Invertible or Singular?</title>
+    <introduction>
+      <p>
+        Determine whether each matrix is singular. Justify your reasoning. (You can look at the rank, whether the columns are linearly independent, or whether the rows are linearly independent.)
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{bmatrix} 7 \amp 9 \amp 0 \\ -2 \amp 3 \amp 0 \\ 4 \amp 5 \amp 0 \end{bmatrix}</m></p></statement>
+      <answer><p>Singular</p></answer>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp -2 \amp 3 \\ 0 \amp 4 \amp 1 \\ 3 \amp -6 \amp 9 \end{bmatrix}</m></p></statement>
+      <answer><p>Singular</p></answer>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp 2 \amp 4 \\ 0 \amp 3 \amp 1 \\ 0 \amp 0 \amp 7 \end{bmatrix}</m></p></statement>
+      <answer><p>Invertible</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-5-3-six-reasons">
+    <title>Six Reasons It is Singular</title>
+    <introduction>
+      <p>
+        We saw that projecting onto the <m>x</m>-axis is not an invertible linear transformation. So the standard matrix <m>A = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 0 \end{bmatrix}</m> is singular. In this question, you are going to give <m>6</m> separate arguments for why the matrix is singular. In each part, begin by answering the question. Then state what your
+        answer implies about invertibility, by the invertible matrix theorem.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>State the rank of <m>A</m>.</p></statement>
+      <answer><p>The rank is <m>1</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>Find a <m>\vec{b}</m> so that <m>A\vec{x} = \vec{b}</m> has no solution.</p></statement>
+      <answer><p><m>\vec{b} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}</m> (Other answers are possible. Any vector with a nonzero second component works.)</p></answer>
+    </task>
+    <task>
+      <statement><p>Find a <m>\vec{b}</m> so that <m>A\vec{x} = \vec{b}</m> has infinitely many solutions.</p></statement>
+      <answer><p><m>\vec{b} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}</m> (Other answers are possible. Any vector with a <m>0</m> in the second component works.)</p></answer>
+    </task>
+    <task>
+      <statement><p>Determine whether the columns are linearly independent or dependent, and justify why.</p></statement>
+      <answer><p>Dependent</p></answer>
+    </task>
+    <task>
+      <statement><p>Determine whether the rows are linearly independent or dependent, and justify why.</p></statement>
+      <answer><p>Dependent</p></answer>
+    </task>
+    <task>
+      <statement><p>Does the reduced echelon form equal <m>I_2</m>?</p></statement>
+      <answer><p>No</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-5-3-solve">
+    <title>Solving with the Inverse</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} 2 \amp 5 \\ 1 \amp 4 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find <m>A^{-1}</m>.</p></statement>
+      <answer><p><m>\frac{1}{3}\begin{bmatrix} 4 \amp -5 \\ -1 \amp 2 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Use <m>A^{-1}</m> to solve <m>A\vec{x} = \begin{bmatrix} 3 \\ 0 \end{bmatrix}</m>.</p></statement>
+      <answer><p><m>\vec{x} = \begin{bmatrix} 4 \\ -1 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Use <m>A^{-1}</m> to solve <m>A\vec{x} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>.</p></statement>
+      <answer><p><m>\vec{x} = \begin{bmatrix} -2 \\ 1 \end{bmatrix}</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-5-3-true-false">
+    <title>True or False</title>
+    <introduction>
+      <p>
+        Suppose <m>A</m> is an <m>n \times n</m> matrix. Determine whether each statement is true or false. Explain why in a sentence or two.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>If <m>A</m> is invertible, then <m>A\vec{x} = \vec{b}</m> is consistent for every <m>\vec{b}</m> in <m>\R^n</m>.</p></statement>
+      <answer><p>True</p></answer>
+    </task>
+    <task>
+      <statement><p>If the reduced echelon form of <m>A</m> has a row of zeros, then <m>A</m> is invertible.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+    <task>
+      <statement><p>If <m>A^T</m> is singular, then <m>A</m> is singular.</p></statement>
+      <answer><p>True</p></answer>
+    </task>
+  </exercise>
+
+</exercises>

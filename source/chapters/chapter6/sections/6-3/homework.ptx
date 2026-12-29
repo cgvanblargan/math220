@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-6-3">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-6-3-row-reduction">
+    <title>Using Row Reduction</title>
+    <introduction>
+      <p>
+        Find each determinant using row reduction to echelon form.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{vmatrix} -2 \amp -8 \amp 7 \\ -1 \amp -4 \amp 5 \\ 1 \amp 5 \amp -4 \end{vmatrix}</m></p></statement>
+      <answer><p><m>3</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\begin{vmatrix} 2 \amp 4 \amp 0 \amp -2 \\ 3 \amp 1 \amp 2 \amp 4 \\ 5 \amp 10 \amp 3 \amp -6 \\ 2 \amp 4 \amp 0 \amp -3 \end{vmatrix}</m></p></statement>
+      <answer><p><m>30</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-6-3-cofactor">
+    <title>Using Cofactor Expansion</title>
+    <introduction>
+      <p>
+        Find each determinant using cofactor expansion. Pick your row or column carefully!
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{vmatrix} 1 \amp 0 \amp -1 \\ 0 \amp 2 \amp 3 \\ 4 \amp 1 \amp 0 \end{vmatrix}</m></p></statement>
+      <answer><p><m>5</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\begin{vmatrix} 1 \amp 0 \amp 2 \amp 0 \\ 4 \amp 3 \amp 1 \amp 5 \\ 2 \amp 0 \amp 1 \amp 0 \\ 7 \amp 0 \amp 6 \amp 2 \end{vmatrix}</m></p></statement>
+      <answer><p><m>-18</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-6-3-invertible">
+    <title>Is It Invertible?</title>
+    <introduction>
+      <p>
+        Use a determinant to decide if each matrix is invertible.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{bmatrix} 2 \amp 0 \amp 1 \\ 1 \amp 3 \amp 0 \\ 0 \amp 6 \amp -1 \end{bmatrix}</m></p></statement>
+      <answer><p>The determinant is <m>0</m>, so it is not invertible.</p></answer>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp 2 \amp 0 \\ 0 \amp 1 \amp 4 \\ 2 \amp 5 \amp 1 \end{bmatrix}</m></p></statement>
+      <answer><p>The determinant is <m>-3</m>, so it is invertible.</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-6-3-dependent">
+    <title>Showing That Vectors are Dependent</title>
+    <statement>
+      <p>
+        Use a determinant to show that the set of vectors <m>\left\{ \begin{bmatrix} 2 \\ 3 \\ 1 \end{bmatrix}, \begin{bmatrix} -2 \\ 1 \\ 3 \end{bmatrix}, \begin{bmatrix} 3 \\ 2 \\ -1 \end{bmatrix} \right\}</m> is linearly dependent. In addition to your determinant calculation, your justification must include at least one complete sentence explaining why the set is linearly dependent.
+      </p>
+    </statement>
+    <answer><p>Put the vectors in the columns of a matrix. The determinant is <m>0</m>, so the columns are linearly dependent.</p></answer>
+  </exercise>
+
+  <exercise xml:id="hw-6-3-properties">
+    <title>Using the Properties</title>
+    <introduction>
+      <p>
+        Let <m>A</m> and <m>B</m> be <m>3 \times 3</m> matrices with <m>\det(A) = 7</m> and <m>\det(B) = 3</m>. Find each determinant.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\det(2A^T)</m></p></statement>
+      <answer><p><m>56</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\det(2AB)</m></p></statement>
+      <answer><p><m>168</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\det(A^{-1})</m></p></statement>
+      <answer><p><m>\frac{1}{7}</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\det(2A^{-1})</m></p></statement>
+      <answer><p><m>\frac{8}{7}</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\det((2A)^{-1})</m></p></statement>
+      <answer><p><m>\frac{1}{56}</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\det((AB)^{-1})</m></p></statement>
+      <answer><p><m>\frac{1}{21}</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>\det(B^4)</m></p></statement>
+      <answer><p><m>81</m></p></answer>
+    </task>
+  </exercise>
+
+</exercises>

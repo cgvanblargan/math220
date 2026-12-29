@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-reflections-rotations">
+  <title>Geometric Transformations: Reflections, Projections, and Rotations</title>
+
+  <p>
+    We continue with three more types of geometric transformations. Once again, figure out where <m>\vec{e}_1</m> and <m>\vec{e}_2</m> go, and you'll see what's happening!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-reflections-rotations">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="vuReBylJ2FI" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-reflection">
+    <title>A Reflection</title>
+    <introduction>
+      <p>
+        Consider the transformation <m>T(\vec{x}) = A\vec{x}</m> where <m>A = \begin{bmatrix} -1 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>What happens to the unit square?</p></statement>
+      <solution><p>
+          The columns say that <m>T(\vec{e}_1) = \begin{bmatrix} -1 \\ 0 \end{bmatrix}</m> and <m>T(\vec{e}_2) = \begin{bmatrix} 0 \\ 1 \end{bmatrix}</m>. So the square flips over to the other side of the <m>y</m>-axis.
+        </p>
+        <image source="lt-reflect-y" width="72%">
+      <shortdescription>Before: the unit square with sides e1 = (1, 0) and e2 = (0, 1). After: a square on the left side of the y-axis with sides T(e1) = (-1, 0) and T(e2) = (0, 1).</shortdescription>
+    </image></solution>
+    </task>
+    <task>
+      <statement><p>What does <m>T</m> do to any vector <m>\begin{bmatrix} a \\ b \end{bmatrix}</m>?</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} -1 \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} -a \\ b \end{bmatrix}</me>
+          The <m>x</m>-component changes sign, so <m>T</m> reflects vectors over the <m>y</m>-axis.
+        </p></solution>
+    </task>
+  </example>
+
+  <fact xml:id="fact-reflections">
+    <title>Reflections</title>
+    <statement><p>
+        <ul><li><p><m>\begin{bmatrix} -1 \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} -a \\ b \end{bmatrix}</m> is a <term>reflection over the <m>y</m>-axis</term>.</p></li><li><p><m>\begin{bmatrix} 1 \amp 0 \\ 0 \amp -1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} a \\ -b \end{bmatrix}</m> is a <term>reflection over the <m>x</m>-axis</term>.</p></li></ul>
+      </p></statement>
+  </fact>
+
+  <image source="lt-reflections" width="80%">
+      <shortdescription>Two graphs. On the left, a vector v and its mirror image T(v) on the other side of the y-axis. On the right, the same vector v and its mirror image T(v) on the other side of the x-axis.</shortdescription>
+    </image>
+
+  <remark xml:id="warn-reflection-axis">
+    <title>It Feels Backwards!</title>
+    <p>
+      Reflecting over the <m>y</m>-axis changes the <m>x</m>-component, and reflecting over the <m>x</m>-axis changes the <m>y</m>-component. If you're not sure, draw a quick picture!
+    </p>
+  </remark>
+
+  <example xml:id="ex-projection">
+    <title>A Projection</title>
+    <introduction>
+      <p>
+        Consider the transformation <m>T(\vec{x}) = A\vec{x}</m> where <m>A = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 0 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>What happens to the unit square?</p></statement>
+      <solution><p>
+          Now <m>T(\vec{e}_1) = \begin{bmatrix} 1 \\ 0 \end{bmatrix}</m> stays the same, but <m>T(\vec{e}_2) = \begin{bmatrix} 0 \\ 0 \end{bmatrix}</m>. So the whole square gets flattened onto the <m>x</m>-axis!
+        </p>
+        <image source="lt-project-x" width="72%">
+      <shortdescription>Before: the unit square with sides e1 = (1, 0) and e2 = (0, 1). After: only a line segment along the x-axis from the origin to T(e1) = (1, 0). T(e2) is the origin.</shortdescription>
+    </image></solution>
+    </task>
+    <task>
+      <statement><p>What does <m>T</m> do to any vector <m>\begin{bmatrix} a \\ b \end{bmatrix}</m>?</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 1 \amp 0 \\ 0 \amp 0 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} a \\ 0 \end{bmatrix}</me>
+          It keeps the <m>x</m>-component and gets rid of the <m>y</m>-component.
+        </p></solution>
+    </task>
+  </example>
+
+  <fact xml:id="fact-projections">
+    <title>Projections</title>
+    <statement><p>
+        <ul><li><p><m>\begin{bmatrix} 1 \amp 0 \\ 0 \amp 0 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} a \\ 0 \end{bmatrix}</m> is a <term>projection onto the <m>x</m>-axis</term>.</p></li><li><p><m>\begin{bmatrix} 0 \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} 0 \\ b \end{bmatrix}</m> is a <term>projection onto the <m>y</m>-axis</term>.</p></li></ul>
+      </p></statement>
+  </fact>
+
+  <image source="lt-projections" width="80%">
+      <shortdescription>Two graphs. On the left, a vector v drops straight down to T(v) on the x-axis. On the right, the same vector v moves straight over to T(v) on the y-axis.</shortdescription>
+    </image>
+
+  <p>
+    Last, we have rotations. We use radians for the angle, just like in calculus.
+  </p>
+
+  <fact xml:id="fact-rotation">
+    <title>Counterclockwise Rotation</title>
+    <statement><p>
+        The transformation that rotates vectors <alert>counterclockwise</alert> by the angle <m>\theta</m> has the standard matrix
+        <me>\begin{bmatrix} \cos(\theta) \amp -\sin(\theta) \\ \sin(\theta) \amp \cos(\theta) \end{bmatrix}.</me>
+      </p></statement>
+  </fact>
+
+  <image source="lt-rotation-angle" width="42%">
+      <shortdescription>A vector x and its image T(x), which has the same length but is rotated counterclockwise by the angle theta.</shortdescription>
+    </image>
+
+  <example xml:id="ex-why-rotation">
+    <title>Where Does This Matrix Come From?</title>
+    <statement>
+      <p>
+        Use the unit circle to figure out where <m>\vec{e}_1</m> and <m>\vec{e}_2</m> go when you rotate them counterclockwise by <m>\theta</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Rotating <m>\vec{e}_1 = (1, 0)</m> by <m>\theta</m> lands on the point of the unit circle at the angle <m>\theta</m>, which is <m>(\cos(\theta), \sin(\theta))</m>. That's the first column!
+      </p>
+      <p>
+        The vector <m>\vec{e}_2</m> is always a quarter turn ahead of <m>\vec{e}_1</m>. A quarter turn takes <m>(a, b)</m> to <m>(-b, a)</m>, so <m>\vec{e}_2</m> lands on <m>(-\sin(\theta), \cos(\theta))</m>. That's the second column!
+      </p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-rotation">
+    <title>Using a Rotation</title>
+    <introduction>
+      <p>
+        Let <m>T</m> be the linear transformation that rotates vectors counterclockwise by <m>\frac{\pi}{3}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Find the matrix</title>
+      <statement><p>Find the standard matrix.</p></statement>
+      <solution><p>
+          We know <m>\cos\left(\frac{\pi}{3}\right) = \frac{1}{2}</m> and <m>\sin\left(\frac{\pi}{3}\right) = \frac{\sqrt{3}}{2}</m>, so
+          <me>A = \begin{bmatrix} \frac{1}{2} \amp -\frac{\sqrt{3}}{2} \\[4pt] \frac{\sqrt{3}}{2} \amp \frac{1}{2} \end{bmatrix}.</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Use it</title>
+      <statement><p>Compute <m>T\left(\begin{bmatrix} 1 \\ 2 \end{bmatrix}\right)</m>.</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} \frac{1}{2} \amp -\frac{\sqrt{3}}{2} \\[4pt] \frac{\sqrt{3}}{2} \amp \frac{1}{2} \end{bmatrix}\begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} \frac{1 - 2\sqrt{3}}{2} \\[4pt] \frac{\sqrt{3} + 2}{2} \end{bmatrix}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    You can see all of these in the interactive on the last page, <xref ref="subsec-stretches-shears" text="title"/>.
+  </p>
+
+  <table xml:id="table-geometric">
+    <title>Geometric Transformations of the Plane</title>
+    <tabular halign="left" top="minor" bottom="minor">
+      <row header="yes" bottom="minor"><cell>Transformation</cell><cell>Standard matrix</cell></row>
+      <row><cell>Horizontal stretch or shrink</cell><cell><m>\begin{bmatrix} k \amp 0 \\ 0 \amp 1 \end{bmatrix}</m></cell></row>
+      <row><cell>Vertical stretch or shrink</cell><cell><m>\begin{bmatrix} 1 \amp 0 \\ 0 \amp k \end{bmatrix}</m></cell></row>
+      <row><cell>Horizontal shear</cell><cell><m>\begin{bmatrix} 1 \amp k \\ 0 \amp 1 \end{bmatrix}</m></cell></row>
+      <row><cell>Vertical shear</cell><cell><m>\begin{bmatrix} 1 \amp 0 \\ k \amp 1 \end{bmatrix}</m></cell></row>
+      <row><cell>Reflection over the <m>y</m>-axis</cell><cell><m>\begin{bmatrix} -1 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m></cell></row>
+      <row><cell>Reflection over the <m>x</m>-axis</cell><cell><m>\begin{bmatrix} 1 \amp 0 \\ 0 \amp -1 \end{bmatrix}</m></cell></row>
+      <row><cell>Projection onto the <m>x</m>-axis</cell><cell><m>\begin{bmatrix} 1 \amp 0 \\ 0 \amp 0 \end{bmatrix}</m></cell></row>
+      <row><cell>Projection onto the <m>y</m>-axis</cell><cell><m>\begin{bmatrix} 0 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m></cell></row>
+      <row><cell>Counterclockwise rotation by <m>\theta</m></cell><cell><m>\begin{bmatrix} \cos(\theta) \amp -\sin(\theta) \\ \sin(\theta) \amp \cos(\theta) \end{bmatrix}</m></cell></row>
+    </tabular>
+  </table>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-reflections-rotations">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>A reflection changes the sign of one component.</p></li>
+        <li><p>A projection turns one component into <m>0</m>.</p></li>
+        <li><p>The rotation formula is for <em>counterclockwise</em> rotations. For a clockwise rotation, use a negative angle.</p></li>
+        <li><p>You don't have to memorize every matrix. If you know where <m>\vec{e}_1</m> and <m>\vec{e}_2</m> go, you can build it yourself!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-reflections-rotations" iframe="question-form.html?page=Geometric+Transformations:+Reflections%2C+Projections%2C+and+Rotations" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-3-4" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>The Null Space</title>
+
+  <introduction>
+    <p>
+      What does the solution set to a system look like? We start with the systems that have the zero vector on the right side.
+    </p>
+  </introduction>
+
+  <xi:include href="./3-4/sec1-parametric-vector-form.ptx"/>
+  <xi:include href="./3-4/sec2-null-space.ptx"/>
+  <xi:include href="./3-4/sec3-nullity.ptx"/>
+  <xi:include href="./3-4/sec4-supplemental.ptx"/>
+
+  <xi:include href="./3-4/practice.ptx"/>
+  <xi:include href="./3-4/homework.ptx"/>
+</section>

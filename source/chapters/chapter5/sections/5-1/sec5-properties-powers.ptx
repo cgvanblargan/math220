@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-multiplication-properties">
+  <title>Properties of Matrix Multiplication and Matrix Powers</title>
+
+  <p>
+    Basically every property you would expect to be true of matrix multiplication is true, <em>except</em> commutativity. We also learn how to take powers of a matrix, which is just repeated multiplication.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-multiplication-properties">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="vvVgFdFYV0M" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video correction:</alert> At 2:30, the identity matrices are switched. Since <m>A</m> is <m>3 \times 2</m>, it should be <m>I_3A = A</m> and <m>AI_2 = A</m>.
+  </p>
+
+  <warning xml:id="warn-order-again">
+    <title>Be Careful About Order!</title>
+    <p>
+      In general, <m>AB \neq BA</m>. It could happen that <m>AB = BA</m> for some specific examples, but usually you can expect them to be different.
+    </p>
+  </warning>
+
+  <p>
+    So we don't get to swap the order. But lots of nice things do happen!
+  </p>
+
+  <fact xml:id="fact-multiplication-properties">
+    <title>Properties of Matrix Multiplication</title>
+    <statement><p>Suppose the sizes of <m>A, B, C</m> are such that everything below is defined, and <m>r</m> is a scalar. Then
+        <ol><li><p><m>A(BC) = (AB)C</m>. You can move the parentheses.</p></li><li><p><m>A(B + C) = AB + AC</m></p></li><li><p><m>(B + C)A = BA + CA</m></p></li><li><p><m>r(AB) = (rA)B = A(rB)</m>. You can move the scalar wherever you want.</p></li><li><p><m>I_mA = A = AI_n</m>, where <m>A</m> is <m>m \times n</m>.</p></li></ol></p></statement>
+  </fact>
+
+  <p>
+    In the last one, <m>I_n</m> is the <m>n \times n</m> <term>identity matrix</term>, which has ones along the diagonal and zeros everywhere else. Multiplying by an identity matrix doesn't change anything, just like multiplying a number by <m>1</m>!
+  </p>
+
+  <example xml:id="ex-identity">
+    <title>Multiplying by the Identity</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} 1 \amp 4 \\ 2 \amp 5 \\ 3 \amp 6 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>To compute <m>I_mA</m>, what size identity matrix do we need? Check that you get <m>A</m> back.</p></statement>
+      <solution><p>
+          <m>A</m> is <m>3 \times 2</m>, so we need <m>I_3</m> on the left, because <m>(3 \times 3)(3 \times 2)</m> is defined:
+          <me>\begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}\begin{bmatrix} 1 \amp 4 \\ 2 \amp 5 \\ 3 \amp 6 \end{bmatrix} = \begin{bmatrix} 1 \amp 4 \\ 2 \amp 5 \\ 3 \amp 6 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>To compute <m>AI_n</m>, what size identity matrix do we need?</p></statement>
+      <solution><p>
+          Now we need <m>I_2</m> on the right, because <m>(3 \times 2)(2 \times 2)</m> is defined:
+          <me>\begin{bmatrix} 1 \amp 4 \\ 2 \amp 5 \\ 3 \amp 6 \end{bmatrix}\begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \end{bmatrix} = \begin{bmatrix} 1 \amp 4 \\ 2 \amp 5 \\ 3 \amp 6 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <definition xml:id="def-matrix-power">
+    <title>Matrix Powers</title>
+    <statement><p>
+        Suppose <m>A</m> is a <alert>square</alert> matrix, which means that it is <m>n \times n</m>. The <term>matrix power</term> <m>A^p</m> is the product of <m>A</m> with itself <m>p</m> times:
+        <me>A^p = \underbrace{A \cdot A \cdots A}_{p \text{ times}}</me>
+      </p></statement>
+  </definition>
+
+  <example xml:id="ex-why-square">
+    <title>Why Does It Have to be Square?</title>
+    <statement>
+      <p>
+        Suppose <m>A</m> is <m>m \times n</m>. When is <m>A^2 = AA</m> defined?
+      </p>
+    </statement>
+    <solution>
+      <p>The sizes are <m>(m \times n)(m \times n)</m>. The numbers in the middle have to match, so we need <m>n = m</m>. That means <m>A</m> has to be square!</p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-powers">
+    <title>Computing Powers</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} 1 \amp 2 \\ -1 \amp 1 \end{bmatrix}</m>. Compute <m>A^2</m> and <m>A^3</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Compute <m>A^2</m>.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} A^2 \amp = \begin{bmatrix} 1 \amp 2 \\ -1 \amp 1 \end{bmatrix}\begin{bmatrix} 1 \amp 2 \\ -1 \amp 1 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 1 - 2 \amp 2 + 2 \\ -1 - 1 \amp -2 + 1 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} -1 \amp 4 \\ -2 \amp -1 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Compute <m>A^3</m>. Do you really have to multiply three matrices?</p></statement>
+      <solution><p>
+          No! We already did <m>A \cdot A</m>, so group those together:
+          <me>\begin{aligned} A^3 \amp = A(AA) = AA^2 \\[6pt] \amp = \begin{bmatrix} 1 \amp 2 \\ -1 \amp 1 \end{bmatrix}\begin{bmatrix} -1 \amp 4 \\ -2 \amp -1 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} -5 \amp 2 \\ -1 \amp -5 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>What if we group it as <m>A^2A</m> instead?</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} -1 \amp 4 \\ -2 \amp -1 \end{bmatrix}\begin{bmatrix} 1 \amp 2 \\ -1 \amp 1 \end{bmatrix} = \begin{bmatrix} -5 \amp 2 \\ -1 \amp -5 \end{bmatrix}</me>
+          It's the same exact matrix! Matrix multiplication is associative, so you can group the <m>A</m>'s however you want.
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-multiplication-properties">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Matrix multiplication is associative and distributive, but it is <em>not</em> commutative.</p></li>
+        <li><p>Multiplying by an identity matrix does nothing. Pick the size that makes the product defined!</p></li>
+        <li><p>You can only take powers of a square matrix. You can group the product however you want.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-multiplication-properties" iframe="question-form.html?page=Properties+of+Matrix+Multiplication+and+Matrix+Powers" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-5-1">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-5-1-concepts">
+    <title>Products and Compositions</title>
+    <introduction>
+      <p>
+        Suppose <m>A</m> is the standard matrix for the linear transformation <m>T_A</m>, and <m>B</m> is the standard matrix for <m>T_B</m>. Suppose that
+        <ul><li><p><m>(T_A \circ T_B)(1, 0) = (2, 3)</m> and <m>(T_A \circ T_B)(0, 1) = (-1, -1)</m></p></li><li><p><m>(T_B \circ T_A)(1, 0) = (1, 2)</m> and <m>(T_B \circ T_A)(0, 1) = (0, 5)</m></p></li></ul>
+        This question can be done very quickly, with little to no computation, if you use the right definitions!
+      </p>
+    </introduction>
+    <task>
+      <statement><p>What is the standard matrix for <m>T_A \circ T_B</m>? What is the standard matrix for <m>T_B \circ T_A</m>?</p></statement>
+      <answer><p><m>\begin{bmatrix} 2 \amp -1 \\ 3 \amp -1 \end{bmatrix}</m> for <m>T_A \circ T_B</m>, and <m>\begin{bmatrix} 1 \amp 0 \\ 2 \amp 5 \end{bmatrix}</m> for <m>T_B \circ T_A</m></p></answer>
+    </task>
+    <task>
+      <statement><p>What does the product <m>AB</m> equal?</p></statement>
+      <answer><p><m>\begin{bmatrix} 2 \amp -1 \\ 3 \amp -1 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>What does the product <m>BA</m> equal?</p></statement>
+      <answer><p><m>\begin{bmatrix} 1 \amp 0 \\ 2 \amp 5 \end{bmatrix}</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-5-1-two-orders">
+    <title>Both Orders</title>
+    <introduction>
+      <p>
+        Let <m>T_A: \R^2 \to \R^2</m> be the linear transformation that rotates vectors counterclockwise by <m>\frac{3\pi}{2}</m>, and let <m>T_B: \R^2 \to \R^2</m> be the linear transformation that reflects vectors over the <m>y</m>-axis. Let <m>A</m> and <m>B</m> be their standard matrices.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>How does <m>T_B \circ T_A</m> act on vectors geometrically? How does <m>T_A \circ T_B</m> act on vectors geometrically? (Just say in words what is happening to the vectors, and in what order.)</p></statement>
+      <answer><p><m>T_B \circ T_A</m> first rotates counterclockwise by <m>\frac{3\pi}{2}</m>, and then reflects over the <m>y</m>-axis. <m>T_A \circ T_B</m> first reflects over the <m>y</m>-axis, and then rotates.</p></answer>
+    </task>
+    <task>
+      <statement><p>Find the standard matrix for <m>T_B \circ T_A</m> by computing the appropriate matrix product.</p></statement>
+      <answer><p><m>BA = \begin{bmatrix} 0 \amp -1 \\ -1 \amp 0 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Find the standard matrix for <m>T_A \circ T_B</m> by computing the appropriate matrix product.</p></statement>
+      <answer><p><m>AB = \begin{bmatrix} 0 \amp 1 \\ 1 \amp 0 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Set <m>\vec{v} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>. Confirm that <m>(BA)\vec{v} = B(A\vec{v})</m> by computing each side separately.</p></statement>
+      <answer><p>Both sides are <m>\begin{bmatrix} -2 \\ -1 \end{bmatrix}</m>.</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-5-1-compute">
+    <title>Is It Defined?</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} 1 \amp -1 \\ -2 \amp 3 \end{bmatrix}</m> and <m>B = \begin{bmatrix} -1 \amp 2 \amp -1 \\ 4 \amp -2 \amp 3 \end{bmatrix}</m>. Perform each computation, or explain why the operation is undefined.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>AB</m></p></statement>
+      <answer><p><m>\begin{bmatrix} -5 \amp 4 \amp -4 \\ 14 \amp -10 \amp 11 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>BA</m></p></statement>
+      <answer><p>Undefined, because the sizes are <m>(2 \times 3)(2 \times 2)</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>A^2</m></p></statement>
+      <answer><p><m>\begin{bmatrix} 3 \amp -4 \\ -8 \amp 11 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p><m>B^2</m></p></statement>
+      <answer><p>Undefined, because <m>B</m> is not square</p></answer>
+    </task>
+    <task>
+      <statement><p><m>3A - I_2</m></p></statement>
+      <answer><p><m>\begin{bmatrix} 2 \amp -3 \\ -6 \amp 8 \end{bmatrix}</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-5-1-two-ways">
+    <title>The Same Product, Two Ways</title>
+    <introduction>
+      <p>
+        Let <m>B = \begin{bmatrix} 2 \amp -1 \amp 0 \\ 1 \amp 3 \amp 1 \end{bmatrix}</m> and <m>A = \begin{bmatrix} 1 \amp 0 \\ 4 \amp -2 \\ 3 \amp 5 \end{bmatrix}</m>. Let <m>\vec{a}_1</m> and <m>\vec{a}_2</m> be the columns of <m>A</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Compute <m>B\vec{a}_1</m> and <m>B\vec{a}_2</m>, and use them to find <m>BA</m>.</p></statement>
+      <answer><p><m>B\vec{a}_1 = \begin{bmatrix} -2 \\ 16 \end{bmatrix}</m> and <m>B\vec{a}_2 = \begin{bmatrix} 2 \\ -1 \end{bmatrix}</m>, so <m>BA = \begin{bmatrix} -2 \amp 2 \\ 16 \amp -1 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Compute <m>BA</m> again, using rows dotted with columns.</p></statement>
+      <answer><p><m>\begin{bmatrix} -2 \amp 2 \\ 16 \amp -1 \end{bmatrix}</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-5-1-commute">
+    <title>When Do They Commute?</title>
+    <statement>
+      <p>
+        Let <m>A = \begin{bmatrix} 2 \amp 3 \\ 1 \amp 4 \end{bmatrix}</m> and <m>B = \begin{bmatrix} 1 \amp 6 \\ 2 \amp k \end{bmatrix}</m>. What value(s) of <m>k</m>, if any, make <m>AB = BA</m>?
+      </p>
+    </statement>
+    <answer><p><m>k = 5</m></p></answer>
+  </exercise>
+
+  <exercise xml:id="hw-5-1-true-false">
+    <title>True or False</title>
+    <introduction>
+      <p>
+        Determine whether each statement is true or false. Explain why in a sentence or two.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>For all <m>n \times n</m> matrices <m>A, B, C</m>, we have <m>(AB)C = (BA)C</m>.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+    <task>
+      <statement><p>If <m>AB</m> is defined, then <m>BA</m> is also defined.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+    <task>
+      <statement><p>If <m>A</m> is <m>3 \times 7</m> and <m>AB</m> is <m>3 \times 5</m>, then <m>B</m> is <m>7 \times 5</m>.</p></statement>
+      <answer><p>True</p></answer>
+    </task>
+  </exercise>
+
+</exercises>

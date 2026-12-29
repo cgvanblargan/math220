@@ -13,4 +13,7 @@
   <xi:include href="./1-2/sec1-pivots.ptx"/>
   <xi:include href="./1-2/sec2-gauss-jordan.ptx"/>
   <xi:include href="./1-2/sec3-interpolating.ptx"/>
+
+  <xi:include href="./1-2/practice.ptx"/>
+  <xi:include href="./1-2/homework.ptx"/>
 </section>

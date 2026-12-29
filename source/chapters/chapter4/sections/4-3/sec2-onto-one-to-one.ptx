@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-onto-one-to-one">
+  <title>Onto and One-to-One Transformations</title>
+
+  <p>
+    Does a transformation hit everything in the codomain? Do two different inputs ever get sent to the same output? These two questions are what onto and one-to-one are about.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-onto-one-to-one">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="WC2H-PkBBTA" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <definition xml:id="def-onto">
+    <title>Onto</title>
+    <statement><p>
+        A transformation <m>T: \R^n \to \R^m</m> is <term>onto</term> if for each <m>\vec{b}</m> in <m>\R^m</m>, there is an <m>\vec{x}</m> in <m>\R^n</m> where <m>T(\vec{x}) = \vec{b}</m>.
+      </p></statement>
+  </definition>
+
+  <p>
+    Another way to say this is that the <alert>range is equal to the codomain</alert>. Everything in the codomain gets mapped to, so the range fills up the whole thing! For a linear transformation, that means the rank is <m>m</m>.
+  </p>
+
+  <example xml:id="ex-onto">
+    <title>Is It Onto?</title>
+    <introduction>
+      <p>
+        These are two transformations from the last page. Is each one onto?
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>T: \R^3 \to \R^2</m> where <m>T(\vec{x}) = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \end{bmatrix}\vec{x}</m></p></statement>
+      <solution><p><alert>Yes, it's onto!</alert> We saw that the range is all of <m>\R^2</m>, which is the whole codomain. The rank is <m>2</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>T: \R^2 \to \R^2</m> projects vectors onto the <m>x</m>-axis</p></statement>
+      <solution><p><alert>Not onto.</alert> The range is only a line, but the codomain is all of <m>\R^2</m>. There are things in the codomain that are not mapped to, like <m>(1, 1)</m>.</p></solution>
+    </task>
+  </example>
+
+  <definition xml:id="def-one-to-one">
+    <title>One-to-One</title>
+    <statement><p>
+        A transformation <m>T: \R^n \to \R^m</m> is <term>one-to-one</term> if for each <m>\vec{b}</m> in <m>\R^m</m>, there is <em>at most one</em> <m>\vec{x}</m> in <m>\R^n</m> so that <m>T(\vec{x}) = \vec{b}</m>.
+      </p></statement>
+  </definition>
+
+  <p>
+    So if there is a solution to <m>T(\vec{x}) = \vec{b}</m>, then it is unique. In other words, <alert>each output has a unique input</alert>. If you take two different vectors <m>\vec{u}</m> and <m>\vec{v}</m>, then <m>T(\vec{u})</m> and <m>T(\vec{v})</m> have to be different too.
+  </p>
+
+  <image source="lt-one-to-one" width="70%">
+      <shortdescription>A diagram with two ovals, the domain and the codomain. Two different vectors u and v in the domain go to two different vectors T(u) and T(v) in the codomain.</shortdescription>
+    </image>
+
+  <example xml:id="ex-one-to-one">
+    <title>Is It One-to-One?</title>
+    <introduction>
+      <p>
+        Is each transformation one-to-one?
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>T: \R^2 \to \R^2</m> scales vectors vertically by a factor of <m>2</m></p></statement>
+      <solution><p><alert>Yes, it's one-to-one!</alert> For example, think about the output <m>(2, 2)</m>. The only vector that gets sent there is <m>(2, 1)</m>. There is a unique input for that output, and the same thing happens for every other output.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>T: \R^3 \to \R^2</m> where <m>T(\vec{x}) = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \end{bmatrix}\vec{x}</m></p></statement>
+      <solution><p><alert>Not one-to-one.</alert> Everything on the <m>z</m>-axis gets sent to the origin! So the output <m>(0, 0)</m> has infinitely many inputs.</p></solution>
+    </task>
+  </example>
+
+  <remark xml:id="warn-onto-vs-one-to-one">
+    <title>They are Different Things!</title>
+    <p>
+      A transformation can be onto, one-to-one, both, or neither. The last example, from <m>\R^3</m> to <m>\R^2</m>, is onto but not one-to-one! So you always have to check them separately.
+    </p>
+  </remark>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-onto-one-to-one">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Onto means that the range fills up the whole codomain.</p></li>
+        <li><p>One-to-one means that each output has a unique input.</p></li>
+        <li><p>You have to check them separately, because one can be true without the other.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-onto-one-to-one" iframe="question-form.html?page=Onto+and+One-to-One+Transformations" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

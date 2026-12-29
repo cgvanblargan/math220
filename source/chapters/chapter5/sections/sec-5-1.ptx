@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-5-1" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Matrix Multiplication</title>
+
+  <introduction>
+    <p>
+      We learn how to add, scale, and multiply matrices. Matrix multiplication is how we combine two linear transformations into one!
+    </p>
+  </introduction>
+
+  <xi:include href="./5-1/sec1-addition-scalar.ptx"/>
+  <xi:include href="./5-1/sec2-composition.ptx"/>
+  <xi:include href="./5-1/sec3-computing-2x2.ptx"/>
+  <xi:include href="./5-1/sec4-any-size.ptx"/>
+  <xi:include href="./5-1/sec5-properties-powers.ptx"/>
+  <xi:include href="./5-1/practice.ptx"/>
+  <xi:include href="./5-1/homework.ptx"/>
+</section>

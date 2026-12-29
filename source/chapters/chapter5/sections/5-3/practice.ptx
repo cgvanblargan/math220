@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-5-3">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-5-3-rank-7">
+    <title>Rank, Rows, and Columns</title>
+    <introduction>
+      <p>
+        Suppose <m>A</m> is a <m>7 \times 9</m> matrix with rank <m>7</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>What are the dimensions of the null space, the column space, and the row space of <m>A</m>?</p></statement>
+      <solution><p>The column space and the row space both have dimension <m>7</m>, which is the rank. There are <m>9</m> columns, so the null space has dimension <m>9 - 7 = 2</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>What are the dimensions of the null space, the column space, and the row space of <m>A^T</m>?</p></statement>
+      <solution><p><m>A^T</m> is <m>9 \times 7</m>, and its rank is also <m>7</m>. So the column space and row space both have dimension <m>7</m>. There are only <m>7</m> columns now, so the null space has dimension <m>7 - 7 = 0</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Do the rows of <m>A</m> form a linearly independent set? Do the columns?</p></statement>
+      <solution><p>There are <m>7</m> rows, and the rank is <m>7</m>, so the rows are <alert>linearly independent</alert>. There are <m>9</m> columns, but the rank is only <m>7</m>, so the columns are <alert>linearly dependent</alert>.</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-5-3-invertible">
+    <title>Invertible or Singular?</title>
+    <introduction>
+      <p>
+        Determine whether each matrix is invertible or singular.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{bmatrix} 0 \amp 0 \amp 0 \\ 1 \amp 3 \amp 0 \\ 4 \amp 5 \amp 1 \end{bmatrix}</m></p></statement>
+      <solution><p>Singular. There is a row of all zeros, so the rows are linearly dependent.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp 2 \amp 3 \\ 0 \amp 2 \amp -3 \\ 0 \amp 0 \amp 9 \end{bmatrix}</m></p></statement>
+      <solution><p>Invertible! It's already in echelon form, and there are <m>3</m> pivots. The rank is <m>3</m>, and the matrix is <m>3 \times 3</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp 2 \amp 3 \\ 0 \amp 0 \amp -3 \\ 0 \amp 0 \amp 9 \end{bmatrix}</m></p></statement>
+      <solution><p>Singular. Row 3 is <m>-3</m> times row 2, so the rows are linearly dependent. (You could also say that the second column is <m>2</m> times the first.)</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-5-3-three-reasons">
+    <title>Three Reasons It is Singular</title>
+    <introduction>
+      <p>
+        Justify why <m>A = \begin{bmatrix} 1 \amp 2 \\ 2 \amp 4 \end{bmatrix}</m> is singular in three different ways, using the invertible matrix theorem.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find a <m>\vec{b}</m> so that <m>A\vec{x} = \vec{b}</m> has no solution.</p></statement>
+      <solution><p>
+          <m>A\vec{x}</m> is a linear combination of <m>\begin{bmatrix} 1 \\ 2 \end{bmatrix}</m> and <m>\begin{bmatrix} 2 \\ 4 \end{bmatrix}</m>, and these are on the same line. So pick any vector that is not on that line, like <m>\vec{b} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}</m>. Then <m>A\vec{x} = \vec{b}</m> is inconsistent, so <m>A</m> is singular (statement 3).
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Find a <m>\vec{b}</m> so that <m>A\vec{x} = \vec{b}</m> has infinitely many solutions.</p></statement>
+      <solution><p>
+          Try <m>\vec{b} = \vec{0}</m>, because then we know that it's consistent:
+          <me>\left[\begin{array}{rr|r} 1 \amp 2 \amp 0 \\ 2 \amp 4 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rr|r} \boxed{1} \amp 2 \amp 0 \\ 0 \amp 0 \amp 0 \end{array}\right]</me>
+          There is a free variable, so there are infinitely many solutions. The solutions are not unique, so <m>A</m> is singular (statement 5).
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Look at the columns.</p></statement>
+      <solution><p><m>\begin{bmatrix} 2 \\ 4 \end{bmatrix} = 2\begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>, so the columns are linearly dependent. So <m>A</m> is singular (statement 7).</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-5-3-solve">
+    <title>Using the 2x2 Formula to Solve a System</title>
+    <introduction>
+      <p>
+        Consider the system
+        <me>\begin{aligned} 3x_1 + 4x_2 \amp = 1 \\ 2x_1 + 3x_2 \amp = -2. \end{aligned}</me>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Write it as <m>A\vec{x} = \vec{b}</m>, and find <m>A^{-1}</m>.</p></statement>
+      <solution><p>
+          We have <m>A = \begin{bmatrix} 3 \amp 4 \\ 2 \amp 3 \end{bmatrix}</m> and <m>\vec{b} = \begin{bmatrix} 1 \\ -2 \end{bmatrix}</m>. Since <m>ad - bc = 9 - 8 = 1</m>,
+          <me>A^{-1} = \frac{1}{1}\begin{bmatrix} 3 \amp -4 \\ -2 \amp 3 \end{bmatrix} = \begin{bmatrix} 3 \amp -4 \\ -2 \amp 3 \end{bmatrix}.</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Use <m>A^{-1}</m> to solve the system.</p></statement>
+      <solution><p>
+          <me>\vec{x} = A^{-1}\vec{b} = \begin{bmatrix} 3 \amp -4 \\ -2 \amp 3 \end{bmatrix}\begin{bmatrix} 1 \\ -2 \end{bmatrix} = \begin{bmatrix} 11 \\ -8 \end{bmatrix}</me>
+          So <m>x_1 = 11</m> and <m>x_2 = -8</m>. You can check it in the original equations!
+        </p></solution>
+    </task>
+  </exercise>
+
+</exercises>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-3-2">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-3-gym">
+    <title>A Population Model at the Gym</title>
+    <introduction>
+      <p>
+        A group of physical fitness devotees works out every day.
+        <ul><li><p>Of the people who work out <alert>strenuously</alert> (S) on a given day, <m>40\%</m> will work out strenuously the next day, and <m>60\%</m> will work out moderately.</p></li><li><p>Of those who work out <alert>moderately</alert> (M), <m>50\%</m> will work out strenuously the next day, and <m>50\%</m> will work out lightly.</p></li><li><p>Of those who work out <alert>lightly</alert> (L), <m>30\%</m> will work out strenuously the next day, <m>20\%</m> will work out moderately, and the rest will work out lightly again.</p></li></ul>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Set up a matrix <m>A</m> that describes how the gym's population transitions with time.</p></statement>
+      <solution><p>
+          Use the order S, M, L. Fill in one column at a time. For the L column, the <q>rest</q> is <m>100\% - 30\% - 20\% = 50\%</m>.
+          <me>\begin{array}{c|rrr}  \amp S \amp M \amp L \\ \hline S \amp 0.4 \amp 0.5 \amp 0.3 \\ M \amp 0.6 \amp 0 \amp 0.2 \\ L \amp 0 \amp 0.5 \amp 0.5 \end{array}</me>
+          <me>A = \begin{bmatrix} 0.4 \amp 0.5 \amp 0.3 \\ 0.6 \amp 0 \amp 0.2 \\ 0 \amp 0.5 \amp 0.5 \end{bmatrix}</me>
+          Each column adds up to <m>1</m>, which is a good sign!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Suppose that on Monday, <m>80</m> gym-goers work out strenuously, <m>10</m> moderately, and <m>10</m> lightly. How many people are in each workout level on Tuesday?</p></statement>
+      <solution><p>
+          Use the same order for the vector:
+          <me>\begin{aligned} \begin{bmatrix} 0.4 \amp 0.5 \amp 0.3 \\ 0.6 \amp 0 \amp 0.2 \\ 0 \amp 0.5 \amp 0.5 \end{bmatrix}\begin{bmatrix} 80 \\ 10 \\ 10 \end{bmatrix} \amp = \begin{bmatrix} 32 + 5 + 3 \\ 48 + 0 + 2 \\ 0 + 5 + 5 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 40 \\ 50 \\ 10 \end{bmatrix} \end{aligned}</me>
+          On Tuesday, <m>40</m> people work out strenuously, <m>50</m> moderately, and <m>10</m> lightly.
+        </p></solution>
+    </task>
+  </exercise>
+</exercises>

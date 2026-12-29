@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-inverse-properties">
+  <title>Properties of Inverses</title>
+
+  <p>
+    We discuss some important properties of inverse matrices, including a definition that doesn't mention transformations at all. One thing to notice is that inverses are only defined for square matrices.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-inverse-properties">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="4XH_9PsLJEs" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    On the last page, we saw that <m>B = \begin{bmatrix} 2 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m> has the inverse <m>B^{-1} = \begin{bmatrix} \frac{1}{2} \amp 0 \\ 0 \amp 1 \end{bmatrix}</m>. Scaling by <m>\frac{1}{2}</m> undoes scaling by <m>2</m>. But it goes the other way too: scaling by <m>2</m> undoes scaling by <m>\frac{1}{2}</m>! So <m>B</m> is the inverse of <m>B^{-1}</m>.
+  </p>
+
+  <fact xml:id="fact-inverse-of-inverse">
+    <title>The Inverse of the Inverse</title>
+    <statement><p>
+        <m>(A^{-1})^{-1} = A</m>. The inverse of the inverse is the original matrix!
+      </p></statement>
+  </fact>
+
+  <p>
+    What happens if you do <m>T</m>, and then undo it? You're back where you started, so <m>T^{-1}(T(\vec{x})) = \vec{x}</m>. This is the transformation that does nothing, and its standard matrix is the identity matrix, <m>I_n</m>. We know that composition corresponds to multiplying matrices, so <m>A^{-1}A = I_n</m>. In the same way,
+    <m>AA^{-1} = I_n</m>. This gives us another way to define the inverse!
+  </p>
+
+  <definition xml:id="def-inverse">
+    <title>The Inverse of a Matrix (Again)</title>
+    <statement><p>
+        Suppose <m>A</m> is an <m>n \times n</m> matrix. Then <m>A^{-1}</m> is the <term>inverse</term> of <m>A</m> if it satisfies
+        <me>AA^{-1} = A^{-1}A = I_n.</me>
+      </p></statement>
+  </definition>
+
+  <example xml:id="ex-check-inverse">
+    <title>Checking an Inverse</title>
+    <statement>
+      <p>
+        Check that <m>\begin{bmatrix} \frac{1}{2} \amp 0 \\ 0 \amp 1 \end{bmatrix}</m> is the inverse of <m>\begin{bmatrix} 2 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <me>\begin{bmatrix} 2 \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} \frac{1}{2} \amp 0 \\ 0 \amp 1 \end{bmatrix} = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \end{bmatrix}</me>
+        <me>\begin{bmatrix} \frac{1}{2} \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} 2 \amp 0 \\ 0 \amp 1 \end{bmatrix} = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \end{bmatrix}</me>
+      </p>
+    </solution>
+  </example>
+
+  <fact xml:id="fact-inverse-observations">
+    <title>Two Quick Observations</title>
+    <statement><p><ul><li><p>You only have to check one of them! If <m>AA^{-1} = I_n</m>, then <m>A^{-1}A = I_n</m> is automatically true, and vice versa.</p></li><li><p>The inverse of a matrix is <alert>unique</alert>. A matrix can't have two different inverses.</p></li></ul></p></statement>
+  </fact>
+
+  <theorem xml:id="thm-inverse-product">
+    <title>The Inverse of a Product</title>
+    <statement><p>
+        If <m>A</m> and <m>B</m> are <m>n \times n</m> matrices that have inverses, then
+        <me>(AB)^{-1} = B^{-1}A^{-1}.</me>
+        Notice that the order <alert>reverses</alert>!
+      </p></statement>
+  </theorem>
+
+  <example xml:id="ex-why-inverse-product">
+    <title>Why Does the Order Reverse?</title>
+    <introduction>
+      <p>
+        This might not have been your first guess! Here are two ways to see it.
+      </p>
+    </introduction>
+    <task>
+      <title>With algebra</title>
+      <statement><p>Show that <m>B^{-1}A^{-1}</m> is the inverse of <m>AB</m>, by multiplying them.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} (AB)(B^{-1}A^{-1}) \amp = A(BB^{-1})A^{-1} \\[6pt] \amp = AI_nA^{-1} \\[6pt] \amp = AA^{-1} \\[6pt] \amp = I_n \end{aligned}</me>
+          The <m>B</m> and <m>B^{-1}</m> have to be next to each other to cancel out. That's why the order switches!
+        </p></solution>
+    </task>
+    <task>
+      <title>With transformations</title>
+      <statement><p>Suppose you do <m>S</m> first, and then <m>T</m>. How do you undo it?</p></statement>
+      <solution><p>
+          You have to undo <m>T</m> first, and then undo <m>S</m>! So <m>(T \circ S)^{-1} = S^{-1} \circ T^{-1}</m>.
+        </p>
+        <image source="inverse-of-composition" width="85%">
+      <shortdescription>A diagram with three ovals in a row. Going to the right, the arrows are S and then T. Going back to the left, the arrows are T inverse and then S inverse.</shortdescription>
+    </image>
+        <p>
+          It's like putting on your socks and then your shoes. To undo it, you take off your shoes first!
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-inverse-composition">
+    <title>Undoing a Composition</title>
+    <introduction>
+      <p>
+        Let <m>S</m> be the transformation that first rotates the plane counterclockwise by <m>\frac{\pi}{2}</m>, and then stretches vectors horizontally by a factor of <m>2</m>. Find the standard matrix for <m>S^{-1}</m>. (Careful, we're relabeling here! This time, <m>A</m> is the stretch and <m>B</m> is the rotation.)
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Set it up</title>
+      <statement><p>Write the standard matrix for <m>S</m> as a product.</p></statement>
+      <solution><p>The rotation <m>B</m> goes first, so it goes on the right. The standard matrix for <m>S</m> is <m>AB</m>.</p></solution>
+    </task>
+    <task>
+      <title>Step 2: Find the two inverses</title>
+      <statement><p>What are <m>A^{-1}</m> and <m>B^{-1}</m>?</p></statement>
+      <solution><p>We found both on the last page! <m>A^{-1} = \begin{bmatrix} \frac{1}{2} \amp 0 \\ 0 \amp 1 \end{bmatrix}</m> and <m>B^{-1} = \begin{bmatrix} 0 \amp 1 \\ -1 \amp 0 \end{bmatrix}</m>.</p></solution>
+    </task>
+    <task>
+      <title>Step 3: Use the property</title>
+      <statement><p>Find the standard matrix for <m>S^{-1}</m>.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} (AB)^{-1} \amp = B^{-1}A^{-1} \\[6pt] \amp = \begin{bmatrix} 0 \amp 1 \\ -1 \amp 0 \end{bmatrix}\begin{bmatrix} \frac{1}{2} \amp 0 \\ 0 \amp 1 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 0 \amp 1 \\ -\frac{1}{2} \amp 0 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-inverse-properties">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>A^{-1}</m> satisfies <m>AA^{-1} = A^{-1}A = I_n</m>, and you only have to check one side.</p></li>
+        <li><p><m>(A^{-1})^{-1} = A</m></p></li>
+        <li><p><m>(AB)^{-1} = B^{-1}A^{-1}</m>. The order reverses!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-inverse-properties" iframe="question-form.html?page=Properties+of+Inverses" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

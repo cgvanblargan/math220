@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-inverse-2x2">
+  <title>The Inverse of a 2x2 Matrix</title>
+
+  <p>
+    There's a formula that lets us quickly find the inverse of a <m>2 \times 2</m> matrix. It also tells us when the matrix is invertible!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-inverse-2x2">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="9-OEad1Qi5o" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <theorem xml:id="thm-inverse-2x2">
+    <title>The Inverse of a <m>2 \times 2</m> Matrix</title>
+    <statement><p>
+        If <m>A = \begin{bmatrix} a \amp b \\ c \amp d \end{bmatrix}</m>, then <m>A</m> is invertible precisely when <m>ad - bc \neq 0</m>, and
+        <me>A^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d \amp -b \\ -c \amp a \end{bmatrix}.</me>
+      </p></statement>
+  </theorem>
+
+  <p>
+    So you swap <m>a</m> and <m>d</m>, change the signs of <m>b</m> and <m>c</m>, and divide by <m>ad - bc</m>.
+  </p>
+
+  <example xml:id="ex-why-ad-bc">
+    <title>Where Does This Come From?</title>
+    <introduction>
+      <p>
+        You don't need to know this to use the formula, but it's good to see that it isn't magic!
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Why does <m>ad - bc</m> tell us if <m>A</m> is invertible? (Assume that <m>a</m> and <m>b</m> are not <m>0</m>. You can check those cases separately.)</p></statement>
+      <solution><p>There are only two rows, so <m>A</m> is singular when one row is a multiple of the other. Row 2 is a multiple of row 1 exactly when <m>\frac{c}{a} = \frac{d}{b}</m>. Cross multiply, and this is the same as <m>bc = ad</m>. So the rows are linearly independent exactly when
+        <m>ad - bc \neq 0</m>!</p></solution>
+    </task>
+    <task>
+      <statement><p>Check that the formula works.</p></statement>
+      <solution><p>
+          Multiply it by <m>A</m>, and see if you get the identity matrix:
+          <me>\begin{aligned} \amp \frac{1}{ad - bc}\begin{bmatrix} d \amp -b \\ -c \amp a \end{bmatrix}\begin{bmatrix} a \amp b \\ c \amp d \end{bmatrix} \\[6pt] \amp = \frac{1}{ad - bc}\begin{bmatrix} da - bc \amp db - bd \\ -ca + ac \amp -cb + ad \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-inverse-2x2">
+    <title>Using the Formula</title>
+    <introduction>
+      <p>
+        Find the inverse of <m>A = \begin{bmatrix} 1 \amp 3 \\ 2 \amp 5 \end{bmatrix}</m>, if it exists.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Check if it is invertible</title>
+      <statement><p>Compute <m>ad - bc</m>. Is <m>A</m> invertible?</p></statement>
+      <solution><p><m>ad - bc = 1 \cdot 5 - 3 \cdot 2 = -1</m>. This is not <m>0</m>, so <m>A</m> is invertible!</p></solution>
+    </task>
+    <task>
+      <title>Step 2: Find the inverse</title>
+      <statement><p>Use the formula to find <m>A^{-1}</m>.</p></statement>
+      <solution><p>
+          <me>A^{-1} = \frac{1}{-1}\begin{bmatrix} 5 \amp -3 \\ -2 \amp 1 \end{bmatrix} = \begin{bmatrix} -5 \amp 3 \\ 2 \amp -1 \end{bmatrix}</me>
+          To check your answer, multiply it by <m>A</m>. You should get <m>I_2</m>!
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-singular-2x2">
+    <title>When There is No Inverse</title>
+    <introduction>
+      <p>
+        Find the inverse of <m>A = \begin{bmatrix} 1 \amp 2 \\ 2 \amp 4 \end{bmatrix}</m>, if it exists.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Compute <m>ad - bc</m>.</p></statement>
+      <solution><p><m>ad - bc = 1 \cdot 4 - 2 \cdot 2 = 0</m>, so <m>A</m> is <alert>singular</alert>. If you tried to use the formula, you would be dividing by <m>0</m>!</p></solution>
+    </task>
+    <task>
+      <statement><p>What are two other ways to see that <m>A</m> is singular?</p></statement>
+      <solution><p>The second row is <m>2</m> times the first row, so the rows are linearly dependent. The second column is also <m>2</m> times the first column, so the columns are linearly dependent. Either one tells us that the rank is less than <m>2</m>.</p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-inverse-2x2">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>\begin{bmatrix} a \amp b \\ c \amp d \end{bmatrix}</m> is invertible exactly when <m>ad - bc \neq 0</m>.</p></li>
+        <li><p><m>A^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d \amp -b \\ -c \amp a \end{bmatrix}</m></p></li>
+        <li><p>If <m>ad - bc = 0</m>, then the matrix is singular.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-inverse-2x2" iframe="question-form.html?page=The+Inverse+of+a+2x2+Matrix" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

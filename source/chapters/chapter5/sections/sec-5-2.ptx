@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-5-2" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Inverses and Transposes</title>
+
+  <introduction>
+    <p>
+      How do we undo a matrix? We learn what the inverse of a matrix means, and we learn about the transpose.
+    </p>
+  </introduction>
+
+  <xi:include href="./5-2/sec1-inverse.ptx"/>
+  <xi:include href="./5-2/sec2-properties.ptx"/>
+  <xi:include href="./5-2/sec3-transpose.ptx"/>
+  <xi:include href="./5-2/practice.ptx"/>
+  <xi:include href="./5-2/homework.ptx"/>
+</section>

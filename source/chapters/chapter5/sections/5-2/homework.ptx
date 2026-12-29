@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-5-2">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-5-2-reflection">
+    <title>Undoing a Reflection</title>
+    <introduction>
+      <p>
+        Let <m>T: \R^2 \to \R^2</m> be the transformation that reflects vectors over the <m>y</m>-axis.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Describe how <m>T^{-1}</m> must act on vectors. Just give a brief justification with words and/or drawings.</p></statement>
+      <answer><p><m>T^{-1}</m> also reflects vectors over the <m>y</m>-axis.</p></answer>
+    </task>
+    <task>
+      <statement><p>Find the standard matrix for <m>T^{-1}</m> by first describing where <m>\vec{e}_1</m> and <m>\vec{e}_2</m> must go under <m>T^{-1}</m>, and then putting their outputs into the columns. Your justification should just be a geometric explanation. Do <alert>not</alert> use any formula for inverse matrices. We will learn those later!</p></statement>
+      <answer><p><m>\begin{bmatrix} -1 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Let <m>A</m> be the standard matrix for <m>T</m>, and let <m>A^{-1}</m> be the matrix you found in part (b). Confirm, by performing the computations, that <m>AA^{-1} = I_2</m> and <m>A^{-1}A = I_2</m>.</p></statement>
+      <answer><p>Both products are <m>\begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m>.</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-5-2-rotation">
+    <title>Undoing a Rotation</title>
+    <introduction>
+      <p>
+        Let <m>T: \R^2 \to \R^2</m> be the transformation that rotates vectors counterclockwise by <m>\frac{3\pi}{2}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Describe how <m>T^{-1}</m> must act on vectors.</p></statement>
+      <answer><p><m>T^{-1}</m> rotates vectors clockwise by <m>\frac{3\pi}{2}</m>. This is the same as rotating counterclockwise by <m>\frac{\pi}{2}</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>Find the standard matrix for <m>T^{-1}</m> by describing where <m>\vec{e}_1</m> and <m>\vec{e}_2</m> must go. Again, do not use any formula for inverse matrices.</p></statement>
+      <answer><p><m>\begin{bmatrix} 0 \amp -1 \\ 1 \amp 0 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Let <m>A</m> be the standard matrix for <m>T</m>. Confirm that <m>AA^{-1} = I_2</m> and <m>A^{-1}A = I_2</m>.</p></statement>
+      <answer><p><m>A = \begin{bmatrix} 0 \amp 1 \\ -1 \amp 0 \end{bmatrix}</m>, and both products are <m>\begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m>.</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-5-2-transpose">
+    <title>A Transpose and Sizes</title>
+    <statement>
+      <p>
+        Let <m>B = \begin{bmatrix} -1 \amp 2 \amp -1 \\ 4 \amp -2 \amp 3 \end{bmatrix}</m> and <m>C = \begin{bmatrix} 1 \amp 0 \amp -2 \\ -3 \amp 1 \amp 4 \\ 2 \amp -3 \amp 4 \end{bmatrix}</m>. Compute <m>2C^T - B</m>, or explain why it is undefined.
+      </p>
+    </statement>
+    <answer><p>Undefined, because <m>2C^T</m> is <m>3 \times 3</m> and <m>B</m> is <m>2 \times 3</m></p></answer>
+  </exercise>
+
+  <exercise xml:id="hw-5-2-simplify">
+    <title>Simplify as Much as Possible</title>
+    <statement>
+      <p>
+        Let <m>A, B, C</m> be <m>n \times n</m> matrices where the inverses <m>A^{-1}, B^{-1}, C^{-1}</m> exist. Simplify the expression as much as possible, and show all of your work:
+        <me>(AC^{-1})^{-1}(AC^{-1})(AB^T)^T(CA^T)^{-1}</me>
+      </p>
+    </statement>
+    <answer><p><m>BC^{-1}</m></p></answer>
+  </exercise>
+
+</exercises>

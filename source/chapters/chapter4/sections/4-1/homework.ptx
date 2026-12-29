@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-4-1">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-4-1-images">
+    <title>Images Under a Transformation</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} 4 \amp 0 \\ 0 \amp 4 \end{bmatrix}</m>, and define <m>T: \R^2 \to \R^2</m> by <m>T(\vec{x}) = A\vec{x}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find <m>T\left(\begin{bmatrix} 3 \\ -5 \end{bmatrix}\right)</m>.</p></statement>
+      <answer><p><m>\begin{bmatrix} 12 \\ -20 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Find <m>T\left(\begin{bmatrix} a \\ b \end{bmatrix}\right)</m>. Then describe in words what <m>T</m> does to a vector.</p></statement>
+      <answer><p><m>\begin{bmatrix} 4a \\ 4b \end{bmatrix}</m>. It scales every vector by <m>4</m>.</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-4-1-sizes">
+    <title>Domain and Codomain</title>
+    <introduction>
+      <p>
+        Let <m>T(\vec{x}) = A\vec{x}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Suppose <m>A</m> is a <m>4 \times 7</m> matrix. What are the domain and codomain of <m>T</m>?</p></statement>
+      <answer><p>The domain is <m>\R^7</m>, and the codomain is <m>\R^4</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>Suppose <m>T: \R^2 \to \R^5</m>. What size is <m>A</m>?</p></statement>
+      <answer><p><m>5 \times 2</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-4-1-linear-uv">
+    <title>Using Linearity</title>
+    <statement>
+      <p>
+        Let <m>T: \R^2 \to \R^2</m> be a linear transformation with <m>T(\vec{u}) = \begin{bmatrix} 2 \\ -3 \end{bmatrix}</m> and <m>T(\vec{v}) = \begin{bmatrix} -1 \\ 1 \end{bmatrix}</m>. Find <m>T(3\vec{u})</m>, <m>T(2\vec{v})</m>, and <m>T(3\vec{u} + 2\vec{v})</m>.
+      </p>
+    </statement>
+    <answer><p><m>T(3\vec{u}) = \begin{bmatrix} 6 \\ -9 \end{bmatrix}</m>, <m>T(2\vec{v}) = \begin{bmatrix} -2 \\ 2 \end{bmatrix}</m>, and <m>T(3\vec{u} + 2\vec{v}) = \begin{bmatrix} 4 \\ -7 \end{bmatrix}</m></p></answer>
+  </exercise>
+
+  <exercise xml:id="hw-4-1-three-vectors">
+    <title>Finding an Output from Three Others</title>
+    <statement>
+      <p>
+        [C] Let <m>T: \R^3 \to \R^3</m> be a linear transformation such that
+        <me>\begin{aligned} T\left(\begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}\right) \amp = \begin{bmatrix} -1 \\ 5 \\ 1 \end{bmatrix}, \\ T\left(\begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}\right) \amp = \begin{bmatrix} 3 \\ 0 \\ 1 \end{bmatrix}, \\ T\left(\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}\right) \amp = \begin{bmatrix} 2 \\ -1 \\ 4 \end{bmatrix}. \end{aligned}</me>
+        Find <m>T\left(\begin{bmatrix} 2 \\ 4 \\ -1 \end{bmatrix}\right)</m>. You have the option to use a computer to reduce a matrix, but make sure to reference what you used.
+      </p>
+    </statement>
+    <answer><p><m>\begin{bmatrix} 15 \\ -9 \\ -1 \end{bmatrix}</m></p></answer>
+  </exercise>
+
+  <exercise xml:id="hw-4-1-standard">
+    <title>The Standard Matrix</title>
+    <introduction>
+      <p>
+        Each transformation below is linear.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Suppose <m>T: \R^2 \to \R^2</m>, where <m>T(\vec{e}_1) = (2, -1)</m> and <m>T(\vec{e}_2) = (3, 6)</m>. Find the standard matrix of <m>T</m>. Then use it to compute <m>T(1, 1)</m>.</p></statement>
+      <answer><p>The standard matrix is <m>\begin{bmatrix} 2 \amp 3 \\ -1 \amp 6 \end{bmatrix}</m>, and <m>T(1, 1) = (5, 5)</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>Find the standard matrix of <m>S(x_1, x_2, x_3) = (2x_1 - x_3,\; x_2 + 5x_3)</m>.</p></statement>
+      <answer><p><m>\begin{bmatrix} 2 \amp 0 \amp -1 \\ 0 \amp 1 \amp 5 \end{bmatrix}</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-4-1-true-false">
+    <title>True or False</title>
+    <introduction>
+      <p>
+        Determine whether each statement is true or false. Explain why in a sentence or two.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>If <m>T</m> is a linear transformation, then <m>T(c\vec{u} + d\vec{v}) = cT(\vec{u}) + dT(\vec{v})</m> for all vectors <m>\vec{u}, \vec{v}</m> and all scalars <m>c, d</m>.</p></statement>
+      <answer><p>True</p></answer>
+    </task>
+    <task>
+      <statement><p>If <m>T(\vec{0}) = \vec{0}</m>, then <m>T</m> has to be linear.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+    <task>
+      <statement><p>The transformation <m>T(x, y) = (x,\; y + 3)</m> is linear.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+  </exercise>
+
+</exercises>

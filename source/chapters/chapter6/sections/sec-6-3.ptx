@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-6-3" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Computing Determinants and Other Properties</title>
+
+  <introduction>
+    <p>
+      We learn two ways to compute the determinant of any square matrix, and we finish with a few more properties.
+    </p>
+  </introduction>
+
+  <xi:include href="./6-3/sec1-row-reduction.ptx"/>
+  <xi:include href="./6-3/sec2-cofactor.ptx"/>
+  <xi:include href="./6-3/sec3-other-properties.ptx"/>
+  <xi:include href="./6-3/practice.ptx"/>
+  <xi:include href="./6-3/homework.ptx"/>
+</section>

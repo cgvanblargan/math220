@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-2-1">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-2-geometry">
+    <title>Adding and Scaling Vectors</title>
+    <statement>
+      <p>
+        Let <m>\vec{v} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m> and <m>\vec{w} = \begin{bmatrix} 2 \\ -1 \end{bmatrix}</m>. Compute <m>\vec{v} + \vec{w}</m> and <m>2\vec{v} - \vec{w}</m>. Then sketch all four vectors in
+        the plane.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <me>\vec{v} + \vec{w} = \begin{bmatrix} 1+2 \\ 2-1 \end{bmatrix} = \begin{bmatrix} 3 \\ 1 \end{bmatrix}</me>
+        <me>2\vec{v} - \vec{w} = \begin{bmatrix} 2-2 \\ 4+1 \end{bmatrix} = \begin{bmatrix} 0 \\ 5 \end{bmatrix}</me>
+      </p>
+      <image source="practice-vectors" width="50%">
+      <shortdescription>Four vectors drawn from the origin: v = (1, 2), w = (2, -1), v + w = (3, 1), and 2v - w = (0, 5).</shortdescription>
+    </image>
+      <p>
+        Notice that <m>\vec{v} + \vec{w}</m> is the diagonal of the parallelogram with sides <m>\vec{v}</m> and <m>\vec{w}</m>. To get <m>2\vec{v} - \vec{w}</m> on the
+        graph, stretch <m>\vec{v}</m> to twice its length, flip <m>\vec{w}</m>, and add those.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="prac-2-combination">
+    <title>Is It a Linear Combination?</title>
+    <statement>
+      <p>
+        Can <m>\begin{bmatrix} 5 \\ 0 \\ 3 \end{bmatrix}</m> be written as a linear combination of <m>\begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix}</m> and <m>\begin{bmatrix} -1 \\ 2 \\ 3 \end{bmatrix}</m>?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        We are asking if there is a solution to the vector equation
+        <me>x_1\begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix} + x_2\begin{bmatrix} -1 \\ 2 \\ 3 \end{bmatrix} = \begin{bmatrix} 5 \\ 0 \\ 3 \end{bmatrix}.</me>
+        Put the vectors in the columns of an augmented matrix:
+        <me>\left[\begin{array}{rr|r} 2 \amp -1 \amp 5 \\ 1 \amp 2 \amp 0 \\ 0 \amp 3 \amp 3 \end{array}\right]</me>
+        Using <m>\Ro{1} \leftrightarrow \Ro{2}</m>:
+        <me>\leadsto \left[\begin{array}{rr|r} 1 \amp 2 \amp 0 \\ 2 \amp -1 \amp 5 \\ 0 \amp 3 \amp 3 \end{array}\right]</me>
+        Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m>:
+        <me>\leadsto \left[\begin{array}{rr|r} 1 \amp 2 \amp 0 \\ 0 \amp -5 \amp 5 \\ 0 \amp 3 \amp 3 \end{array}\right]</me>
+        Using <m>\Ro{3} \to \Ro{3} + \tfrac{3}{5}\Ro{2}</m>:
+        <me>\leadsto \left[\begin{array}{rr|r} 1 \amp 2 \amp 0 \\ 0 \amp -5 \amp 5 \\ 0 \amp 0 \amp 6 \end{array}\right]</me>
+        The last row says <m>0 = 6</m>, so the system is inconsistent. The answer is <alert>no</alert>!
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="prac-2-infinitely-many">
+    <title>Every Vector, in Infinitely Many Ways</title>
+    <statement>
+      <p>
+        Show that every vector <m>\begin{bmatrix} x \\ y \end{bmatrix}</m> in <m>\R^2</m> can be written as a linear combination of <m>\begin{bmatrix} 1 \\ 1 \end{bmatrix}</m>, <m>\begin{bmatrix} 0 \\ 1 \end{bmatrix}</m>, and <m>\begin{bmatrix} 1 \\ 3 \end{bmatrix}</m> in infinitely
+        many ways.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        The vector equation is
+        <me>x_1\begin{bmatrix} 1 \\ 1 \end{bmatrix} + x_2\begin{bmatrix} 0 \\ 1 \end{bmatrix} + x_3\begin{bmatrix} 1 \\ 3 \end{bmatrix} = \begin{bmatrix} x \\ y \end{bmatrix}.</me>
+        We leave <m>x</m> and <m>y</m> as letters, because we want this to work for <em>every</em> vector. The augmented matrix is
+        <me>\left[\begin{array}{rrr|c} 1 \amp 0 \amp 1 \amp x \\ 1 \amp 1 \amp 3 \amp y \end{array}\right].</me>
+        Using <m>\Ro{2} \to \Ro{2} - \Ro{1}</m>, we get echelon form (and it is even in reduced echelon form):
+        <me>\leadsto \left[\begin{array}{rrr|c} \boxed{1} \amp 0 \amp 1 \amp x \\ 0 \amp \boxed{1} \amp 2 \amp y - x \end{array}\right]</me>
+      </p>
+      <p>
+        Now we ask two questions:
+        <ul>
+          <li><p><em>Is it consistent?</em> Yes, always! Both rows have a pivot before the bar, so we never get a row that is all zeros before the bar with a nonzero
+          number after it. It doesn't matter what <m>x</m> and <m>y</m> are.</p></li>
+          <li><p><em>How many solutions are there?</em> There is no pivot in the third column, so <m>x_3</m> is a free variable, and there are infinitely many
+          solutions.</p></li>
+        </ul>
+        So every vector in <m>\R^2</m> can be written as a linear combination of these three vectors in infinitely many ways. The weights are <m>x_1 = x - x_3</m> and
+        <m>x_2 = y - x - 2x_3</m>, where <m>x_3</m> is any real number.
+      </p>
+    </solution>
+  </exercise>
+</exercises>

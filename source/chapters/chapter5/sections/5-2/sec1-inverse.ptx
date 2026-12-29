@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-inverse">
+  <title>The Inverse of a Matrix</title>
+
+  <p>
+    If a matrix <m>A</m> corresponds to the linear transformation <m>T</m>, then the inverse of <m>A</m> is the matrix that corresponds to undoing <m>T</m>!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-inverse">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="MzifzM_gMlI" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video correction:</alert> At 1:16, the output should have two components, because the domain and codomain are the same. For example, if <m>T(0, 1) = (1, 2)</m>, then <m>T^{-1}(1, 2) = (0, 1)</m>.
+  </p>
+
+  <p>
+    Suppose <m>T: \R^n \to \R^n</m>, so the domain and codomain are the same. You've seen inverse functions before, and this is the same idea. If <m>T</m> sends <m>\vec{x}</m> to <m>\vec{y}</m>, then the <em>inverse transformation</em> <m>T^{-1}</m> sends <m>\vec{y}</m> back to <m>\vec{x}</m>. It undoes what <m>T</m> did!
+  </p>
+
+  <image source="inverse-idea" width="62%">
+      <shortdescription>A diagram with two ovals. An arrow labeled T goes from the vector x in the first oval to the vector y in the second oval. An arrow labeled T inverse goes from y back to x.</shortdescription>
+    </image>
+
+  <p>
+    For example, if <m>T(0, 1) = (1, 2)</m>, then <m>T^{-1}(1, 2) = (0, 1)</m>. The inputs and outputs switch places.
+  </p>
+
+  <definition xml:id="def-inverse-transformation">
+    <title>The Inverse of a Matrix</title>
+    <statement><p>
+        Suppose <m>T: \R^n \to \R^n</m> is a linear transformation with standard matrix <m>A</m>. If <m>T^{-1}</m> exists, then its standard matrix is called the <term>inverse</term> of <m>A</m>, and we write it as <m>A^{-1}</m>. So
+        <me>T(\vec{x}) = A\vec{x} \quad \text{and} \quad T^{-1}(\vec{x}) = A^{-1}\vec{x}.</me>
+      </p></statement>
+  </definition>
+
+  <example xml:id="ex-inverse-rotation">
+    <title>Undoing a Rotation</title>
+    <introduction>
+      <p>
+        Let <m>A</m> be the matrix so that <m>T(\vec{x}) = A\vec{x}</m> rotates the plane counterclockwise by <m>\frac{\pi}{2}</m>. Find <m>A^{-1}</m>. We can do this without even computing <m>A</m>!
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Think about how to undo it</title>
+      <statement><p>If you rotate a vector counterclockwise by <m>\frac{\pi}{2}</m>, how do you undo it?</p></statement>
+      <solution><p>Rotate it back! So <m>T^{-1}</m> rotates vectors <em>clockwise</em> by <m>\frac{\pi}{2}</m>. Another way to say this is that it rotates <em>counterclockwise</em> by <m>-\frac{\pi}{2}</m>.</p></solution>
+    </task>
+    <task>
+      <title>Step 2: Find the matrix</title>
+      <statement><p>Use the rotation matrix to find <m>A^{-1}</m>.</p></statement>
+      <solution><p>
+          Plug in <m>\theta = -\frac{\pi}{2}</m>:
+          <me>\begin{aligned} A^{-1} \amp = \begin{bmatrix} \cos\left(-\frac{\pi}{2}\right) \amp -\sin\left(-\frac{\pi}{2}\right) \\[4pt] \sin\left(-\frac{\pi}{2}\right) \amp \cos\left(-\frac{\pi}{2}\right) \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 0 \amp 1 \\ -1 \amp 0 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-inverse-stretch">
+    <title>Undoing a Stretch</title>
+    <introduction>
+      <p>
+        Let <m>B = \begin{bmatrix} 2 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m>, so <m>T(\vec{x}) = B\vec{x}</m> stretches vectors horizontally by a factor of <m>2</m>. Find <m>B^{-1}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Think about how to undo it</title>
+      <statement><p>How do you undo a horizontal stretch by <m>2</m>?</p></statement>
+      <solution><p>Shrink it back! For example, <m>T</m> sends <m>(1, 1)</m> to <m>(2, 1)</m>, and we need to send <m>(2, 1)</m> back to <m>(1, 1)</m>. So <m>T^{-1}</m> is a horizontal shrink with <m>k = \frac{1}{2}</m>.</p></solution>
+    </task>
+    <task>
+      <title>Step 2: Find the matrix</title>
+      <statement><p>What is <m>B^{-1}</m>?</p></statement>
+      <solution><p><me>B^{-1} = \begin{bmatrix} \frac{1}{2} \amp 0 \\ 0 \amp 1 \end{bmatrix}</me></p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-inverse">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>T^{-1}</m> undoes <m>T</m>, and its standard matrix is <m>A^{-1}</m>.</p></li>
+        <li><p>For a geometric transformation, just ask yourself how to undo it!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-inverse" iframe="question-form.html?page=The+Inverse+of+a+Matrix" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

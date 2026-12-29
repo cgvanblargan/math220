@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-4-2">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-4-2-rotate-project">
+    <title>Rotate, Then Project</title>
+    <introduction>
+      <p>
+        Let <m>S: \R^2 \to \R^2</m> be the linear transformation that first rotates vectors counterclockwise by <m>\pi</m>, and then projects onto the <m>y</m>-axis.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: The two matrices</title>
+      <statement><p>Write down the matrix for each step.</p></statement>
+      <solution><p>
+          Since <m>\cos(\pi) = -1</m> and <m>\sin(\pi) = 0</m>, the rotation is <m>\begin{bmatrix} -1 \amp 0 \\ 0 \amp -1 \end{bmatrix}</m>. The projection onto the <m>y</m>-axis is <m>\begin{bmatrix} 0 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Follow the standard basis vectors</title>
+      <statement><p>Where does <m>\vec{e}_1</m> end up? Where does <m>\vec{e}_2</m> end up?</p></statement>
+      <solution><p>
+          Do the rotation first, and then project the answer.
+          <ul>
+            <li><p><m>\vec{e}_1</m> rotates to <m>\begin{bmatrix} -1 \\ 0 \end{bmatrix}</m>, which projects to <m>\begin{bmatrix} 0 \\ 0 \end{bmatrix}</m>.</p></li>
+            <li><p><m>\vec{e}_2</m> rotates to <m>\begin{bmatrix} 0 \\ -1 \end{bmatrix}</m>, which projects to <m>\begin{bmatrix} 0 \\ -1 \end{bmatrix}</m>.</p></li>
+          </ul>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Build the matrix and use it</title>
+      <statement><p>Find the standard matrix of <m>S</m>, and use it to compute <m>S(3, 4)</m>.</p></statement>
+      <solution><p>
+          Put the images in the columns:
+          <me>A = \begin{bmatrix} 0 \amp 0 \\ 0 \amp -1 \end{bmatrix}</me>
+          Then
+          <me>S(3, 4) = \begin{bmatrix} 0 \amp 0 \\ 0 \amp -1 \end{bmatrix}\begin{bmatrix} 3 \\ 4 \end{bmatrix} = \begin{bmatrix} 0 \\ -4 \end{bmatrix}.</me>
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-4-2-reflect-scale">
+    <title>Reflect, Then Scale</title>
+    <statement>
+      <p>
+        Find the standard matrix of the linear transformation that first reflects vectors over the <m>x</m>-axis, and then scales horizontally by <m>5</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        The reflection is <m>\begin{bmatrix} 1 \amp 0 \\ 0 \amp -1 \end{bmatrix}</m>, and the scaling is <m>\begin{bmatrix} 5 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m>.
+        <ul>
+          <li><p><m>\vec{e}_1</m> reflects to <m>\begin{bmatrix} 1 \\ 0 \end{bmatrix}</m> (it stays the same), which scales to <m>\begin{bmatrix} 5 \\ 0 \end{bmatrix}</m>.</p></li>
+          <li><p><m>\vec{e}_2</m> reflects to <m>\begin{bmatrix} 0 \\ -1 \end{bmatrix}</m>, which scales to <m>\begin{bmatrix} 0 \\ -1 \end{bmatrix}</m>.</p></li>
+        </ul>
+        So the standard matrix is <m>\begin{bmatrix} 5 \amp 0 \\ 0 \amp -1 \end{bmatrix}</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="prac-4-2-describe">
+    <title>Describe It!</title>
+    <statement>
+      <p>
+        Suppose <m>T(\vec{x}) = \begin{bmatrix} -3 \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix}</m>. Describe how <m>T</m> acts on any vector in <m>\R^2</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        See what happens to a general vector:
+        <me>\begin{bmatrix} -3 \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} -3a \\ b \end{bmatrix}</me>
+        The <m>y</m>-component stays the same. The <m>x</m>-component gets scaled by <m>3</m>, and it also changes sign. So <m>T</m> first stretches vectors horizontally by <m>3</m>, and then reflects them over the <m>y</m>-axis.
+      </p>
+    </solution>
+  </exercise>
+
+</exercises>

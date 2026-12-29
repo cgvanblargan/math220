@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-3-1">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-3-product">
+    <title>The Same Product, Two Ways</title>
+    <introduction>
+      <p>
+        Compute <m>\begin{bmatrix} 1 \amp 4 \\ 2 \amp 5 \\ 3 \amp 6 \end{bmatrix}\begin{bmatrix} 7 \\ 8 \end{bmatrix}</m> in two ways.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Use dot products.</p></statement>
+      <solution><p>
+          The matrix is <m>3 \times 2</m> and the vector is <m>2 \times 1</m>, so it is defined, and the answer is in <m>\R^3</m>:
+          <me>\begin{bmatrix} 1 \cdot 7 + 4 \cdot 8 \\ 2 \cdot 7 + 5 \cdot 8 \\ 3 \cdot 7 + 6 \cdot 8 \end{bmatrix} = \begin{bmatrix} 39 \\ 54 \\ 69 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Write it as a linear combination of the columns.</p></statement>
+      <solution><p>
+          The weights come from the vector:
+          <me>\begin{aligned} 7\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} + 8\begin{bmatrix} 4 \\ 5 \\ 6 \end{bmatrix} \amp = \begin{bmatrix} 7 \\ 14 \\ 21 \end{bmatrix} + \begin{bmatrix} 32 \\ 40 \\ 48 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 39 \\ 54 \\ 69 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-3-equations">
+    <title>Vector Equation and Matrix Equation</title>
+    <statement>
+      <p>
+        Consider the linear system
+        <me>\begin{aligned} 2x_1 - x_2 + x_3 \amp = 0 \\ x_1 + x_2 + x_3 \amp = 1. \end{aligned}</me>
+        Write the corresponding vector equation and matrix equation.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        The vector equation is
+        <me>x_1\begin{bmatrix} 2 \\ 1 \end{bmatrix} + x_2\begin{bmatrix} -1 \\ 1 \end{bmatrix} + x_3\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}.</me>
+        The matrix equation <m>A\vec{x} = \vec{b}</m> is
+        <me>\begin{bmatrix} 2 \amp -1 \amp 1 \\ 1 \amp 1 \amp 1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}.</me>
+      </p>
+    </solution>
+  </exercise>
+</exercises>

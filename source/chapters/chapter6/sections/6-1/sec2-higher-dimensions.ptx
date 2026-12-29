@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-determinant-higher">
+  <title>The Idea of Determinants in Higher Dimensions</title>
+
+  <p>
+    What about bigger matrices? For <m>3 \times 3</m> matrices, we look at how the <em>volume</em> of the unit cube changes. This is still a bit informal, but it gets at the heart of what a determinant means!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-determinant-higher">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="WajvvsEZcXU" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <ul><li><p>For <m>3 \times 3</m> matrices, the determinant measures how signed <em>volume</em> is changed.</p></li><li><p>For <m>n \times n</m> matrices, the determinant measures how signed <m>n</m>-volume is changed.</p></li></ul>
+  </p>
+
+  <p>
+    Hold up, what is <m>n</m>-volume? In <m>\R^3</m>, volume measures the size of a three-dimensional object. In <m>\R^4</m>, we would be measuring the size of a four-dimensional object, and it's not really clear what that means! So here is what we actually do. We use area and volume in <m>\R^2</m> and
+    <m>\R^3</m> to figure out what a determinant should be. Then we generalize the formula to higher dimensions, and this <em>defines</em> <m>n</m>-volume!
+  </p>
+
+  <fact xml:id="fact-det-collapse-n">
+    <title>When Things Collapse (Again)</title>
+    <statement><p>
+        Suppose <m>A</m> is an <m>n \times n</m> matrix. If <m>\operatorname{rank}(A) \lt n</m>, then <m>T</m> collapses vectors, so the dimension is reduced. This means that <m>\det(A) = 0</m>.
+      </p></statement>
+  </fact>
+
+  <example xml:id="ex-det-3x3-inspect">
+    <title>Finding Determinants by Looking at the Unit Cube</title>
+    <introduction>
+      <p>
+        Figure out what each determinant should be. It helps to see what the matrix does to a vector <m>\begin{bmatrix} a \\ b \\ c \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>I_3 = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{bmatrix}</m></p></statement>
+      <solution><p>Nothing changes! The volume of the unit cube is still <m>1</m>, and the orientation is preserved. So <m>\det(I_3) = 1</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 0 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 0 \end{bmatrix}\begin{bmatrix} a \\ b \\ c \end{bmatrix} = \begin{bmatrix} a \\ b \\ 0 \end{bmatrix}</me>
+          This projects everything onto the <m>xy</m>-plane. The cube gets squished down into a square with no height, so the volume is <m>0</m>. The determinant is <alert><m>0</m></alert>.
+        </p>
+        <p>
+          There's an even easier argument. The rank is <m>2</m>, which is less than <m>3</m>, so the determinant has to be <m>0</m>!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 4 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 4 \end{bmatrix}\begin{bmatrix} a \\ b \\ c \end{bmatrix} = \begin{bmatrix} a \\ b \\ 4c \end{bmatrix}</me>
+          The height gets scaled by <m>4</m>, so the volume is <m>1 \cdot 1 \cdot 4 = 4</m>. The determinant is <alert><m>4</m></alert>.
+        </p>
+        <image source="det-cube-4" width="75%">
+      <shortdescription>Before: the unit cube, with volume 1. After: a box that is 1 by 1 by 4, with volume 4.</shortdescription>
+    </image></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 2 \amp 0 \amp 0 \\ 0 \amp 3 \amp 0 \\ 0 \amp 0 \amp 4 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 2 \amp 0 \amp 0 \\ 0 \amp 3 \amp 0 \\ 0 \amp 0 \amp 4 \end{bmatrix}\begin{bmatrix} a \\ b \\ c \end{bmatrix} = \begin{bmatrix} 2a \\ 3b \\ 4c \end{bmatrix}</me>
+          The cube gets scaled in all three directions, so the volume is <m>2 \cdot 3 \cdot 4 = 24</m>. The determinant is <alert><m>24</m></alert>.
+        </p>
+        <image source="det-cube-24" width="75%">
+      <shortdescription>Before: the unit cube, with volume 1. After: a box that is 2 by 3 by 4, with volume 24.</shortdescription>
+    </image></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-determinant-higher">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>For a <m>3 \times 3</m> matrix, the determinant measures how signed volume changes.</p></li>
+        <li><p><m>\det(I_n) = 1</m>, because the identity matrix doesn't change anything.</p></li>
+        <li><p>If the rank is less than <m>n</m>, then the determinant is <m>0</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-determinant-higher" iframe="question-form.html?page=The+Idea+of+Determinants+in+Higher+Dimensions" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

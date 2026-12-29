@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-null-space">
+  <title>Homogeneous Equations and the Null Space</title>
+
+  <p>
+    A homogeneous equation is simply one in the form <m>A\vec{x} = \vec{0}</m>. The solution set is called the <em>null space</em> of <m>A</m>. We can find a basis for the null space by writing the solution set in
+    parametric vector form!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-null-space">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="4NkNWgYUHGA" width="100%" preview="default"/>
+  </figure>
+
+  <p>
+    <alert>Video correction:</alert> At 4:23, the null space is a subspace of <m>\R^n</m>, not <m>\R^m</m>.
+  </p>
+
+  <!-- NOTES -->
+  <definition xml:id="def-homogeneous">
+    <title>Homogeneous Systems</title>
+    <statement><p>A system of linear equations is <term>homogeneous</term> if it can be written in the form <m>A\vec{x} = \vec{0}</m>. A system <m>A\vec{x} = \vec{b}</m> is <term>non-homogeneous</term> if <m>\vec{b} \neq \vec{0}</m>.</p></statement>
+  </definition>
+
+  <fact xml:id="fact-homogeneous-consistent">
+    <title>Homogeneous Systems are Always Consistent</title>
+    <statement><p>
+        <m>A\vec{x} = \vec{0}</m> is <alert>always consistent</alert>, because <m>\vec{x} = \vec{0}</m> is a solution. This is called the <term>trivial solution</term>.
+      </p></statement>
+  </fact>
+
+  <example xml:id="ex-trivial-solution">
+    <title>Checking the Trivial Solution</title>
+    <statement>
+      <p>
+        Take a quick guess. What is any matrix <m>A</m> times the zero vector?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Your guess is correct, it's the zero vector! So <m>A\vec{0} = \vec{0}</m>.
+      </p>
+      <p>
+        But notice that the two zero vectors might have different sizes. If <m>A</m> is <m>m \times n</m>, then the <m>\vec{0}</m> on the left is in <m>\R^n</m>, and the <m>\vec{0}</m> on the right is in <m>\R^m</m>.
+      </p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-homogeneous">
+    <title>Thinking About the Solution Set</title>
+    <introduction>
+      <p>
+        Suppose <m>A = \begin{bmatrix} 1 \amp -2 \amp 1 \amp -1 \\ 2 \amp -3 \amp 4 \amp -3 \\ 3 \amp -5 \amp 5 \amp -4 \\ -1 \amp 1 \amp -3 \amp 2 \end{bmatrix}</m>. On the last page, we solved the homogeneous equation <m>A\vec{x} = \vec{0}</m> and got <me>\vec{x} = x_3\begin{bmatrix} -5 \\ -2 \\ 1 \\ 0 \end{bmatrix} + x_4\begin{bmatrix} 3 \\ 1 \\ 0 \\ 1 \end{bmatrix},</me> where <m>x_3</m> and <m>x_4</m> are any real numbers.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>We just said that the zero vector is always a solution. How do we get <m>\vec{x} = \vec{0}</m>?</p></statement>
+      <solution><p>Set <m>x_3 = 0</m> and <m>x_4 = 0</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Describe the solution set as a span.</p></statement>
+      <solution><p>
+          We can replace <m>x_3</m> and <m>x_4</m> with other letters, like <m>s</m> and <m>t</m>. It's the same exact solution set:
+          <me>\vec{x} = s\begin{bmatrix} -5 \\ -2 \\ 1 \\ 0 \end{bmatrix} + t\begin{bmatrix} 3 \\ 1 \\ 0 \\ 1 \end{bmatrix}</me>
+          These are all of the linear combinations of the two vectors, so the solution set is <m>\operatorname{span}\left\{ \begin{bmatrix} -5 \\ -2 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 3 \\ 1 \\ 0 \\ 1 \end{bmatrix} \right\}</m>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>What is the dimension of this span? Where does it live?</p></statement>
+      <solution><p>There are two vectors, and they are not multiples of each other, so they are linearly independent. The vectors have four components. So it is a <m>2</m>-dimensional subspace of <m>\R^4</m>. That's a plane living in <m>\R^4</m>!</p></solution>
+    </task>
+  </example>
+
+  <definition xml:id="def-null-space">
+    <title>Null Space</title>
+    <statement><p>
+        Suppose <m>A</m> is an <m>m \times n</m> matrix. The solution set to the homogeneous equation <m>A\vec{x} = \vec{0}</m> is a subspace of <m>\R^n</m>. This subspace is called the <term>null space</term> of <m>A</m>, and we write it as
+        <m>\operatorname{Nul}(A)</m>.
+      </p></statement>
+  </definition>
+
+  <p>
+    Why <m>\R^n</m>? The null space is made of <m>\vec{x}</m>'s, and <m>\vec{x}</m> has one component for each <em>column</em> of <m>A</m>.
+  </p>
+
+  <fact xml:id="fact-null-space-basis">
+    <title>A Basis for the Null Space</title>
+    <statement><p>
+        When you solve <m>A\vec{x} = \vec{0}</m> in parametric vector form, the vectors that appear span the null space. Even better, those vectors form a <alert>basis</alert> for the null space!
+      </p></statement>
+  </fact>
+
+  <p>
+    So in our example, a basis for <m>\operatorname{Nul}(A)</m> is <m>\left\{ \begin{bmatrix} -5 \\ -2 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 3 \\ 1 \\ 0 \\ 1 \end{bmatrix} \right\}</m>. It's not completely obvious why these vectors are always linearly independent. We will see why on the next page.
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-null-space">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>A homogeneous equation is in the form <m>A\vec{x} = \vec{0}</m>. It always has the trivial solution, <m>\vec{x} = \vec{0}</m>.</p></li>
+        <li><p>The null space of <m>A</m> is the solution set of <m>A\vec{x} = \vec{0}</m>. It lives in <m>\R^n</m>, where <m>n</m> is the number of columns.</p></li>
+        <li><p>To find a basis for the null space, solve <m>A\vec{x} = \vec{0}</m> in parametric vector form. The vectors that appear are the basis!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-null-space" iframe="question-form.html?page=Homogeneous+Equations+and+the+Null+Space" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

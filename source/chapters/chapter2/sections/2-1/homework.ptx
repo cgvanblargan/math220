@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-2-1">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-2-sketch">
+    <title>Adding and Scaling Vectors</title>
+    <statement>
+      <p>
+        Let <m>\vec{v} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}</m> and <m>\vec{w} = \begin{bmatrix} -1 \\ 1 \end{bmatrix}</m>. Sketch <m>\vec{v}</m>, <m>\vec{w}</m>, <m>\vec{v} + \vec{w}</m>, and <m>\vec{v} - 2\vec{w}</m> in the Euclidean
+        plane. Then compute <m>\vec{v} + \vec{w}</m> and <m>\vec{v} - 2\vec{w}</m> algebraically, and verify that your answers match your sketch.
+      </p>
+    </statement>
+    <answer><p><m>\vec{v} + \vec{w} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m> and <m>\vec{v} - 2\vec{w} = \begin{bmatrix} 4 \\ -1 \end{bmatrix}</m></p></answer>
+  </exercise>
+
+  <exercise xml:id="hw-2-infinitely-many">
+    <title>Every Vector, in Infinitely Many Ways</title>
+    <statement>
+      <p>
+        Show that every vector <m>\begin{bmatrix} x \\ y \end{bmatrix}</m> in <m>\R^2</m> can be written as a linear combination of <m>\begin{bmatrix} 1 \\ 0 \end{bmatrix}</m>, <m>\begin{bmatrix} 0 \\ 1 \end{bmatrix}</m>, and <m>\begin{bmatrix} 1 \\ 2 \end{bmatrix}</m> in infinitely many
+        ways. Start your work by writing and labelling the appropriate <em>vector equation</em> in the form
+        <m>x_1\vec{v}_1 + x_2\vec{v}_2 + x_3\vec{v}_3 = \vec{b}</m>.
+      </p>
+    </statement>
+    <answer><p>The weights are <m>x_1 = x - x_3</m> and <m>x_2 = y - 2x_3</m>, where <m>x_3</m> is free.</p></answer>
+  </exercise>
+</exercises>

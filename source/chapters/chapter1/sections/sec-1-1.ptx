@@ -14,4 +14,7 @@
   <xi:include href="./1-1/sec3-row-operations.ptx"/>
   <xi:include href="./1-1/sec4-exploring.ptx"/>
   <xi:include href="./1-1/sec5-echelon-forms.ptx"/>
+
+  <xi:include href="./1-1/practice.ptx"/>
+  <xi:include href="./1-1/homework.ptx"/>
 </section>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-composition">
+  <title>Composition of Geometric Transformations</title>
+
+  <p>
+    What if we do one transformation, and then another? This is called a composition. We see that the order matters!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-composition">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="oba7zSOguuE" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-rotate-reflect">
+    <title>Rotate First, Then Reflect</title>
+    <introduction>
+      <p>
+        Suppose <m>\vec{v} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>. First rotate the vector counterclockwise by <m>\frac{\pi}{2}</m>, and then reflect the vector over the <m>x</m>-axis.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Rotate</title>
+      <statement><p>Rotate <m>\vec{v}</m> counterclockwise by <m>\frac{\pi}{2}</m>. Call the answer <m>\vec{v}_1</m>.</p></statement>
+      <solution><p>
+          Since <m>\cos\left(\frac{\pi}{2}\right) = 0</m> and <m>\sin\left(\frac{\pi}{2}\right) = 1</m>,
+          <me>\vec{v}_1 = \begin{bmatrix} 0 \amp -1 \\ 1 \amp 0 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} -2 \\ 1 \end{bmatrix}.</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Reflect</title>
+      <statement><p>Now reflect <m>\vec{v}_1</m> over the <m>x</m>-axis. Call the answer <m>\vec{v}_2</m>.</p></statement>
+      <solution><p>
+          <me>\vec{v}_2 = \begin{bmatrix} 1 \amp 0 \\ 0 \amp -1 \end{bmatrix}\begin{bmatrix} -2 \\ 1 \end{bmatrix} = \begin{bmatrix} -2 \\ -1 \end{bmatrix}</me>
+          Make sure to use <m>\vec{v}_1</m> here, not the original <m>\vec{v}</m>!
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-reflect-rotate">
+    <title>Reflect First, Then Rotate</title>
+    <introduction>
+      <p>
+        Now switch the order. Suppose <m>\vec{v} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>. First reflect the vector over the <m>x</m>-axis, and then rotate the vector counterclockwise by <m>\frac{\pi}{2}</m>. Do you think you'll get the same answer?
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Reflect</title>
+      <statement><p>Reflect <m>\vec{v}</m> over the <m>x</m>-axis.</p></statement>
+      <solution><p><me>\vec{v}_1 = \begin{bmatrix} 1 \amp 0 \\ 0 \amp -1 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 1 \\ -2 \end{bmatrix}</me></p></solution>
+    </task>
+    <task>
+      <title>Step 2: Rotate</title>
+      <statement><p>Rotate <m>\vec{v}_1</m> counterclockwise by <m>\frac{\pi}{2}</m>.</p></statement>
+      <solution><p><me>\begin{aligned} \vec{v}_2 \amp = \begin{bmatrix} 0 \amp -1 \\ 1 \amp 0 \end{bmatrix}\begin{bmatrix} 1 \\ -2 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 0 \cdot 1 + (-1)(-2) \\ 1 \cdot 1 + 0(-2) \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 2 \\ 1 \end{bmatrix} \end{aligned}</me></p></solution>
+    </task>
+  </example>
+
+  <p>
+    We did the same two transformations to the same vector, but we got <m>\begin{bmatrix} -2 \\ -1 \end{bmatrix}</m> the first time and <m>\begin{bmatrix} 2 \\ 1 \end{bmatrix}</m> the second time.
+  </p>
+
+  <image source="lt-order-matters" width="85%">
+      <shortdescription>Two graphs of the vector v = (1, 2). On the left, v is rotated to v1 = (-2, 1), and then reflected to v2 = (-2, -1). On the right, v is reflected to v1 = (1, -2), and then rotated to v2 = (2, 1).</shortdescription>
+    </image>
+
+  <warning xml:id="warn-order-matters">
+    <title>Order Matters!</title>
+    <p>
+      When you do one transformation after another, the order matters! Read the problem carefully to see which one comes first.
+    </p>
+  </warning>
+
+  <p>
+    If you want to see these transformations move, 3Blue1Brown has a great video on <url href="https://www.youtube.com/watch?v=kYB8IZa5AuE" visual="youtube.com/watch?v=kYB8IZa5AuE">linear transformations and matrices</url>. It's optional, but it's really worth watching!
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-composition">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>To do two transformations, do the first one, and then use that answer in the second one.</p></li>
+        <li><p>If you switch the order, you usually get a different answer.</p></li>
+        <li><p>The composition of two linear transformations is also linear, so it has its own standard matrix. You can find it by figuring out where <m>\vec{e}_1</m> and <m>\vec{e}_2</m> end up!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-composition" iframe="question-form.html?page=Composition+of+Geometric+Transformations" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

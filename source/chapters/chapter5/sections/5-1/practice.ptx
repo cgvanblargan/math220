@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-5-1">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-5-1-nm">
+    <title>What Can You Conclude?</title>
+    <statement>
+      <p>
+        Suppose <m>Q</m> and <m>S</m> are linear transformations with standard matrices <m>M</m> and <m>N</m>. Suppose the standard matrix for <m>S \circ Q</m> is <m>\begin{bmatrix} 1 \amp 2 \amp 3 \\ 1 \amp 1 \amp 1 \\ 1 \amp 1 \amp 1 \end{bmatrix}</m>. What can you conclude about the products <m>NM</m> and <m>MN</m>?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <m>S \circ Q</m> does <m>Q</m> first, so <m>M</m> goes on the right:
+        <me>NM = \begin{bmatrix} 1 \amp 2 \amp 3 \\ 1 \amp 1 \amp 1 \\ 1 \amp 1 \amp 1 \end{bmatrix}</me>
+        We can't tell what <m>MN</m> is! That would be the standard matrix for <m>Q \circ S</m>, and we don't know anything about it. Order matters!
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="prac-5-1-project-rotate">
+    <title>Finding a Composition with a Product</title>
+    <introduction>
+      <p>
+        Let <m>T_A: \R^2 \to \R^2</m> rotate vectors counterclockwise by <m>\pi</m>, and let <m>T_B: \R^2 \to \R^2</m> project vectors onto the <m>x</m>-axis.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>How does <m>T_A \circ T_B</m> act on vectors geometrically?</p></statement>
+      <solution><p>It <em>first</em> projects vectors onto the <m>x</m>-axis, and <em>then</em> rotates them counterclockwise by <m>\pi</m>. Remember, the one on the right goes first!</p></solution>
+    </task>
+    <task>
+      <statement><p>Find the standard matrix for <m>T_A \circ T_B</m> by computing the appropriate matrix product.</p></statement>
+      <solution><p>
+          We have <m>A = \begin{bmatrix} -1 \amp 0 \\ 0 \amp -1 \end{bmatrix}</m> and <m>B = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 0 \end{bmatrix}</m>, so
+          <me>AB = \begin{bmatrix} -1 \amp 0 \\ 0 \amp -1 \end{bmatrix}\begin{bmatrix} 1 \amp 0 \\ 0 \amp 0 \end{bmatrix} = \begin{bmatrix} -1 \amp 0 \\ 0 \amp 0 \end{bmatrix}.</me>
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-5-1-sizes">
+    <title>What Sizes Work?</title>
+    <introduction>
+      <p>
+        Suppose <m>A</m> is <m>4 \times 6</m>, and <m>AB</m> is <m>4 \times 2</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>What size is <m>B</m>?</p></statement>
+      <solution><p><m>(4 \times \boxed{6})(\boxed{6} \times 2)</m> gives <m>4 \times 2</m>, so <m>B</m> is <m>6 \times 2</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Is <m>BA</m> defined?</p></statement>
+      <solution><p>No. The sizes would be <m>(6 \times 2)(4 \times 6)</m>, and <m>2 \neq 4</m>.</p></solution>
+    </task>
+  </exercise>
+
+</exercises>

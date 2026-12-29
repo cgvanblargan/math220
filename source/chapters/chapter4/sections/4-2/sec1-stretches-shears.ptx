@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-stretches-shears">
+  <title>Geometric Transformations: Stretches and Shears</title>
+
+  <p>
+    Now we get to be visual! We look at linear transformations from <m>\R^2</m> to <m>\R^2</m>. The trick is to watch what happens to the <em>unit square</em>, which is the square with sides <m>\vec{e}_1</m> and <m>\vec{e}_2</m>.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-stretches-shears">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="Rwurv4mdKrs" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-horizontal-stretch">
+    <title>A Horizontal Stretch</title>
+    <introduction>
+      <p>
+        Consider the transformation <m>T(\vec{x}) = A\vec{x}</m> where <m>A = \begin{bmatrix} 2 \amp 0 \\ 0 \amp 1 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Where do <m>\vec{e}_1</m> and <m>\vec{e}_2</m> go?</p></statement>
+      <solution><p>
+          These are just the columns of <m>A</m>! So <m>T(\vec{e}_1) = \begin{bmatrix} 2 \\ 0 \end{bmatrix}</m> and <m>T(\vec{e}_2) = \begin{bmatrix} 0 \\ 1 \end{bmatrix}</m>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>What happens to the unit square?</p></statement>
+      <solution><p>
+          <m>\vec{e}_1</m> gets twice as long, and <m>\vec{e}_2</m> stays the same. So the unit square is stretched horizontally by <m>2</m>.
+        </p>
+        <image source="lt-stretch" width="85%">
+      <shortdescription>Before: the unit square with sides e1 = (1, 0) and e2 = (0, 1). After: a rectangle with sides T(e1) = (2, 0) and T(e2) = (0, 1).</shortdescription>
+    </image></solution>
+    </task>
+    <task>
+      <statement><p>What does <m>T</m> do to any vector <m>\begin{bmatrix} a \\ b \end{bmatrix}</m>?</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 2 \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} 2a \\ b \end{bmatrix}</me>
+          The <m>x</m>-component gets scaled by <m>2</m>, and the <m>y</m>-component stays the same.
+        </p></solution>
+    </task>
+  </example>
+
+  <fact xml:id="fact-stretches">
+    <title>Stretches and Shrinks</title>
+    <statement><p>
+        Let <m>k \gt 0</m>.
+        <ul><li><p><m>\begin{bmatrix} k \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} ka \\ b \end{bmatrix}</m> is a <term>horizontal stretch</term> if <m>k \gt 1</m>, and a <term>horizontal shrink</term> if <m>0 \lt k \lt 1</m>.</p></li><li><p><m>\begin{bmatrix} 1 \amp 0 \\ 0 \amp k \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} a \\ kb \end{bmatrix}</m> is a <term>vertical stretch</term> if <m>k \gt 1</m>, and a <term>vertical shrink</term> if <m>0 \lt k \lt 1</m>.</p></li></ul>
+      </p></statement>
+  </fact>
+
+  <p>
+    You might also see these called expansions and contractions.
+  </p>
+
+  <example xml:id="ex-horizontal-shear">
+    <title>A Horizontal Shear</title>
+    <introduction>
+      <p>
+        Consider the transformation <m>T(\vec{x}) = A\vec{x}</m> where <m>A = \begin{bmatrix} 1 \amp 2 \\ 0 \amp 1 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Where do <m>\vec{e}_1</m> and <m>\vec{e}_2</m> go?</p></statement>
+      <solution><p>Look at the columns: <m>T(\vec{e}_1) = \begin{bmatrix} 1 \\ 0 \end{bmatrix}</m> stays the same, but <m>T(\vec{e}_2) = \begin{bmatrix} 2 \\ 1 \end{bmatrix}</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>What happens to the unit square?</p></statement>
+      <solution><p>
+          The bottom stays where it is, and the top slides over to the right. The square becomes a parallelogram!
+        </p>
+        <image source="lt-shear-horizontal" width="88%">
+      <shortdescription>Before: the unit square with sides e1 = (1, 0) and e2 = (0, 1). After: a parallelogram with sides T(e1) = (1, 0) and T(e2) = (2, 1).</shortdescription>
+    </image></solution>
+    </task>
+    <task>
+      <statement><p>How do we know that the other two sides line up to make a parallelogram?</p></statement>
+      <solution><p>
+          Linear transformations keep parallel lines parallel! A line looks like <m>\vec{w} + t\vec{v}</m>, and
+          <me>T(\vec{w} + t\vec{v}) = T(\vec{w}) + tT(\vec{v}).</me>
+          So the line in the direction of <m>\vec{v}</m> becomes a line in the direction of <m>T(\vec{v})</m>, no matter what <m>\vec{w}</m> is.
+        </p></solution>
+    </task>
+  </example>
+
+  <fact xml:id="fact-shears">
+    <title>Shears</title>
+    <statement><p>
+        <ul><li><p><m>\begin{bmatrix} 1 \amp k \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} a+kb \\ b \end{bmatrix}</m> is a <term>horizontal shear</term>. The vector <m>\vec{e}_1</m> stays the same.</p></li><li><p><m>\begin{bmatrix} 1 \amp 0 \\ k \amp 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} a \\ ka+b \end{bmatrix}</m> is a <term>vertical shear</term>. The vector <m>\vec{e}_2</m> stays the same.</p></li></ul>
+      </p></statement>
+  </fact>
+
+  <p>
+    Here is the vertical shear with <m>A = \begin{bmatrix} 1 \amp 0 \\ 2 \amp 1 \end{bmatrix}</m>. This time, <m>\vec{e}_2</m> stays the same, and <m>\vec{e}_1</m> goes to <m>\begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>.
+  </p>
+
+  <image source="lt-shear-vertical" width="62%">
+      <shortdescription>Before: the unit square with sides e1 = (1, 0) and e2 = (0, 1). After: a parallelogram with sides T(e1) = (1, 2) and T(e2) = (0, 1).</shortdescription>
+    </image>
+
+  <p>
+    <alert>Try it!</alert> Pick a transformation and move the slider. The dashed square is the original unit square. Watch how the columns of <m>A</m> match where <m>\vec{e}_1</m> and <m>\vec{e}_2</m> end up! What happens to a shear when <m>k</m> is negative? (The reflections, projections, and rotations
+    are on the next page.)
+  </p>
+
+  <interactive xml:id="interactive-unit-square" iframe="interactive-unit-square.html" width="100%" aspect="3:4">
+    <shortdescription>Graph of the unit square and its image. Controls pick a transformation and change its size or angle. The matrix, the images of e1 and e2, and a sentence describing the change are shown below the graph.</shortdescription>
+  </interactive>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-stretches-shears">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>The columns of <m>A</m> tell you where <m>\vec{e}_1</m> and <m>\vec{e}_2</m> go, and that tells you what happens to the unit square.</p></li>
+        <li><p>A stretch or shrink scales one component.</p></li>
+        <li><p>A shear slants the square, and keeps one of the sides in place.</p></li>
+        <li><p>Linear transformations keep parallel lines parallel.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-stretches-shears" iframe="question-form.html?page=Geometric+Transformations:+Stretches+and+Shears" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

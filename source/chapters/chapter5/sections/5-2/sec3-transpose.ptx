@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-transpose">
+  <title>The Transpose of a Matrix</title>
+
+  <p>
+    To compute the transpose of a matrix, we simply swap the roles of the rows and columns!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-transpose">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="z-CZAJs-Hqo" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <definition xml:id="def-transpose">
+    <title>The Transpose</title>
+    <statement><p>
+        The <term>transpose</term> of an <m>m \times n</m> matrix <m>A</m> is the <m>n \times m</m> matrix <m>A^T</m> where <m>(A^T)_{ij} = A_{ji}</m>. In other words, the rows of <m>A</m> are the columns of <m>A^T</m>, and vice versa.
+      </p></statement>
+  </definition>
+
+  <example xml:id="ex-transpose">
+    <title>Finding a Transpose</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} -1 \amp 5 \\ 0 \amp 7 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find <m>A^T</m>.</p></statement>
+      <solution><p>
+          Turn the rows into columns. The first row, <m>(-1, 5)</m>, becomes the first column. The second row, <m>(0, 7)</m>, becomes the second column.
+          <me>A^T = \begin{bmatrix} -1 \amp 0 \\ 5 \amp 7 \end{bmatrix}</me>
+          You could also turn the columns into rows. You get the same thing!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Find <m>(A^T)^T</m>. What do you notice?</p></statement>
+      <solution><p>
+          <me>(A^T)^T = \begin{bmatrix} -1 \amp 5 \\ 0 \amp 7 \end{bmatrix} = A</me>
+          We swapped everything back, so we get the original matrix!
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-more-transposes">
+    <title>More Transposes</title>
+    <introduction>
+      <p>
+        These should be pretty quick! Before you find each transpose, figure out what size it should be.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>B = \begin{bmatrix} -5 \amp 2 \\ 1 \amp -3 \\ 6 \amp 4 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          <m>B</m> is <m>3 \times 2</m>, so <m>B^T</m> is <m>2 \times 3</m>.
+          <me>B^T = \begin{bmatrix} -5 \amp 1 \amp 6 \\ 2 \amp -3 \amp 4 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>C = \begin{bmatrix} 1 \amp 1 \amp 1 \amp 1 \\ -5 \amp 3 \amp 2 \amp 7 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          <m>C</m> is <m>2 \times 4</m>, so <m>C^T</m> is <m>4 \times 2</m>.
+          <me>C^T = \begin{bmatrix} 1 \amp -5 \\ 1 \amp 3 \\ 1 \amp 2 \\ 1 \amp 7 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>D = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 2 \amp 0 \\ 0 \amp 0 \amp 3 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          <me>D^T = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 2 \amp 0 \\ 0 \amp 0 \amp 3 \end{bmatrix}</me>
+          It's the same matrix! When <m>D^T = D</m>, the matrix is called <term>symmetric</term>.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    Now try to guess the properties of the transpose before you look at the box. The last one is the hardest to guess!
+  </p>
+
+  <fact xml:id="fact-transpose-properties">
+    <title>Properties of the Transpose</title>
+    <statement><p><ol><li><p><m>(A^T)^T = A</m></p></li><li><p><m>(A^{-1})^T = (A^T)^{-1}</m></p></li><li><p><m>(A + B)^T = A^T + B^T</m></p></li><li><p><m>(rA)^T = r(A^T)</m> for any scalar <m>r</m></p></li><li><p><m>(AB)^T = B^TA^T</m>. The order reverses!</p></li></ol></p></statement>
+  </fact>
+
+  <p>
+    The last one should look familiar. It works just like the inverse of a product, <m>(AB)^{-1} = B^{-1}A^{-1}</m>!
+  </p>
+
+  <example xml:id="ex-simplify-transpose">
+    <title>Simplifying an Expression</title>
+    <statement>
+      <p>
+        Simplify the expression <m>(A^TB)^T</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Reverse the order, and take the transpose of each one:
+        <me>\begin{aligned} (A^TB)^T \amp = B^T(A^T)^T \\[6pt] \amp = B^TA \end{aligned}</me>
+        There's no good way to simplify this any further.
+      </p>
+    </solution>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-transpose">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>The transpose turns rows into columns, and columns into rows.</p></li>
+        <li><p><m>(AB)^T = B^TA^T</m>. The order reverses, just like with inverses!</p></li>
+        <li><p>A matrix is symmetric if it is equal to its transpose.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-transpose" iframe="question-form.html?page=The+Transpose+of+a+Matrix" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

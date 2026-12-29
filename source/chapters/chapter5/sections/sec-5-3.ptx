@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-5-3" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Invertible Matrices</title>
+
+  <introduction>
+    <p>
+      Which matrices have an inverse? We find lots of ways to tell, and we put them all together in one big theorem!
+    </p>
+  </introduction>
+
+  <xi:include href="./5-3/sec1-row-space.ptx"/>
+  <xi:include href="./5-3/sec2-invertible-singular.ptx"/>
+  <xi:include href="./5-3/sec3-inverse-2x2.ptx"/>
+  <xi:include href="./5-3/sec4-solving-with-inverse.ptx"/>
+  <xi:include href="./5-3/sec5-invertible-matrix-theorem.ptx"/>
+  <xi:include href="./5-3/practice.ptx"/>
+  <xi:include href="./5-3/homework.ptx"/>
+</section>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-multiplication-any-size">
+  <title>Matrix Multiplication for Any Size Matrix</title>
+
+  <p>
+    We see how to multiply matrices of other sizes. It's very similar to the <m>2 \times 2</m> case, and it corresponds to composition of linear transformations in the same way. We just have to be careful that the sizes line up!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-multiplication-any-size">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="5EZU8DUu0L8" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <definition xml:id="def-matrix-product">
+    <title>Matrix Multiplication</title>
+    <statement><p>
+        Suppose <m>B</m> is an <m>m \times p</m> matrix and <m>A</m> is a <m>p \times n</m> matrix. Then the <term>product</term> <m>BA</m> is the <m>m \times n</m> matrix
+        <me>BA = \begin{bmatrix} B\vec{a}_1 \amp \cdots \amp B\vec{a}_n \end{bmatrix},</me>
+        where <m>\vec{a}_1, \ldots, \vec{a}_n</m> are the columns of <m>A</m>. The component in row <m>i</m> and column <m>j</m> is
+        <me>(BA)_{ij} = (\text{row } i \text{ of } B) \cdot (\text{column } j \text{ of } A).</me>
+      </p></statement>
+  </definition>
+
+  <p>
+    Just like before, <m>(BA)\vec{x} = B(A\vec{x})</m>. So <m>BA</m> is the standard matrix of <m>T_B \circ T_A</m>.
+  </p>
+
+  <fact xml:id="fact-product-size">
+    <title>Checking the Sizes</title>
+    <statement><p>
+        Put the sizes next to each other, and smoosh them together:
+        <me>(m \times \boxed{p})(\boxed{p} \times n) \;\text{ gives }\; m \times n</me>
+        The numbers in the middle have to be the same, or the product is <alert>not defined</alert>. The numbers on the outside give you the size of the product. The rows come from the first matrix, and the columns come from the second!
+      </p></statement>
+  </fact>
+
+  <example xml:id="ex-product-sizes">
+    <title>Practice, Practice, Practice!</title>
+    <introduction>
+      <p>
+        Compute each product, if it is defined. Figure out the size of the answer first!
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp 2 \amp 5 \\ 2 \amp 4 \amp 6 \end{bmatrix}\begin{bmatrix} 1 \amp 1 \\ 0 \amp -1 \\ 2 \amp 3 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          The sizes are <m>(2 \times 3)(3 \times 2)</m>. The <m>3</m>'s match, so the product is <m>2 \times 2</m>.
+          <me>\begin{aligned} \amp \begin{bmatrix} (1, 2, 5) \cdot (1, 0, 2) \amp (1, 2, 5) \cdot (1, -1, 3) \\ (2, 4, 6) \cdot (1, 0, 2) \amp (2, 4, 6) \cdot (1, -1, 3) \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 1 + 0 + 10 \amp 1 - 2 + 15 \\ 2 + 0 + 12 \amp 2 - 4 + 18 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 11 \amp 14 \\ 14 \amp 16 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 2 \amp 4 \\ 1 \amp -5 \end{bmatrix}\begin{bmatrix} 1 \amp 2 \amp 3 \\ 2 \amp 4 \amp 6 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          The sizes are <m>(2 \times 2)(2 \times 3)</m>. The <m>2</m>'s in the middle match, so the product is <m>2 \times 3</m>.
+          <me>\begin{aligned} \amp \begin{bmatrix} 2 + 8 \amp 4 + 16 \amp 6 + 24 \\ 1 - 10 \amp 2 - 20 \amp 3 - 30 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 10 \amp 20 \amp 30 \\ -9 \amp -18 \amp -27 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp 2 \amp 3 \\ 2 \amp 4 \amp 6 \end{bmatrix}\begin{bmatrix} 2 \amp 4 \\ 1 \amp -5 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          These are the same matrices as the last one, but in the other order! Try to start it. We need the first row dotted with the first column, which is <m>(1, 2, 3) \cdot (2, 1)</m>. But we can't take that dot product, because the vectors have different numbers of components!
+        </p>
+        <p>
+          The sizes tell us the same thing. We have <m>(2 \times 3)(2 \times 2)</m>, and the numbers in the middle don't match. So the product is <alert>not defined</alert>.
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-multiplication-any-size">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>To multiply <m>BA</m>, the number of columns of <m>B</m> has to equal the number of rows of <m>A</m>.</p></li>
+        <li><p>An <m>m \times p</m> matrix times a <m>p \times n</m> matrix is an <m>m \times n</m> matrix.</p></li>
+        <li><p>Always check the sizes first!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-multiplication-any-size" iframe="question-form.html?page=Matrix+Multiplication+for+Any+Size+Matrix" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

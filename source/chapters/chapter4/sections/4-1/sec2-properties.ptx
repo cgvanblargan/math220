@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-linear-properties">
+  <title>Properties of Linear Transformations</title>
+
+  <p>
+    Linear transformations are really well-behaved! If you know what a linear transformation does to just a few vectors, then you can figure out what it does to any linear combination of them.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-linear-properties">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="ywEL2JAXbb4" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    Put the two properties together, and you get
+    <me>T(a\vec{u} + b\vec{v}) = aT(\vec{u}) + bT(\vec{v}).</me>
+    So <alert>linear transformations preserve linear combinations</alert>! Here is how we use it.
+  </p>
+
+  <example xml:id="ex-linear-two-vectors">
+    <title>Finding an Output from Two Others</title>
+    <introduction>
+      <p>
+        Suppose <m>T</m> is a linear transformation such that
+        <me>\begin{aligned} T\left(\begin{bmatrix} -2 \\ 4 \end{bmatrix}\right) \amp = \begin{bmatrix} 2 \\ 2 \end{bmatrix} \quad \text{and} \\[6pt] T\left(\begin{bmatrix} 3 \\ 9 \end{bmatrix}\right) \amp = \begin{bmatrix} 6 \\ -3 \end{bmatrix}. \end{aligned}</me>
+        Find <m>T\left(\begin{bmatrix} 1 \\ 8 \end{bmatrix}\right)</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Write it as a linear combination</title>
+      <statement><p>Write <m>\begin{bmatrix} 1 \\ 8 \end{bmatrix}</m> as a linear combination of <m>\begin{bmatrix} -2 \\ 4 \end{bmatrix}</m> and <m>\begin{bmatrix} 3 \\ 9 \end{bmatrix}</m>.</p></statement>
+      <solution><p>
+          We need weights <m>a</m> and <m>b</m> so that <m>a\begin{bmatrix} -2 \\ 4 \end{bmatrix} + b\begin{bmatrix} 3 \\ 9 \end{bmatrix} = \begin{bmatrix} 1 \\ 8 \end{bmatrix}</m>. That's a linear system, so use an augmented matrix:
+          <me>\left[\begin{array}{rr|r} -2 \amp 3 \amp 1 \\ 4 \amp 9 \amp 8 \end{array}\right]</me>
+          Using <m>\Ro{2} \to \Ro{2} + 2\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rr|r} -2 \amp 3 \amp 1 \\ 0 \amp 15 \amp 10 \end{array}\right]</me>
+          Using <m>\tfrac{1}{15}\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rr|r} -2 \amp 3 \amp 1 \\ 0 \amp 1 \amp \frac{2}{3} \end{array}\right]</me>
+          Using <m>\Ro{1} \to \Ro{1} - 3\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rr|r} -2 \amp 0 \amp -1 \\ 0 \amp 1 \amp \frac{2}{3} \end{array}\right]</me>
+          Using <m>-\tfrac{1}{2}\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rr|r} \boxed{1} \amp 0 \amp \frac{1}{2} \\ 0 \amp \boxed{1} \amp \frac{2}{3} \end{array}\right]</me>
+          So <m>a = \frac{1}{2}</m> and <m>b = \frac{2}{3}</m>:
+          <me>\begin{bmatrix} 1 \\ 8 \end{bmatrix} = \tfrac{1}{2}\begin{bmatrix} -2 \\ 4 \end{bmatrix} + \tfrac{2}{3}\begin{bmatrix} 3 \\ 9 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Use linearity</title>
+      <statement><p>Apply <m>T</m> to both sides, and use that <m>T</m> is linear.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \amp T\left(\begin{bmatrix} 1 \\ 8 \end{bmatrix}\right) \\[6pt] \amp = T\left(\tfrac{1}{2}\begin{bmatrix} -2 \\ 4 \end{bmatrix} + \tfrac{2}{3}\begin{bmatrix} 3 \\ 9 \end{bmatrix}\right) \\[6pt] \amp = \tfrac{1}{2}T\left(\begin{bmatrix} -2 \\ 4 \end{bmatrix}\right) + \tfrac{2}{3}T\left(\begin{bmatrix} 3 \\ 9 \end{bmatrix}\right) \end{aligned}</me>
+          We couldn't do this step if we didn't know that <m>T</m> was linear!
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Plug in the outputs</title>
+      <statement><p>Plug in what we know, and simplify.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} T\left(\begin{bmatrix} 1 \\ 8 \end{bmatrix}\right) \amp = \tfrac{1}{2}\begin{bmatrix} 2 \\ 2 \end{bmatrix} + \tfrac{2}{3}\begin{bmatrix} 6 \\ -3 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 1 \\ 1 \end{bmatrix} + \begin{bmatrix} 4 \\ -2 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 5 \\ -1 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    Those same three steps always work. But it's even easier when we know what <m>T</m> does to <m>\vec{e}_1, \vec{e}_2, \vec{e}_3</m>, because then the first step is really quick!
+  </p>
+
+  <example xml:id="ex-linear-standard-basis">
+    <title>Using the Standard Basis Vectors</title>
+    <introduction>
+      <p>
+        Suppose <m>T: \R^3 \to \R^2</m> is a linear transformation such that
+        <me>\begin{aligned} T(\vec{e}_1) \amp = \begin{bmatrix} 2 \\ 5 \end{bmatrix}, \\ T(\vec{e}_2) \amp = \begin{bmatrix} -1 \\ -6 \end{bmatrix}, \\ T(\vec{e}_3) \amp = \begin{bmatrix} 1 \\ -3 \end{bmatrix} \end{aligned},</me>
+        where <m>\vec{e}_1 = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}</m>, <m>\vec{e}_2 = \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}</m>, and <m>\vec{e}_3 = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}</m>. Find <m>T\left(\begin{bmatrix} 2 \\ -3 \\ 1 \end{bmatrix}\right)</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Write it as a linear combination</title>
+      <statement><p>Write <m>\begin{bmatrix} 2 \\ -3 \\ 1 \end{bmatrix}</m> as a linear combination of <m>\vec{e}_1, \vec{e}_2, \vec{e}_3</m>.</p></statement>
+      <solution><p>No row reduction needed! The weights are just the components: <m>\begin{bmatrix} 2 \\ -3 \\ 1 \end{bmatrix} = 2\vec{e}_1 - 3\vec{e}_2 + 1\vec{e}_3</m>.</p></solution>
+    </task>
+    <task>
+      <title>Step 2: Use linearity</title>
+      <statement><p>Use linearity.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \amp T(2\vec{e}_1 - 3\vec{e}_2 + \vec{e}_3) \\ \amp = 2T(\vec{e}_1) - 3T(\vec{e}_2) + T(\vec{e}_3) \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Plug in the outputs</title>
+      <statement><p>Plug in what we know.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \amp 2\begin{bmatrix} 2 \\ 5 \end{bmatrix} - 3\begin{bmatrix} -1 \\ -6 \end{bmatrix} + \begin{bmatrix} 1 \\ -3 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 4 \\ 10 \end{bmatrix} + \begin{bmatrix} 3 \\ 18 \end{bmatrix} + \begin{bmatrix} 1 \\ -3 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 8 \\ 25 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    There was nothing special about <m>\begin{bmatrix} 2 \\ -3 \\ 1 \end{bmatrix}</m>. On the next page, we do this same thing with <em>any</em> vector, and we get a formula for <m>T</m>!
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-linear-properties">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Linear transformations preserve linear combinations.</p></li>
+        <li><p>To find an output: write the input as a linear combination of vectors you know, use linearity, and plug in the outputs.</p></li>
+        <li><p>If you know <m>T(\vec{e}_1), T(\vec{e}_2), \ldots, T(\vec{e}_n)</m>, then you know everything about <m>T</m>!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-linear-properties" iframe="question-form.html?page=Properties+of+Linear+Transformations" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

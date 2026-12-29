@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-determinant-row-reduction">
+  <title>Computing the Determinant Using Row Reduction</title>
+
+  <p>
+    Now we have the tools to compute the determinant of <em>any</em> <m>n \times n</m> matrix! We use row operations, and we keep track of how each one changes the determinant.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-determinant-row-reduction">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="28hW12umFYE" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video correction:</alert> At 5:21, the first row should be <m>1, 2, -3</m>. That makes the third row <m>0, 5, -1</m> at 5:28. The final answer, <m>30</m>, is still correct!
+  </p>
+
+  <p>
+    Here's what we know so far. If <m>A</m> is singular, then <m>\det(A) = 0</m>. If <m>A</m> is invertible, then we can reduce it to <m>I_n</m>, and we know that <m>\det(I_n) = 1</m>. So we just have to keep track of what happens along the way! (We will improve this method in a minute.)
+  </p>
+
+  <example xml:id="ex-det-to-identity">
+    <title>Reducing All the Way to the Identity</title>
+    <introduction>
+      <p>
+        Compute <m>\begin{vmatrix} 1 \amp 2 \amp 9 \\ 0 \amp 2 \amp 6 \\ 0 \amp 0 \amp 3 \end{vmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Row replacements</title>
+      <statement><p>Use row replacements to get zeros above the pivots.</p></statement>
+      <solution><p>
+          Use <m>\Ro{1} \to \Ro{1} - 3\Ro{3}</m> and <m>\Ro{2} \to \Ro{2} - 2\Ro{3}</m>. Then use <m>\Ro{1} \to \Ro{1} - \Ro{2}</m>. Row replacement doesn't change the determinant, so
+          <me>\begin{aligned} \begin{vmatrix} 1 \amp 2 \amp 9 \\ 0 \amp 2 \amp 6 \\ 0 \amp 0 \amp 3 \end{vmatrix} \amp = \begin{vmatrix} 1 \amp 2 \amp 0 \\ 0 \amp 2 \amp 0 \\ 0 \amp 0 \amp 3 \end{vmatrix} \\[6pt] \amp = \begin{vmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 2 \amp 0 \\ 0 \amp 0 \amp 3 \end{vmatrix}. \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Row scaling</title>
+      <statement><p>Factor a number out of each row to get to the identity matrix.</p></statement>
+      <solution><p>
+          When you scale a row, the constant <q>factors out</q> in front:
+          <me>\begin{aligned} \begin{vmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 2 \amp 0 \\ 0 \amp 0 \amp 3 \end{vmatrix} \amp = 3\begin{vmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 2 \amp 0 \\ 0 \amp 0 \amp 1 \end{vmatrix} \\[6pt] \amp = 2 \cdot 3\begin{vmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 1 \end{vmatrix} \\[6pt] \amp = 2 \cdot 3 \cdot 1 = 6 \end{aligned}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    Look at the original matrix. It was already in echelon form, and the answer is just <m>1 \cdot 2 \cdot 3</m>, the product of the numbers on the diagonal! The other numbers didn't matter, because we got rid of them with row replacements.
+  </p>
+
+  <theorem xml:id="thm-det-echelon">
+    <title>The Determinant of a Matrix in Echelon Form</title>
+    <statement><p>
+        If a square matrix <m>U</m> is in echelon form, then <m>\det(U)</m> is the <alert>product of the entries along the diagonal</alert>.
+      </p></statement>
+  </theorem>
+
+  <example xml:id="ex-det-echelon-zero">
+    <title>Does It Work for Singular Matrices Too?</title>
+    <statement>
+      <p>
+        Compute <m>\begin{vmatrix} 1 \amp 2 \amp 9 \\ 0 \amp 0 \amp 6 \\ 0 \amp 0 \amp 3 \end{vmatrix}</m> by multiplying along the diagonal. Does this match what you already know?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <me>1 \cdot 0 \cdot 3 = 0</me>
+        It works! The first two columns are multiples of each other, so we already knew that the matrix is singular and the determinant is <m>0</m>.
+      </p>
+    </solution>
+  </example>
+
+  <algorithm xml:id="alg-det-row-reduction">
+    <title>Computing a Determinant with Row Reduction</title>
+    <statement><p><ol><li><p>Use row operations to get the matrix into echelon form. You do <em>not</em> have to go all the way to reduced echelon form!</p></li><li><p>Keep track of how each row operation changes the determinant:<ul><li><p>Scaling: the constant factors out in front.</p></li><li><p>Swap: put a negative sign in front.</p></li><li><p>Replacement: nothing changes.</p></li></ul></p></li><li><p>Multiply along the diagonal, and don't forget the numbers in front!</p></li></ol></p></statement>
+  </algorithm>
+
+  <example xml:id="ex-det-row-reduction">
+    <title>Using the Improved Method</title>
+    <introduction>
+      <p>
+        Compute <m>\begin{vmatrix} 3 \amp 6 \amp -9 \\ 0 \amp 0 \amp -2 \\ -2 \amp 1 \amp 5 \end{vmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Scale</title>
+      <statement><p>Factor a <m>3</m> out of the first row.</p></statement>
+      <solution><p><me>\begin{vmatrix} 3 \amp 6 \amp -9 \\ 0 \amp 0 \amp -2 \\ -2 \amp 1 \amp 5 \end{vmatrix} = 3\begin{vmatrix} 1 \amp 2 \amp -3 \\ 0 \amp 0 \amp -2 \\ -2 \amp 1 \amp 5 \end{vmatrix}</me></p></solution>
+    </task>
+    <task>
+      <title>Step 2: Replace</title>
+      <statement><p>Use <m>\Ro{3} \to \Ro{3} + 2\Ro{1}</m>.</p></statement>
+      <solution><p><me>3\begin{vmatrix} 1 \amp 2 \amp -3 \\ 0 \amp 0 \amp -2 \\ -2 \amp 1 \amp 5 \end{vmatrix} = 3\begin{vmatrix} 1 \amp 2 \amp -3 \\ 0 \amp 0 \amp -2 \\ 0 \amp 5 \amp -1 \end{vmatrix}</me>Row replacement does not change the determinant.</p></solution>
+    </task>
+    <task>
+      <title>Step 3: Swap</title>
+      <statement><p>Use <m>\Ro{2} \leftrightarrow \Ro{3}</m>.</p></statement>
+      <solution><p><me>3\begin{vmatrix} 1 \amp 2 \amp -3 \\ 0 \amp 0 \amp -2 \\ 0 \amp 5 \amp -1 \end{vmatrix} = -3\begin{vmatrix} 1 \amp 2 \amp -3 \\ 0 \amp 5 \amp -1 \\ 0 \amp 0 \amp -2 \end{vmatrix}</me>The swap changes the sign!</p></solution>
+    </task>
+    <task>
+      <title>Step 4: Finish</title>
+      <statement><p>Now it's in echelon form. Multiply along the diagonal.</p></statement>
+      <solution><p><me>-3 \cdot (1 \cdot 5 \cdot (-2)) = -3 \cdot (-10) = 30</me></p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-determinant-row-reduction">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>If a square matrix is in echelon form, multiply along the diagonal.</p></li>
+        <li><p>To find any determinant, get the matrix into echelon form, and keep track of your row operations.</p></li>
+        <li><p>Row replacements are free! Swaps give you a negative sign, and scaling gives you a number in front.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-determinant-row-reduction" iframe="question-form.html?page=Computing+the+Determinant+Using+Row+Reduction" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

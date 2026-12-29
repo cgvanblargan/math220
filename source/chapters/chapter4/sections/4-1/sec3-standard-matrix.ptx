@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-standard-matrix">
+  <title>The Standard Matrix of a Linear Transformation</title>
+
+  <p>
+    Every linear transformation can be written as a matrix times a vector! The matrix is called the standard matrix, and its columns are the images of <m>\vec{e}_1, \vec{e}_2, \ldots, \vec{e}_n</m>.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-standard-matrix">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="hVE-CcVPPRM" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video correction:</alert> At 6:47, the answer should be <m>(-2, -1, 0)</m>, not <m>(-2, 1, 0)</m>.
+  </p>
+
+  <example xml:id="ex-general-formula">
+    <title>A Formula for the Last Example</title>
+    <introduction>
+      <p>
+        On the last page, we had a linear transformation <m>T: \R^3 \to \R^2</m> with
+        <me>\begin{aligned} T(\vec{e}_1) \amp = \begin{bmatrix} 2 \\ 5 \end{bmatrix}, \\ T(\vec{e}_2) \amp = \begin{bmatrix} -1 \\ -6 \end{bmatrix}, \\ T(\vec{e}_3) \amp = \begin{bmatrix} 1 \\ -3 \end{bmatrix} \end{aligned}.</me>
+        Find a formula for <m>T\left(\begin{bmatrix} x \\ y \\ z \end{bmatrix}\right)</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Find the formula</title>
+      <statement><p>Do the same three steps as before, but with letters.</p></statement>
+      <solution><p>
+          The weights are the components, so <m>\begin{bmatrix} x \\ y \\ z \end{bmatrix} = x\vec{e}_1 + y\vec{e}_2 + z\vec{e}_3</m>. Then
+          <me>\begin{aligned} T\left(\begin{bmatrix} x \\ y \\ z \end{bmatrix}\right) \amp = xT(\vec{e}_1) + yT(\vec{e}_2) + zT(\vec{e}_3) \\[6pt] \amp = x\begin{bmatrix} 2 \\ 5 \end{bmatrix} + y\begin{bmatrix} -1 \\ -6 \end{bmatrix} + z\begin{bmatrix} 1 \\ -3 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 2x - y + z \\ 5x - 6y - 3z \end{bmatrix}. \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2: Write it with a matrix</title>
+      <statement><p>The middle line is a linear combination of vectors. Write it as a matrix times a vector.</p></statement>
+      <solution><p>
+          The vectors go in the columns, and the weights go in the vector:
+          <me>T\left(\begin{bmatrix} x \\ y \\ z \end{bmatrix}\right) = \begin{bmatrix} 2 \amp -1 \amp 1 \\ 5 \amp -6 \amp -3 \end{bmatrix}\begin{bmatrix} x \\ y \\ z \end{bmatrix}</me>
+          Look at the columns of this matrix. They are exactly <m>T(\vec{e}_1)</m>, <m>T(\vec{e}_2)</m>, and <m>T(\vec{e}_3)</m>!
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    This always happens, and the matrix has a name.
+  </p>
+
+  <theorem xml:id="thm-standard-matrix">
+    <title>The Standard Matrix</title>
+    <statement><p>
+        Suppose <m>T: \R^n \to \R^m</m> is a <alert>linear</alert> transformation. Then there is an <m>m \times n</m> matrix <m>A</m> such that <m>T(\vec{x}) = A\vec{x}</m>. Moreover,
+        <me>A = \begin{bmatrix} T(\vec{e}_1) \amp \cdots \amp T(\vec{e}_n) \end{bmatrix},</me>
+        where <m>\vec{e}_1, \ldots, \vec{e}_n</m> are the standard basis vectors of <m>\R^n</m>. We call <m>A</m> the <term>standard matrix</term> of <m>T</m>.
+      </p></statement>
+  </theorem>
+
+  <p>
+    It goes the other way too: every transformation in the form <m>T(\vec{x}) = A\vec{x}</m> is linear. So linear transformations and matrices are really the same thing!
+  </p>
+
+  <warning xml:id="warn-standard-matrix-size">
+    <title>Watch the Order!</title>
+    <p>
+      If <m>T: \R^n \to \R^m</m>, then the standard matrix is <m>m \times n</m>. That's the <em>reverse</em> of the order you write in the mapping! For example, if <m>T: \R^2 \to \R^3</m>, then the matrix is <m>3 \times 2</m>. This makes sense, because
+      there is one column for each of the <m>2</m> inputs <m>\vec{e}_1, \vec{e}_2</m>, and each output has <m>3</m> components.
+    </p>
+  </warning>
+
+  <example xml:id="ex-find-standard-matrix">
+    <title>Finding and Using the Standard Matrix</title>
+    <introduction>
+      <p>
+        Let <m>T: \R^n \to \R^m</m> be linear, where
+        <me>T(\vec{e}_1) = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} \quad \text{and} \quad T(\vec{e}_2) = \begin{bmatrix} 4 \\ 5 \\ 6 \end{bmatrix}.</me>
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1: Figure out the sizes</title>
+      <statement><p>What are <m>n</m> and <m>m</m>? What size is the standard matrix?</p></statement>
+      <solution><p>There are two standard basis vectors, so the inputs are in <m>\R^2</m>, and <m>n = 2</m>. The outputs are in <m>\R^3</m>, so <m>m = 3</m>. The standard matrix is <m>3 \times 2</m>.</p></solution>
+    </task>
+    <task>
+      <title>Step 2: Find the matrix</title>
+      <statement><p>Find the standard matrix.</p></statement>
+      <solution><p>
+          Put the images in the columns:
+          <me>A = \begin{bmatrix} T(\vec{e}_1) \amp T(\vec{e}_2) \end{bmatrix} = \begin{bmatrix} 1 \amp 4 \\ 2 \amp 5 \\ 3 \amp 6 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3: Use it</title>
+      <statement><p>Use the standard matrix to compute <m>T\left(\begin{bmatrix} 2 \\ -1 \end{bmatrix}\right)</m>.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} T\left(\begin{bmatrix} 2 \\ -1 \end{bmatrix}\right) \amp = \begin{bmatrix} 1 \amp 4 \\ 2 \amp 5 \\ 3 \amp 6 \end{bmatrix}\begin{bmatrix} 2 \\ -1 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 1 \cdot 2 + 4(-1) \\ 2 \cdot 2 + 5(-1) \\ 3 \cdot 2 + 6(-1) \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} -2 \\ -1 \\ 0 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-standard-matrix">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Every linear transformation can be written as <m>T(\vec{x}) = A\vec{x}</m>, where <m>A</m> is the standard matrix.</p></li>
+        <li><p>To find <m>A</m>, put <m>T(\vec{e}_1), \ldots, T(\vec{e}_n)</m> in the columns.</p></li>
+        <li><p>If <m>T: \R^n \to \R^m</m>, then <m>A</m> is <m>m \times n</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-standard-matrix" iframe="question-form.html?page=The+Standard+Matrix+of+a+Linear+Transformation" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

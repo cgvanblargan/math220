@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-solving-inverse">
+  <title>Solving Systems with the Inverse</title>
+
+  <p>
+    A big application of inverse matrices is that they let us easily solve linear systems! If <m>A</m> is invertible, then <m>A\vec{x} = \vec{b}</m> always has a unique solution, and we know exactly what it is.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-solving-inverse">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="xLL6iSTrpc4" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <theorem xml:id="thm-invertible-unique">
+    <title>Invertible Means a Unique Solution</title>
+    <statement><p>
+        An <m>n \times n</m> matrix <m>A</m> is invertible if and only if, for every <m>\vec{b}</m> in <m>\R^n</m>, the equation <m>A\vec{x} = \vec{b}</m> is consistent and has a unique solution.
+      </p></statement>
+  </theorem>
+
+  <example xml:id="ex-translate-onto">
+    <title>Why is This True?</title>
+    <introduction>
+      <p>
+        We already know that <m>A</m> is invertible exactly when <m>T(\vec{x}) = A\vec{x}</m> is onto and one-to-one. We just have to translate that!
+      </p>
+    </introduction>
+    <task>
+      <statement><p>What does onto mean for <m>A\vec{x} = \vec{b}</m>?</p></statement>
+      <solution><p>Onto means that for every <m>\vec{b}</m>, there is an <m>\vec{x}</m> where <m>T(\vec{x}) = \vec{b}</m>. But <m>T(\vec{x})</m> is just <m>A\vec{x}</m>. So <m>A\vec{x} = \vec{b}</m> always has a solution, which means it is <alert>consistent</alert>.</p></solution>
+    </task>
+    <task>
+      <statement><p>What does one-to-one mean for <m>A\vec{x} = \vec{b}</m>?</p></statement>
+      <solution><p>One-to-one means that each output <m>\vec{b}</m> has a unique input <m>\vec{x}</m>. So when <m>A\vec{x} = \vec{b}</m> has a solution, it is <alert>unique</alert>.</p></solution>
+    </task>
+  </example>
+
+  <theorem xml:id="thm-solution-inverse">
+    <title>The Solution</title>
+    <statement><p>
+        If <m>A</m> is invertible, then the unique solution to <m>A\vec{x} = \vec{b}</m> is
+        <me>\vec{x} = A^{-1}\vec{b}.</me>
+      </p></statement>
+  </theorem>
+
+  <p>
+    To see why, multiply both sides of <m>A\vec{x} = \vec{b}</m> by <m>A^{-1}</m> <em>on the left</em>:
+    <me>\begin{aligned} A^{-1}A\vec{x} \amp = A^{-1}\vec{b} \\ I_n\vec{x} \amp = A^{-1}\vec{b} \\ \vec{x} \amp = A^{-1}\vec{b} \end{aligned}</me>
+    The <m>A^{-1}</m> cancels out the <m>A</m>!
+  </p>
+
+  <warning xml:id="warn-inverse-left">
+    <title>Order Matters!</title>
+    <p>
+      The solution is <m>\vec{x} = A^{-1}\vec{b}</m>, <em>not</em> <m>\vec{b}A^{-1}</m>. We multiplied by <m>A^{-1}</m> on the left on one side, so we have to do it on the left on the other side too. In fact, when <m>n \gt 1</m>, the product <m>\vec{b}A^{-1}</m> isn't even defined, because <m>\vec{b}</m> is <m>n \times 1</m> and
+      <m>A^{-1}</m> is <m>n \times n</m>!
+    </p>
+  </warning>
+
+  <example xml:id="ex-solve-with-inverse">
+    <title>Solving a System</title>
+    <statement>
+      <p>
+        Solve <m>A\vec{x} = \begin{bmatrix} 1 \\ 2 \\ 4 \end{bmatrix}</m>, given that <m>A^{-1} = \begin{bmatrix} 3 \amp 0 \amp 1 \\ 0 \amp 2 \amp 2 \\ 0 \amp 0 \amp 1 \end{bmatrix}</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        We're not even given <m>A</m>, but that doesn't matter, because we already know <m>A^{-1}</m>!
+        <me>\begin{aligned} \vec{x} \amp = A^{-1}\vec{b} \\[6pt] \amp = \begin{bmatrix} 3 \amp 0 \amp 1 \\ 0 \amp 2 \amp 2 \\ 0 \amp 0 \amp 1 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \\ 4 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 3 + 0 + 4 \\ 0 + 4 + 8 \\ 0 + 0 + 4 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 7 \\ 12 \\ 4 \end{bmatrix} \end{aligned}</me>
+      </p>
+    </solution>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-solving-inverse">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>If <m>A</m> is invertible, then <m>A\vec{x} = \vec{b}</m> has the unique solution <m>\vec{x} = A^{-1}\vec{b}</m>.</p></li>
+        <li><p>Multiply by <m>A^{-1}</m> on the <em>left</em>.</p></li>
+        <li><p>Once you know <m>A^{-1}</m>, you can solve <m>A\vec{x} = \vec{b}</m> for as many different <m>\vec{b}</m>'s as you want, just by multiplying!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-solving-inverse" iframe="question-form.html?page=Solving+Systems+with+the+Inverse" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

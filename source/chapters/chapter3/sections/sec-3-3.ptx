@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-3-3" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Column Space and Rank</title>
+
+  <introduction>
+    <p>
+      The columns of a matrix tell us a lot! We use them to figure out when a system is consistent.
+    </p>
+  </introduction>
+
+  <xi:include href="./3-3/sec1-column-space.ptx"/>
+  <xi:include href="./3-3/sec2-rank.ptx"/>
+
+  <xi:include href="./3-3/practice.ptx"/>
+  <xi:include href="./3-3/homework.ptx"/>
+</section>

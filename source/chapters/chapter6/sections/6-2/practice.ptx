@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-6-2">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-6-2-row-ops">
+    <title>Following the Row Operations</title>
+    <introduction>
+      <p>
+        Suppose <m>B = \begin{bmatrix} a \amp b \amp c \\ d \amp e \amp f \\ g \amp h \amp i \end{bmatrix}</m> and <m>\det(B) = 3</m>. Compute each determinant.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{vmatrix} a \amp b \amp c \\ d-a \amp e-b \amp f-c \\ g \amp h \amp i \end{vmatrix}</m></p></statement>
+      <solution><p>The row operation is <m>\Ro{2} \to \Ro{2} - \Ro{1}</m>. This is a row replacement, so the determinant is still <m>3</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{vmatrix} a \amp b \amp c \\ 4g \amp 4h \amp 4i \\ d-a \amp e-b \amp f-c \end{vmatrix}</m></p></statement>
+      <solution><p>
+          Start with the matrix from part (a), and see what changed. There are two things:
+          <ul>
+            <li><p>Row 3 was scaled by <m>4</m>, which multiplies the determinant by <m>4</m>.</p></li>
+            <li><p>Rows 2 and 3 were swapped, which changes the sign.</p></li>
+          </ul>
+          So the determinant is <m>-4 \cdot 3 = -12</m>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>\det(4B)</m></p></statement>
+      <solution><p>All <m>3</m> rows get scaled by <m>4</m>, so <m>\det(4B) = 4^3 \cdot 3 = 192</m>.</p></solution>
+    </task>
+  </exercise>
+
+</exercises>

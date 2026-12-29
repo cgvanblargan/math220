@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-invertible-singular">
+  <title>Invertible and Singular Matrices</title>
+
+  <p>
+    Not all matrices are invertible! We see why, and then we use the rank to quickly figure out which ones are.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-invertible-singular">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="4cdGYLhdqnw" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-not-invertible">
+    <title>A Matrix Without an Inverse</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 0 \end{bmatrix}</m>, so <m>T(\vec{x}) = A\vec{x}</m> projects vectors onto the <m>x</m>-axis. Can we undo it?
+      </p>
+    </introduction>
+    <task>
+      <statement><p>What should <m>T^{-1}(2, 0)</m> be?</p></statement>
+      <solution><p>Everything on the line <m>x = 2</m> gets sent to <m>(2, 0)</m>. There are infinitely many choices, so it's unclear what to choose!</p></solution>
+    </task>
+    <task>
+      <statement><p>What should <m>T^{-1}(1, 1)</m> be?</p></statement>
+      <solution><p>Everything gets projected onto the <m>x</m>-axis, so nothing maps to <m>(1, 1)</m>. We don't even have a value to choose!</p></solution>
+    </task>
+    <task>
+      <statement><p>What does this tell us about <m>A^{-1}</m>?</p></statement>
+      <solution><p>
+          <m>T^{-1}</m> does not exist, so <m>A^{-1}</m> does not exist. The matrix <m>A</m> is <alert>not invertible</alert>.
+        </p>
+        <image source="singular-projection" width="80%">
+      <shortdescription>Two graphs. In the domain, the vertical line x = 2 is highlighted. In the codomain, the whole line goes to the point (2, 0) on the x-axis. The point (1, 1) is marked to show that nothing maps to it.</shortdescription>
+    </image></solution>
+    </task>
+  </example>
+
+  <definition xml:id="def-invertible">
+    <title>Invertible and Singular Matrices</title>
+    <statement><p>
+        An <m>n \times n</m> matrix <m>A</m> is <term>invertible</term> if it has an inverse <m>A^{-1}</m>. If no such inverse exists, then <m>A</m> is <term>singular</term>.
+      </p></statement>
+  </definition>
+
+  <p>
+    In the example, there were two things that went wrong. Some outputs had too many inputs, so <m>T</m> was not one-to-one. And some outputs had no inputs, so <m>T</m> was not onto. Those are the only two things that can go wrong!
+  </p>
+
+  <theorem xml:id="thm-invertible-onto-one-to-one">
+    <title>When is a Transformation Invertible?</title>
+    <statement><p>
+        A transformation <m>T: \R^n \to \R^n</m> is invertible if and only if it is <alert>one-to-one and onto</alert>.
+      </p></statement>
+  </theorem>
+
+  <example xml:id="ex-why-invertible">
+    <title>Why Do We Need Both?</title>
+    <statement>
+      <p>
+        We want <m>T^{-1}(\vec{y})</m> to be the vector <m>\vec{x}</m> that gets sent to <m>\vec{y}</m>. Why do we need <m>T</m> to be onto? Why do we need it to be one-to-one?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ul>
+          <li><p><m>\vec{x}</m> <em>exists</em> because <m>T</m> is onto. Everything in the codomain gets mapped to.</p></li>
+          <li><p><m>\vec{x}</m> is <em>unique</em> because <m>T</m> is one-to-one. Each output has a unique input.</p></li>
+        </ul>
+      </p>
+    </solution>
+  </example>
+
+  <p>
+    For <em>linear</em> transformations, we know even more. Onto means that the rank is <m>n</m>, and one-to-one means that the nullity is <m>0</m>. But by the rank-nullity theorem, <m>\operatorname{rank}(A) + \operatorname{nullity}(A) = n</m>. If the rank is <m>n</m>, then the nullity has to be <m>0</m>, and
+    if the nullity is <m>0</m>, then the rank has to be <m>n</m>. So we only need to check one of them!
+  </p>
+
+  <theorem xml:id="thm-invertible-rank">
+    <title>Using the Rank or the Nullity</title>
+    <statement><p>
+        Suppose <m>A</m> is an <m>n \times n</m> matrix.
+        <ul><li><p><m>A</m> is invertible if and only if <m>\operatorname{rank}(A) = n</m>.</p></li><li><p><m>A</m> is invertible if and only if <m>\operatorname{nullity}(A) = 0</m>.</p></li></ul>
+      </p></statement>
+  </theorem>
+
+  <warning xml:id="warn-square-only">
+    <title>Only for Square Matrices!</title>
+    <p>
+      There are two different <m>n</m>'s hiding here. For onto, <m>n</m> is the dimension of the codomain (the rows). In the rank-nullity theorem, <m>n</m> is the dimension of the domain (the columns). They are the same number because <m>A</m> is square! We only talk about invertibility for
+      square matrices.
+    </p>
+  </warning>
+
+  <example xml:id="ex-check-invertible">
+    <title>Is It Invertible?</title>
+    <introduction>
+      <p>
+        Determine whether each matrix is invertible.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>A = \begin{bmatrix} 1 \amp 0 \amp 2 \\ 0 \amp 1 \amp 0 \\ 0 \amp 1 \amp 2 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          Get it into echelon form, and find the rank:
+          <me>\begin{bmatrix} 1 \amp 0 \amp 2 \\ 0 \amp 1 \amp 0 \\ 0 \amp 1 \amp 2 \end{bmatrix}</me>
+          Using <m>\Ro{3} \to \Ro{3} - \Ro{2}</m>:
+          <me>\leadsto \begin{bmatrix} \boxed{1} \amp 0 \amp 2 \\ 0 \amp \boxed{1} \amp 0 \\ 0 \amp 0 \amp \boxed{2} \end{bmatrix}</me>
+          The rank is <m>3</m>, and the matrix is <m>3 \times 3</m>. So it is <alert>invertible</alert>!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>A = \begin{bmatrix} 3 \amp 0 \amp 1 \\ 0 \amp 2 \amp 2 \\ 0 \amp 4 \amp 4 \end{bmatrix}</m>. Is there a quick way?</p></statement>
+      <solution><p>The third row is <m>2</m> times the second row, so the rows are linearly dependent. That means the rank is less than <m>3</m>, so the matrix is <alert>singular</alert>. We don't even have to find the exact rank!</p></solution>
+    </task>
+  </example>
+
+  <fact xml:id="fact-dependent-singular">
+    <title>A Quick Way to See It</title>
+    <statement><p>
+        If the rows of a square matrix are linearly dependent, or if the columns are linearly dependent, then the matrix is singular.
+      </p></statement>
+  </fact>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-invertible-singular">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>An invertible matrix has an inverse, and a singular matrix does not.</p></li>
+        <li><p><m>A</m> is invertible exactly when <m>T(\vec{x}) = A\vec{x}</m> is one-to-one and onto.</p></li>
+        <li><p>An <m>n \times n</m> matrix is invertible exactly when the rank is <m>n</m>, which is the same as the nullity being <m>0</m>.</p></li>
+        <li><p>Look for dependent rows or columns first. It might save you a lot of work!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-invertible-singular" iframe="question-form.html?page=Invertible+and+Singular+Matrices" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>
