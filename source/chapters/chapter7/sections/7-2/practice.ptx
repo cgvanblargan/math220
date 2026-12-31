@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-7-2">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-7-2-length-projection">
+    <title>Length and Projection</title>
+    <introduction>
+      <p>
+        Suppose <m>\vec{v} = (\sqrt{2}, -3\sqrt{2})</m> and <m>\vec{u} = \left(\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}\right)</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Compute the lengths of <m>\vec{v}</m> and <m>\vec{u}</m>.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \|\vec{v}\| \amp = \sqrt{(\sqrt{2})^2 + (-3\sqrt{2})^2} \\[6pt] \amp = \sqrt{2 + 18} \\[6pt] \amp = \sqrt{20} \end{aligned}</me>
+          <me>\begin{aligned} \|\vec{u}\| \amp = \sqrt{\left(\frac{\sqrt{2}}{2}\right)^2 + \left(\frac{\sqrt{2}}{2}\right)^2} \\[6pt] \amp = \sqrt{\frac{2}{4} + \frac{2}{4}} \\[6pt] \amp = 1 \end{aligned}</me>
+          So <m>\vec{u}</m> is a unit vector! (You can also write <m>\sqrt{20}</m> as <m>2\sqrt{5}</m>.)
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Compute <m>\operatorname{proj}_{\vec{u}}\vec{v}</m>.</p></statement>
+      <solution><p>
+          Since <m>\vec{u}</m> is a unit vector, we can use the simpler formula. First, find the dot product:
+          <me>\begin{aligned} \vec{v} \cdot \vec{u} \amp = \sqrt{2} \cdot \frac{\sqrt{2}}{2} - 3\sqrt{2} \cdot \frac{\sqrt{2}}{2} \\[6pt] \amp = 1 - 3 \\ \amp = -2 \end{aligned}</me>
+          Then multiply it by <m>\vec{u}</m>:
+          <me>\begin{aligned} \amp \operatorname{proj}_{\vec{u}}\vec{v} \\[6pt] \amp = -2\left(\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}\right) \\[6pt] \amp = (-\sqrt{2}, -\sqrt{2}) \end{aligned}</me>
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-7-2-distance">
+    <title>Distance and Unit Vectors</title>
+    <introduction>
+      <p>
+        Let <m>\vec{v} = (3, -1, 2)</m> and <m>\vec{w} = (1, 0, 4)</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find the distance from <m>\vec{v}</m> to <m>\vec{w}</m>.</p></statement>
+      <solution><p>First, <m>\vec{v} - \vec{w} = (2, -1, -2)</m>. The distance is <me>\begin{aligned} \amp \|\vec{v} - \vec{w}\| \\[6pt] \amp = \sqrt{2^2 + (-1)^2 + (-2)^2} \\[6pt] \amp = \sqrt{9} \\[6pt] \amp = 3. \end{aligned}</me></p></solution>
+    </task>
+    <task>
+      <statement><p>Find the unit vector in the direction of <m>\vec{v} - \vec{w}</m>.</p></statement>
+      <solution><p>We already know that the length is <m>3</m>, so divide by <m>3</m> to get <m>\left(\frac{2}{3}, -\frac{1}{3}, -\frac{2}{3}\right)</m>.</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-7-2-projection-line">
+    <title>Projecting onto a Line</title>
+    <statement>
+      <p>
+        Find the projection of <m>\vec{v} = (3, 4)</m> onto the line in the direction of <m>\vec{w} = (2, 1)</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Here <m>\vec{w}</m> is not a unit vector, so we need the general formula. We have <m>\vec{v} \cdot \vec{w} = 6 + 4 = 10</m> and <m>\|\vec{w}\|^2 = 4 + 1 = 5</m>. So
+        <me>\begin{aligned} \amp \operatorname{proj}_{\vec{w}}\vec{v} \\[6pt] \amp = \frac{10}{5}(2, 1) \\[6pt] \amp = (4, 2). \end{aligned}</me>
+      </p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="prac-7-2-orthogonal-set">
+    <title>Orthogonal or Orthonormal?</title>
+    <introduction>
+      <p>
+        Consider the set <m>\left\{ \begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}, \begin{bmatrix} 2 \\ 1 \\ -2 \end{bmatrix}, \begin{bmatrix} 2 \\ -2 \\ 1 \end{bmatrix} \right\}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Show that this is an orthogonal set.</p></statement>
+      <solution><p>
+          Check every pair:
+          <ul>
+            <li><p>First and second: <m>2 + 2 - 4 = 0</m></p></li>
+            <li><p>First and third: <m>2 - 4 + 2 = 0</m></p></li>
+            <li><p>Second and third: <m>4 - 2 - 2 = 0</m></p></li>
+          </ul>
+          They're all <m>0</m>, so it's an orthogonal set.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Is it orthonormal? If not, normalize the vectors.</p></statement>
+      <solution><p>
+          No. Each vector has length <m>\sqrt{1 + 4 + 4} = 3</m>. Divide each one by <m>3</m> to get the orthonormal set
+          <me>\left\{ \frac{1}{3}\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}, \; \frac{1}{3}\begin{bmatrix} 2 \\ 1 \\ -2 \end{bmatrix}, \; \frac{1}{3}\begin{bmatrix} 2 \\ -2 \\ 1 \end{bmatrix} \right\}.</me>
+        </p></solution>
+    </task>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-practice-7-2" iframe="question-form.html?set=Practice+Problems" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>

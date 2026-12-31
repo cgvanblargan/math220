@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-9-3" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Orthogonal Matrices and Diagonalization</title>
+
+  <introduction>
+    <p>
+      We look at two types of matrices that are really nice to work with. Orthogonal matrices have easy inverses, and diagonalizable matrices have easy powers!
+    </p>
+  </introduction>
+
+  <xi:include href="./9-3/sec1-orthogonal-matrices.ptx"/>
+  <xi:include href="./9-3/sec2-diagonalization.ptx"/>
+  <xi:include href="./9-3/sec3-computing.ptx"/>
+  <xi:include href="./9-3/practice.ptx"/>
+  <xi:include href="./9-3/homework.ptx"/>
+</section>

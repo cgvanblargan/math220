@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-orthonormal-example">
+  <title>Writing a Vector in Terms of an Orthonormal Basis</title>
+
+  <p>
+    We rewrite the formula from the last page using projections, and then we work through an example.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-orthonormal-example">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="s7nnnP_IkxA" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <fact xml:id="fact-sum-of-projections">
+    <title>A Vector is the Sum of Its Projections</title>
+    <statement><p>
+        If <m>\{\vec{v}_1, \ldots, \vec{v}_p\}</m> is an orthonormal basis for <m>W</m>, and <m>\vec{w}</m> is in <m>W</m>, then
+        <me>\vec{w} = \operatorname{proj}_{\vec{v}_1}\vec{w} + \cdots + \operatorname{proj}_{\vec{v}_p}\vec{w}.</me>
+      </p></statement>
+  </fact>
+
+  <p>
+    Why? Look at the first term of the linear combination. We just learned that <m>a_1 = \vec{w} \cdot \vec{v}_1</m>, so <m>a_1\vec{v}_1 = (\vec{w} \cdot \vec{v}_1)\vec{v}_1</m>. That should look familiar! Since <m>\vec{v}_1</m> is a unit vector, this is the projection of <m>\vec{w}</m> onto <m>\vec{v}_1</m>. The same thing works for every term. So to write <m>\vec{w}</m> as a linear combination of an orthonormal basis, we <alert>project <m>\vec{w}</m> onto each basis vector</alert>, and then add them up.
+  </p>
+
+  <example xml:id="ex-orthonormal-combination">
+    <title>Using an Orthonormal Basis</title>
+    <introduction>
+      <p>
+        Consider this orthonormal basis for <m>\R^3</m>:
+        <me>\begin{aligned} \vec{v}_1 \amp = (0, 0, -1) \\ \vec{v}_2 \amp = \left(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}, 0\right) \\ \vec{v}_3 \amp = \left(\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}, 0\right) \end{aligned}</me>
+        Write <m>\vec{w} = (1, 2, 3)</m> as a linear combination of <m>\vec{v}_1</m>, <m>\vec{v}_2</m>, and <m>\vec{v}_3</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>Project <m>\vec{w}</m> onto <m>\vec{v}_1</m>.</p></statement>
+      <solution><p>
+          All of these are unit vectors, so we don't have to divide by any lengths!
+          <me>\vec{w} \cdot \vec{v}_1 = 1 \cdot 0 + 2 \cdot 0 + 3(-1) = -3</me>
+          So <m>\operatorname{proj}_{\vec{v}_1}\vec{w} = -3\vec{v}_1</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>Project <m>\vec{w}</m> onto <m>\vec{v}_2</m>.</p></statement>
+      <solution><p>
+          <me>\vec{w} \cdot \vec{v}_2 = \frac{1}{\sqrt{2}} + \frac{2}{\sqrt{2}} + 0 = \frac{3}{\sqrt{2}}</me>
+          So <m>\operatorname{proj}_{\vec{v}_2}\vec{w} = \frac{3}{\sqrt{2}}\vec{v}_2</m>. We can leave it like this, instead of writing out <m>\vec{v}_2</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3</title>
+      <statement><p>Project <m>\vec{w}</m> onto <m>\vec{v}_3</m>. Try this one on your own first!</p></statement>
+      <solution><p>
+          <me>\vec{w} \cdot \vec{v}_3 = \frac{1}{\sqrt{2}} - \frac{2}{\sqrt{2}} + 0 = -\frac{1}{\sqrt{2}}</me>
+          So <m>\operatorname{proj}_{\vec{v}_3}\vec{w} = -\frac{1}{\sqrt{2}}\vec{v}_3</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 4</title>
+      <statement><p>Add them up!</p></statement>
+      <solution><p>
+          Each projection tells us how much of <m>\vec{w}</m> goes in the direction of that basis vector. Put them together to get
+          <me>\vec{w} = -3\vec{v}_1 + \frac{3}{\sqrt{2}}\vec{v}_2 - \frac{1}{\sqrt{2}}\vec{v}_3.</me>
+          Let's check it! The three pieces are <m>(0, 0, 3)</m>, <m>\left(\frac{3}{2}, \frac{3}{2}, 0\right)</m>, and <m>\left(-\frac{1}{2}, \frac{1}{2}, 0\right)</m>. They add up to <m>(1, 2, 3)</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-orthonormal-example">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>To write a vector in terms of an orthonormal basis, project it onto each basis vector, and add up the projections.</p></li>
+        <li><p>The basis vectors have length <m>1</m>, so you never have to divide.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-orthonormal-example" iframe="question-form.html?page=Writing+a+Vector+in+Terms+of+an+Orthonormal+Basis" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

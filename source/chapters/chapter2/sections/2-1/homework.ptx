@@ -34,4 +34,10 @@
     </statement>
     <answer><p>The weights are <m>x_1 = x - x_3</m> and <m>x_2 = y - 2x_3</m>, where <m>x_3</m> is free.</p></answer>
   </exercise>
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-homework-2-1" iframe="question-form.html?set=Homework" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
 </exercises>

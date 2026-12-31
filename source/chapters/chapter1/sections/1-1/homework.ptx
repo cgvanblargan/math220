@@ -56,4 +56,10 @@
       <answer><p><m>-\tfrac{1}{4}\Ro{2}</m>, undone by <m>-4\Ro{2}</m></p></answer>
     </task>
   </exercise>
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-homework-1-1" iframe="question-form.html?set=Homework" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
 </exercises>

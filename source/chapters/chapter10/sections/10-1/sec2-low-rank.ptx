@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-low-rank">
+  <title>Using the SVD to Find a Low-Rank Approximation of a Matrix</title>
+
+  <p>
+    We use the SVD to approximate a matrix with a simpler one. This is really important for compressing data! For big matrices, the ones with a low rank take up a lot less storage.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-low-rank">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="udCVCT4hlL8" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <theorem xml:id="thm-sum-rank-one">
+    <title>The SVD as a Sum of Rank 1 Matrices</title>
+    <statement><p>
+        If <m>A</m> is an <m>m \times n</m> matrix with rank <m>r</m>, then the SVD of <m>A</m> is equivalent to writing <m>A</m> as a sum of <m>r</m> matrices that each have rank <m>1</m>:
+        <me>A = \sigma_1\vec{u}_1\vec{v}_1^T + \cdots + \sigma_r\vec{u}_r\vec{v}_r^T</me>
+        Here <m>\vec{u}_i</m> is the <m>i</m>th column of <m>U</m>, and <m>\vec{v}_i^T</m> is the <m>i</m>th row of <m>V^T</m>.
+      </p></statement>
+  </theorem>
+
+  <definition xml:id="def-low-rank">
+    <title>Reduced Rank Approximation</title>
+    <statement><p>
+        If you keep only the first <m>j</m> terms of this sum, you get a <term>rank <m>j</m> approximation</term> of <m>A</m>.
+      </p></statement>
+  </definition>
+
+  <p>
+    Why do we keep the <em>first</em> terms, and not the last ones? Because the singular values are decreasing! So the terms that we ignore are the ones with the smallest singular values, which matter the least.
+  </p>
+
+  <example xml:id="ex-low-rank">
+    <title>Finding a Rank 2 Approximation</title>
+    <introduction>
+      <p>
+        We'll use the same matrix from the last page:
+        <me>A = \begin{bmatrix} -1 \amp 1 \amp 3 \amp 5 \amp 6 \\ 3 \amp -1 \amp 3 \amp -1 \amp 6 \\ -1 \amp 3 \amp -3 \amp 1 \amp -6 \end{bmatrix}</me>
+        <me>\begin{aligned} U \amp = \begin{bmatrix} \frac{1}{\sqrt{3}} \amp \frac{2}{\sqrt{6}} \amp 0 \\[3pt] \frac{1}{\sqrt{3}} \amp -\frac{1}{\sqrt{6}} \amp \frac{1}{\sqrt{2}} \\[3pt] -\frac{1}{\sqrt{3}} \amp \frac{1}{\sqrt{6}} \amp \frac{1}{\sqrt{2}} \end{bmatrix} \\[8pt] \Sigma \amp = \begin{bmatrix} 12 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 6 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 2 \amp 0 \amp 0 \end{bmatrix} \\[8pt] V^T \amp = \begin{bmatrix} \frac{1}{4\sqrt{3}} \amp -\frac{1}{4\sqrt{3}} \amp \frac{3}{4\sqrt{3}} \amp \frac{1}{4\sqrt{3}} \amp \frac{6}{4\sqrt{3}} \\[3pt] -\frac{1}{\sqrt{6}} \amp \frac{1}{\sqrt{6}} \amp 0 \amp \frac{2}{\sqrt{6}} \amp 0 \\[3pt] \frac{1}{\sqrt{2}} \amp \frac{1}{\sqrt{2}} \amp 0 \amp 0 \amp 0 \\[3pt] \frac{1}{4} \amp -\frac{1}{4} \amp \frac{3}{4} \amp \frac{1}{4} \amp -\frac{2}{4} \\[3pt] \frac{1}{2} \amp -\frac{1}{2} \amp -\frac{1}{2} \amp \frac{1}{2} \amp 0 \end{bmatrix} \end{aligned}</me>
+        Find a rank <m>2</m> approximation of <m>A</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>Write out the sum. Which terms do we keep?</p></statement>
+      <solution><p>
+          The rank of <m>A</m> is <m>3</m>, so
+          <me>A = \sigma_1\vec{u}_1\vec{v}_1^T + \sigma_2\vec{u}_2\vec{v}_2^T + \sigma_3\vec{u}_3\vec{v}_3^T.</me>
+          For a rank <m>2</m> approximation, we only keep the first two terms.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>Find each piece in the SVD.</p></statement>
+      <solution><p>
+          The singular values are along the diagonal of <m>\Sigma</m>, so <m>\sigma_1 = 12</m> and <m>\sigma_2 = 6</m>. Take the first two <em>columns</em> of <m>U</m>, and the first two <em>rows</em> of <m>V^T</m>. So we have
+          <me>\begin{aligned} \amp 12\begin{bmatrix} \frac{1}{\sqrt{3}} \\[2pt] \frac{1}{\sqrt{3}} \\[2pt] -\frac{1}{\sqrt{3}} \end{bmatrix}\begin{bmatrix} \frac{1}{4\sqrt{3}} \amp -\frac{1}{4\sqrt{3}} \amp \frac{3}{4\sqrt{3}} \amp \frac{1}{4\sqrt{3}} \amp \frac{6}{4\sqrt{3}} \end{bmatrix} \\[8pt] \amp + 6\begin{bmatrix} \frac{2}{\sqrt{6}} \\[2pt] -\frac{1}{\sqrt{6}} \\[2pt] \frac{1}{\sqrt{6}} \end{bmatrix}\begin{bmatrix} -\frac{1}{\sqrt{6}} \amp \frac{1}{\sqrt{6}} \amp 0 \amp \frac{2}{\sqrt{6}} \amp 0 \end{bmatrix}. \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3</title>
+      <statement><p>Multiply it out.</p></statement>
+      <solution><p>
+          This looks kind of funny! But it's just a <m>3 \times 1</m> matrix times a <m>1 \times 5</m> matrix, so we get a <m>3 \times 5</m> matrix. To get the first row, multiply the first entry of <m>\vec{u}_1</m> by every entry of <m>\vec{v}_1^T</m>. Then do the same thing with the other two entries. For example, <m>\frac{1}{\sqrt{3}} \cdot \frac{1}{4\sqrt{3}} = \frac{1}{12}</m>. We get
+          <me>\begin{aligned} \amp 12 \cdot \frac{1}{12}\begin{bmatrix} 1 \amp -1 \amp 3 \amp 1 \amp 6 \\ 1 \amp -1 \amp 3 \amp 1 \amp 6 \\ -1 \amp 1 \amp -3 \amp -1 \amp -6 \end{bmatrix} \\[8pt] \amp + 6 \cdot \frac{1}{6}\begin{bmatrix} -2 \amp 2 \amp 0 \amp 4 \amp 0 \\ 1 \amp -1 \amp 0 \amp -2 \amp 0 \\ -1 \amp 1 \amp 0 \amp 2 \amp 0 \end{bmatrix}. \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 4</title>
+      <statement><p>Add them together. How close is it to <m>A</m>?</p></statement>
+      <solution><p>
+          The rank <m>2</m> approximation is
+          <me>\begin{bmatrix} -1 \amp 1 \amp 3 \amp 5 \amp 6 \\ 2 \amp -2 \amp 3 \amp -1 \amp 6 \\ -2 \amp 2 \amp -3 \amp 1 \amp -6 \end{bmatrix}.</me>
+          Compare it to the original matrix:
+          <me>A = \begin{bmatrix} -1 \amp 1 \amp 3 \amp 5 \amp 6 \\ 3 \amp -1 \amp 3 \amp -1 \amp 6 \\ -1 \amp 3 \amp -3 \amp 1 \amp -6 \end{bmatrix}</me>
+          They only differ in four entries, the ones in the bottom left. So this is pretty close to <m>A</m>, but it only has rank <m>2</m>!
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    Want to see what this looks like with a real picture? Check out the next page, <xref ref="subsec-svd-picture" text="title"/>!
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-low-rank">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>The SVD lets you write <m>A</m> as a sum of rank <m>1</m> matrices, <m>\sigma_i\vec{u}_i\vec{v}_i^T</m>.</p></li>
+        <li><p>To get a rank <m>j</m> approximation, keep the first <m>j</m> terms.</p></li>
+        <li><p>We drop the terms with the smallest singular values, because they matter the least.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-low-rank" iframe="question-form.html?page=Using+the+SVD+to+Find+a+Low-Rank+Approximation+of+a+Matrix" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

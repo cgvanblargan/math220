@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-least-squares" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Least Squares and Diagonalization</title>
+
+  <introduction>
+    <p>
+      This chapter puts together a lot of what we've learned! First, we project onto subspaces, and we use this to find the best approximate solution when there is no exact solution. Then we use eigenvectors to break a matrix into simpler pieces, which makes it easy to take powers.
+    </p>
+  </introduction>
+
+  <xi:include href="./sections/sec-9-1.ptx" />
+  <xi:include href="./sections/sec-9-2.ptx" />
+  <xi:include href="./sections/sec-9-3.ptx" />
+</chapter>

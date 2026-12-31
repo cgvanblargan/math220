@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-characteristic-equation">
+  <title>Computing the Eigenvalues of a Matrix</title>
+
+  <p>
+    Now we learn how to <em>always</em> find eigenvalues, using something called the characteristic equation. No more guessing and checking!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-characteristic-equation">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="_yLfM3BxMGc" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <theorem xml:id="thm-characteristic-equation">
+    <title>The Characteristic Equation</title>
+    <statement><p>
+        A scalar <m>\lambda</m> is an eigenvalue of an <m>n \times n</m> matrix <m>A</m> if and only if it satisfies the <term>characteristic equation</term>
+        <me>\det(A - \lambda I_n) = 0.</me>
+        The left side, <m>\det(A - \lambda I_n)</m>, is called the <term>characteristic polynomial</term> of <m>A</m>.
+      </p></statement>
+  </theorem>
+
+  <example xml:id="ex-why-characteristic">
+    <title>Why Does This Work?</title>
+    <statement>
+      <p>
+        Start with <m>A\vec{v} = \lambda \vec{v}</m>, where <m>\vec{v}</m> is nonzero. How do we end up with a determinant?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Subtract <m>\lambda \vec{v}</m> from both sides. Then write <m>\lambda \vec{v}</m> as <m>\lambda I_n\vec{v}</m>, which lets us factor out <m>\vec{v}</m>. (We can't subtract a number from a matrix, so we need the <m>I_n</m>!)
+        <me>\begin{aligned} A\vec{v} - \lambda \vec{v} \amp = \vec{0} \\ A\vec{v} - \lambda I_n \vec{v} \amp = \vec{0} \\ (A - \lambda I_n)\vec{v} \amp = \vec{0} \end{aligned}</me>
+      </p>
+      <p>
+        So the matrix <m>A - \lambda I_n</m> times some <em>nonzero</em> vector equals <m>\vec{0}</m>. That means its nullity is greater than <m>0</m>, so <m>A - \lambda I_n</m> is singular. And being singular is equivalent to the determinant being <m>0</m>!
+      </p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-eigenvalues-2x2">
+    <title>Finding Eigenvalues</title>
+    <introduction>
+      <p>
+        Find the eigenvalues of <m>A = \begin{bmatrix} 2 \amp 7 \\ 7 \amp 2 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>Write out the matrix <m>A - \lambda I_2</m>.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \amp \begin{bmatrix} 2 \amp 7 \\ 7 \amp 2 \end{bmatrix} - \lambda \begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 2 \amp 7 \\ 7 \amp 2 \end{bmatrix} - \begin{bmatrix} \lambda \amp 0 \\ 0 \amp \lambda \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 2-\lambda \amp 7 \\ 7 \amp 2-\lambda \end{bmatrix} \end{aligned}</me>
+          Everything that's not on the diagonal stays the same, because we're just subtracting <m>0</m>. So in the future, you can skip right to this matrix. <alert>Just subtract <m>\lambda</m> along the diagonal of <m>A</m>!</alert>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>Take the determinant to get the characteristic polynomial.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \begin{vmatrix} 2-\lambda \amp 7 \\ 7 \amp 2-\lambda \end{vmatrix} \amp = (2 - \lambda)(2 - \lambda) - 7 \cdot 7 \\ \amp = \lambda^2 - 4\lambda - 45 \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3</title>
+      <statement><p>Set it equal to <m>0</m>, and solve for <m>\lambda</m>.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \lambda^2 - 4\lambda - 45 \amp = 0 \\ (\lambda - 9)(\lambda + 5) \amp = 0 \end{aligned}</me>
+          So the eigenvalues are <m>\lambda = 9</m> and <m>\lambda = -5</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-eigenvalues-more">
+    <title>A Little More Practice</title>
+    <introduction>
+      <p>
+        Find the eigenvalues of each matrix. Try them on your own first!
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>A = \begin{bmatrix} 2 \amp 1 \\ -1 \amp 4 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          <me>\begin{aligned} \amp \begin{vmatrix} 2-\lambda \amp 1 \\ -1 \amp 4-\lambda \end{vmatrix} \\[6pt] \amp = (2 - \lambda)(4 - \lambda) - (-1)(1) \\ \amp = \lambda^2 - 6\lambda + 9 \\ \amp = (\lambda - 3)(\lambda - 3) \end{aligned}</me>
+          This is <m>0</m> only when <m>\lambda = 3</m>. So this matrix only has one eigenvalue!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>A = \begin{bmatrix} 5 \amp 3 \\ -4 \amp 4 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          <me>\begin{aligned} \begin{vmatrix} 5-\lambda \amp 3 \\ -4 \amp 4-\lambda \end{vmatrix} \amp = (5 - \lambda)(4 - \lambda) - 3(-4) \\ \amp = \lambda^2 - 9\lambda + 32 \end{aligned}</me>
+          If you try to factor this one, you might get a little stuck. So we use the quadratic formula:
+          <me>\begin{aligned} \lambda \amp = \frac{9 \pm \sqrt{(-9)^2 - 4(1)(32)}}{2(1)} \\[6pt] \amp = \frac{9 \pm \sqrt{-47}}{2} \end{aligned}</me>
+          We're taking the square root of a negative number, so we get complex numbers. This matrix has two <em>complex</em> eigenvalues, one with the plus and one with the minus. It has no real eigenvalues.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    If you want to see another way to think about this, 3Blue1Brown has a video with <url href="https://www.youtube.com/watch?v=e50Bj7jn9IQ" visual="youtube.com/watch?v=e50Bj7jn9IQ">a quick trick for computing eigenvalues</url> of a <m>2 \times 2</m> matrix. It's optional!
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-characteristic-equation">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>To find <m>A - \lambda I_n</m>, subtract <m>\lambda</m> along the diagonal of <m>A</m>.</p></li>
+        <li><p>The eigenvalues are the solutions to <m>\det(A - \lambda I_n) = 0</m>.</p></li>
+        <li><p>The eigenvalues can be complex numbers.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-characteristic-equation" iframe="question-form.html?page=Computing+the+Eigenvalues+of+a+Matrix" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

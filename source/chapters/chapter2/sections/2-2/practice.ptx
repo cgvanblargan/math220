@@ -36,4 +36,10 @@
       <solution><p>A line in <m>\R^3</m>. The zero vector doesn't add to the span, so this is just <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} \right\}</m>.</p></solution>
     </task>
   </exercise>
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-practice-2-2" iframe="question-form.html?set=Practice+Problems" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
 </exercises>

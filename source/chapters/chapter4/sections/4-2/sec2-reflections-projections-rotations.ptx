@@ -46,6 +46,10 @@
       </p></statement>
   </fact>
 
+  <p>
+    You can reflect over other lines too, but we're just going to focus on these two.
+  </p>
+
   <image source="lt-reflections" width="80%">
       <shortdescription>Two graphs. On the left, a vector v and its mirror image T(v) on the other side of the y-axis. On the right, the same vector v and its mirror image T(v) on the other side of the x-axis.</shortdescription>
     </image>
@@ -88,6 +92,10 @@
         <ul><li><p><m>\begin{bmatrix} 1 \amp 0 \\ 0 \amp 0 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} a \\ 0 \end{bmatrix}</m> is a <term>projection onto the <m>x</m>-axis</term>.</p></li><li><p><m>\begin{bmatrix} 0 \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} 0 \\ b \end{bmatrix}</m> is a <term>projection onto the <m>y</m>-axis</term>.</p></li></ul>
       </p></statement>
   </fact>
+
+  <p>
+    Just like with reflections, you can project onto other lines too. We'll focus on these two for now.
+  </p>
 
   <image source="lt-projections" width="80%">
       <shortdescription>Two graphs. On the left, a vector v drops straight down to T(v) on the x-axis. On the right, the same vector v moves straight over to T(v) on the y-axis.</shortdescription>

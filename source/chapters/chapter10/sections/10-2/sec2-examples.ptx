@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-vector-space-examples">
+  <title>Examples of Vector Spaces</title>
+
+  <p>
+    So far, the only vector spaces we've looked at are <m>\R^n</m>. Now we get to some more interesting ones, where the vectors are matrices and polynomials!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-vector-space-examples">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="fzT-ynmEmC4" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <definition xml:id="def-m22">
+    <title>The Vector Space of 2x2 Matrices</title>
+    <statement><p>
+        The vector space <m>M_{2 \times 2}</m> consists of all <m>2 \times 2</m> matrices:
+        <me>\left\{ \begin{bmatrix} a_{11} \amp a_{12} \\ a_{21} \amp a_{22} \end{bmatrix} \; \middle| \; a_{11}, a_{12}, a_{21}, a_{22} \text{ are in } \R \right\}</me>
+        The operations are adding matrices and multiplying a matrix by a scalar.
+      </p></statement>
+  </definition>
+
+  <p>
+    (The bar means <q>such that.</q> So this says that it's the set of everything in this form, such that all of the entries are real numbers.)
+  </p>
+
+  <example xml:id="ex-m22">
+    <title>Matrices as Vectors</title>
+    <introduction>
+      <p>
+        Think about the vector space <m>M_{2 \times 2}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Give an example of a vector in this vector space.</p></statement>
+      <solution><p>The matrix <m>\begin{bmatrix} 1 \amp 2 \\ 3 \amp 4 \end{bmatrix}</m> is a vector in <m>M_{2 \times 2}</m>! So is any other <m>2 \times 2</m> matrix.</p></solution>
+    </task>
+    <task>
+      <statement><p>What is the zero vector?</p></statement>
+      <solution><p>It's the matrix with zeros in every entry, <m>\vec{0} = \begin{bmatrix} 0 \amp 0 \\ 0 \amp 0 \end{bmatrix}</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Is the sum of two vectors also in the vector space?</p></statement>
+      <solution><p>Yes! We just add the matrices in the normal way, by adding their entries. That gives us another <m>2 \times 2</m> matrix, which is another vector in <m>M_{2 \times 2}</m>.</p></solution>
+    </task>
+  </example>
+
+  <definition xml:id="def-p2">
+    <title>The Vector Space of Polynomials</title>
+    <statement><p>
+        The vector space <m>P_2</m> consists of all polynomials with degree <em>at most</em> <m>2</m>:
+        <me>\left\{ a_2x^2 + a_1x + a_0 \; \middle| \; a_0, a_1, a_2 \text{ are in } \R \right\}</me>
+      </p></statement>
+  </definition>
+
+  <example xml:id="ex-p2">
+    <title>Polynomials as Vectors</title>
+    <introduction>
+      <p>
+        Think about the vector space <m>P_2</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Is <m>2x^2 + x + 1</m> a vector in <m>P_2</m>?</p></statement>
+      <solution><p>Yes! It has degree <m>2</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Is <m>-x + 5</m> a vector in <m>P_2</m>?</p></statement>
+      <solution><p>Yes! It only has degree <m>1</m>, but we said <em>at most</em> <m>2</m>. You can write it as <m>0x^2 - x + 5</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>What is the zero vector?</p></statement>
+      <solution><p>This is an interesting one! It's the polynomial <m>0x^2 + 0x + 0</m>, which is just <m>0</m>. Every vector space has something that we call the zero vector.</p></solution>
+    </task>
+    <task>
+      <statement><p>How do you add two vectors in <m>P_2</m>? Try adding <m>x^2 + 2x + 1</m> and <m>x - 5</m>.</p></statement>
+      <solution><p>
+          Just add the polynomials in the usual way:
+          <me>(x^2 + 2x + 1) + (x - 5) = x^2 + 3x - 4</me>
+          This is another vector in <m>P_2</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    You could go through and check that all ten axioms are true for both of these. That's something you can do for fun if you want to! We're just going to accept that they're vector spaces.
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-vector-space-examples">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>In <m>M_{2 \times 2}</m>, the vectors are <m>2 \times 2</m> matrices, and the zero vector is the matrix of all zeros.</p></li>
+        <li><p>In <m>P_2</m>, the vectors are polynomials with degree at most <m>2</m>, and the zero vector is the polynomial <m>0</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-vector-space-examples" iframe="question-form.html?page=Examples+of+Vector+Spaces" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-eigenvectors">
+  <title>The Meaning of Eigenvectors and Eigenvalues</title>
+
+  <p>
+    We're going to spend quite a bit of time on eigenvalues and eigenvectors, because they have a lot of really important applications! Here we learn what they mean, and what they look like in a linear transformation.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-eigenvectors">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="S9Alppuw49k" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <definition xml:id="def-eigenvector">
+    <title>Eigenvalues and Eigenvectors</title>
+    <statement><p>
+        A scalar <m>\lambda</m> is called an <term>eigenvalue</term> of an <m>n \times n</m> matrix <m>A</m> if there is a <em>nonzero</em> solution <m>\vec{v}</m> of
+        <me>A\vec{v} = \lambda \vec{v}.</me>
+        Such a vector <m>\vec{v}</m> is called an <term>eigenvector</term> corresponding to <m>\lambda</m>.
+      </p>
+      <p>
+        We can also say this in terms of a linear transformation <m>T: \R^n \to \R^n</m>. Then <m>\lambda</m> is an eigenvalue and <m>\vec{v}</m> is an eigenvector if <m>T(\vec{v}) = \lambda \vec{v}</m>.
+      </p></statement>
+  </definition>
+
+  <p>
+    This might not seem very interesting yet, but we're definitely going to explore it more! First, let's see how to check if something is an eigenvector.
+  </p>
+
+  <example xml:id="ex-check-eigenvector">
+    <title>Is It an Eigenvector?</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} 0 \amp 2 \\ 2 \amp 0 \end{bmatrix}</m>. To check a vector, multiply it by <m>A</m>, and see if you get a multiple of the vector you started with.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Show that <m>\vec{v} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}</m> is an eigenvector.</p></statement>
+      <solution><p>
+          <me>A\vec{v} = \begin{bmatrix} 0 \amp 2 \\ 2 \amp 0 \end{bmatrix}\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 \\ 2 \end{bmatrix} = 2\begin{bmatrix} 1 \\ 1 \end{bmatrix}</me>
+          So <m>A\vec{v} = 2\vec{v}</m>. That means <m>\vec{v}</m> is an eigenvector, and its eigenvalue is <m>\lambda = 2</m>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Show that <m>\vec{w} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</m> is <em>not</em> an eigenvector.</p></statement>
+      <solution><p>
+          <me>A\vec{w} = \begin{bmatrix} 0 \amp 2 \\ 2 \amp 0 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 4 \\ 2 \end{bmatrix}</me>
+          Is this a multiple of <m>\begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>? To get the top number, we would have to multiply by <m>4</m>. To get the bottom number, we would have to multiply by <m>1</m>. But you have to scale both components by the <em>same</em> amount! There is no possible <m>\lambda</m>, so <m>\vec{w}</m> is not an eigenvector.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    What does an eigenvector look like in a linear transformation? If <m>\vec{v}</m> is an eigenvector, then <m>T(\vec{v})</m> goes in the same direction as <m>\vec{v}</m>, but it's scaled by <m>\lambda</m>. (If <m>\lambda</m> is negative, it goes in the opposite direction.) Either way, <m>T(\vec{v})</m> stays <alert>along the same line</alert> as <m>\vec{v}</m>.
+  </p>
+
+  <image source="eigen-same-line" width="85%">
+      <shortdescription>Two graphs. Before: a vector v. After: T(v) equals lambda times v, which is longer and lies along the same line as v.</shortdescription>
+    </image>
+
+  <p>
+    <alert>Try it!</alert> Move the vector <m>\vec{v}</m> around, and watch what happens to <m>A\vec{v}</m>. When they line up, you found an eigenvector! Can you find eigenvectors with two different eigenvalues?
+  </p>
+
+  <interactive xml:id="interactive-eigenvector" iframe="interactive-eigenvector.html" width="100%" aspect="3:4">
+    <shortdescription>Graph of a vector v and the vector A times v. Controls pick the matrix and rotate or stretch v. A sentence below the graph says whether v is an eigenvector, and gives the eigenvalue when it is.</shortdescription>
+  </interactive>
+
+  <example xml:id="ex-eigen-visual">
+    <title>Finding Eigenvectors by Looking at a Picture</title>
+    <introduction>
+      <p>
+        Let <m>T: \R^2 \to \R^2</m> be the transformation that projects vectors onto the <m>x</m>-axis, and then scales them horizontally by a factor of <m>3</m>. We can find the eigenvectors just by looking at what happens to four types of vectors! Decide if each one is an eigenvector.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\vec{w}</m>, a nonzero vector that is <em>not</em> along an axis</p></statement>
+      <solution><p>
+          We project <m>\vec{w}</m> down onto the <m>x</m>-axis, and then stretch it. So <m>T(\vec{w})</m> and <m>\vec{w}</m> don't go in the same direction. It is <alert>not</alert> an eigenvector.
+        </p>
+        <image source="eigen-project-scale" width="95%">
+      <shortdescription>Before: the vector w is slanted, the vector v is along the x-axis, and the vector p is along the y-axis. After: T(w) and T(v) both lie along the x-axis, T(v) is three times as long as v, and T(p) is the zero vector.</shortdescription>
+    </image></solution>
+    </task>
+    <task>
+      <statement><p><m>\vec{v}</m>, a nonzero vector along the <m>x</m>-axis</p></statement>
+      <solution><p>Projecting doesn't change <m>\vec{v}</m>, because it's already on the <m>x</m>-axis. Then it becomes three times as long. So <m>T(\vec{v}) = 3\vec{v}</m>, which means that <m>\vec{v}</m> <alert>is</alert> an eigenvector with <m>\lambda = 3</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\vec{p}</m>, a nonzero vector along the <m>y</m>-axis</p></statement>
+      <solution><p>This one is kind of funny! Projecting <m>\vec{p}</m> onto the <m>x</m>-axis gives us the zero vector, and it stays the zero vector when we scale it. So <m>T(\vec{p}) = \vec{0} = 0\vec{p}</m>. That means <m>\vec{p}</m> <alert>is</alert> an eigenvector, with <m>\lambda = 0</m>. When an eigenvalue is <m>0</m>, the eigenvector gets sent to the zero vector.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\vec{0}</m>, the zero vector</p></statement>
+      <solution><p>We know that <m>T(\vec{0}) = \vec{0}</m>, which is true for any linear transformation. It kind of feels like this should count, because it stays the same! But what would the eigenvalue be? You could pick any <m>\lambda</m> you want. For example, <m>T(\vec{0}) = 10 \cdot \vec{0}</m>. That's why we don't allow it. By definition, <m>\vec{0}</m> is <alert>never</alert> an eigenvector.</p></solution>
+    </task>
+    <task>
+      <statement><p>Check your answers with the standard matrix of <m>T</m>.</p></statement>
+      <solution><p>The standard matrix is <m>A = \begin{bmatrix} 3 \amp 0 \\ 0 \amp 0 \end{bmatrix}</m>. For any <m>a</m> and <m>b</m>, <me>A\begin{bmatrix} a \\ 0 \end{bmatrix} = \begin{bmatrix} 3a \\ 0 \end{bmatrix} = 3\begin{bmatrix} a \\ 0 \end{bmatrix}</me> and <me>A\begin{bmatrix} 0 \\ b \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix} = 0\begin{bmatrix} 0 \\ b \end{bmatrix}.</me> It matches!</p></solution>
+    </task>
+  </example>
+
+  <warning xml:id="warn-zero-eigen">
+    <title>Don't Mix These Up!</title>
+    <p>
+      The <em>vector</em> <m>\vec{0}</m> <alert>cannot</alert> be an eigenvector. But the <em>number</em> <m>0</m> <alert>can</alert> be an eigenvalue!
+    </p>
+  </warning>
+
+  <fact xml:id="fact-zero-eigenvalue">
+    <title>Zero as an Eigenvalue</title>
+    <statement><p>
+        Having <m>0</m> as an eigenvalue is equivalent to <m>A</m> being <alert>singular</alert>.
+      </p></statement>
+  </fact>
+
+  <example xml:id="ex-why-zero-singular">
+    <title>Why is That True?</title>
+    <statement>
+      <p>
+        What does it mean for <m>0</m> to be an eigenvalue? Connect it to the null space.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        If <m>0</m> is an eigenvalue, then there is a nonzero <m>\vec{v}</m> where <m>A\vec{v} = 0\vec{v} = \vec{0}</m>. That's the same as saying that the null space contains nonzero vectors, which is equivalent to <m>A</m> being singular.
+      </p>
+    </solution>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-eigenvectors">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>\vec{v}</m> is an eigenvector of <m>A</m> if <m>\vec{v} \neq \vec{0}</m> and <m>A\vec{v} = \lambda \vec{v}</m>.</p></li>
+        <li><p><m>A\vec{v}</m> stays along the same line as <m>\vec{v}</m>, and it is scaled by <m>\lambda</m>.</p></li>
+        <li><p>The zero vector is never an eigenvector. But <m>0</m> can be an eigenvalue, and that means <m>A</m> is singular.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-eigenvectors" iframe="question-form.html?page=The+Meaning+of+Eigenvectors+and+Eigenvalues" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

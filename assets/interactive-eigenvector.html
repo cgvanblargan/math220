@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you find the eigenvectors?</title>
+<!-- Drag v (or use the sliders) and watch Av. When they are on the same line, v is an eigenvector. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.6.0/jsxgraph.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.6.0/jsxgraphcore.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.45; color: #2c3e50; }
+  main { padding: 12px; border: 1px solid #76838c; border-radius: 4px; }
+  #box { width: 100%; max-width: 440px; aspect-ratio: 1; margin: 0 auto 10px; border: 1px solid #76838c; background: #fff; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 8px 0; min-height: 34px; }
+  label { font-weight: bold; }
+  .b { color: #1a4e8a; } .r { color: #a3211a; }
+  select { font: inherit; max-width: 100%; padding: 5px 8px; border: 1px solid #76838c; border-radius: 3px; color: #2c3e50; background: #fff; }
+  input[type=range] { width: min(170px, 37vw); height: 24px; accent-color: #1a5276; }
+  output { min-width: 3.4em; font-weight: bold; }
+  .br { position: relative; padding: 2px 8px; font-weight: bold; }
+  .br::before, .br::after { content: ""; position: absolute; top: 0; bottom: 0; width: 7px; border: 2px solid #2c3e50; }
+  .br::before { left: 0; border-right: 0; } .br::after { right: 0; border-left: 0; }
+  table.m { border-collapse: collapse; } table.m td { padding: 1px 12px; text-align: center; min-width: 3em; }
+  .vals { text-align: center; font-weight: bold; margin: 6px 0; } .vals span { margin: 0 8px; white-space: nowrap; }
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  #msg { margin: 8px auto 0; max-width: 34em; padding: 8px 12px; background: #eef4f9; border-left: 4px solid #1a5276; }
+  #msg.yes { background: #e9f5ec; border-left-color: #1b6b3a; font-weight: bold; }
+</style>
+</head>
+<body>
+<main>
+  <div id="box" class="jxgbox" role="img" aria-describedby="msg"></div>
+  <div class="row"><label for="kind">Matrix A:</label><select id="kind"></select><div class="br"><table class="m" role="presentation"><tbody><tr><td id="a"></td><td id="b"></td></tr><tr><td id="c"></td><td id="d"></td></tr></tbody></table></div></div>
+  <div class="row"><label for="t">Direction of v:</label><input type="range" id="t" min="0" max="355" step="5"><output id="tout" for="t"></output></div>
+  <div class="row"><label for="r">Length of v:</label><input type="range" id="r" min="0.5" max="1.5" step="0.25"><output id="rout" for="r"></output></div>
+  <p class="vals"><span class="b" id="v1"></span> <span class="r" id="v2"></span></p>
+  <p id="msg" role="status"></p>
+</main>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+// name, matrix [a, b, c, d], eigenvector directions in degrees (0 to 175) with their eigenvalues, extra sentence
+var K = [
+  ["The first example", [0, 2, 2, 0], [[45, 2], [135, -2]]],
+  ["Project onto the x-axis, then scale by 3", [3, 0, 0, 0], [[0, 3], [90, 0]]],
+  ["Horizontal shear", [1, 1, 0, 1], [[0, 1]]],
+  ["Reflection over the y-axis", [-1, 0, 0, 1], [[0, -1], [90, 1]]],
+  ["Rotation by 90 degrees", [0, -1, 1, 0], []]
+];
+K.forEach(function (x, i) { var o = document.createElement("option"); o.value = i; o.textContent = x[0]; $("kind").appendChild(o); });
+var cur = 0, t = 15, r = 1;
+var num = function (x) { var q = Math.round(x * 100) / 100; if (q === 0) q = 0; return String(q).replace("-", "\u2212"); };
+var W = 4.8, BB = [-W, W, W, -W];
+var B = JXG.JSXGraph.initBoard("box", { boundingbox: BB, axis: false, keepaspectratio: true, showNavigation: false, showCopyright: false, pan: { enabled: false }, zoom: { wheel: false, pinch: false }, keyboard: { enabled: false } });
+var mix = function (o) { var q = { fixed: true, highlight: false }, k; for (k in o) q[k] = o[k]; return q; };
+for (var i = -4; i <= 4; i++) { B.create("segment", [[i, -W], [i, W]], mix({ strokeColor: "#dfe5ea", strokeWidth: 1 })); B.create("segment", [[-W, i], [W, i]], mix({ strokeColor: "#dfe5ea", strokeWidth: 1 })); }
+B.create("line", [[0, 0], [1, 0]], mix({ strokeColor: "#4a5560", strokeWidth: 1.5 })); B.create("line", [[0, 0], [0, 1]], mix({ strokeColor: "#4a5560", strokeWidth: 1.5 }));
+var v = function () { var a = t * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)]; };
+var Av = function () { var M = K[cur][1], p = v(); return [M[0] * p[0] + M[1] * p[1], M[2] * p[0] + M[3] * p[1]]; };
+var big = function () { var w = Av(); return Math.hypot(w[0], w[1]) > 0.01; };
+var hit = function () { var m = null; K[cur][2].forEach(function (e) { if (t % 180 === e[0]) m = e; }); return m; };
+B.create("line", [[0, 0], [function () { return v()[0]; }, function () { return v()[1]; }]], mix({ strokeColor: "#66717a", strokeWidth: 1.5, dash: 2 }));
+var hid = { visible: false, fixed: true, withLabel: false };
+var O = B.create("point", [0, 0], hid), P2 = B.create("point", [function () { return Av()[0]; }, function () { return Av()[1]; }], hid), P1 = B.create("point", [function () { return v()[0]; }, function () { return v()[1]; }], hid);
+B.create("arrow", [O, P2], mix({ strokeColor: "#a3211a", strokeWidth: 6, visible: big }));
+B.create("point", [0, 0], mix({ name: "", size: 6, strokeColor: "#a3211a", fillColor: "#a3211a", visible: function () { return !big(); } }));
+B.create("arrow", [O, P1], mix({ strokeColor: "#1a4e8a", strokeWidth: 3 }));
+var H = B.create("point", v(), { name: "", size: 9, strokeColor: "#1a4e8a", fillColor: "#1a4e8a", fillOpacity: 0.35, strokeWidth: 2, highlightFillColor: "#1a4e8a", highlightStrokeColor: "#1a4e8a", showInfobox: false });
+var lab = function (f, s, c, d) { B.create("text", [function () { var p = f(), n = Math.hypot(p[0], p[1]) || 1; return Math.max(-3.9, Math.min(3.9, n < 0.02 ? 0.6 : p[0] + p[0] / n * 0.3 - p[1] / n * d)); }, function () { var p = f(), n = Math.hypot(p[0], p[1]) || 1; return Math.max(-4, Math.min(4, n < 0.02 ? -0.5 : p[1] + p[1] / n * 0.3 + p[0] / n * d)); }, s], mix({ fontSize: 18, anchorX: "middle", anchorY: "middle", strokeColor: c, cssStyle: "font-weight:bold;font-family:Georgia,serif;background:rgba(255,255,255,.8);padding:0 2px" })); };
+lab(v, "v", "#1a4e8a", 0.45); lab(Av, "Av", "#a3211a", -0.45);
+function say() {
+  var h = hit();
+  if (h) {
+    var s = "Yes! v is an eigenvector, and the eigenvalue is " + num(h[1]) + ". ";
+    if (h[1] === 0) return s + "Av is the zero vector.";
+    if (h[1] === 1) return s + "Av is the same as v!";
+    return s + (h[1] < 0 ? "Av is on the same line as v, but it goes in the opposite direction." : "Av goes in the same direction as v.");
+  }
+  if (!K[cur][2].length) return "v and Av are not on the same line, so v is not an eigenvector. Do you think this matrix has any real eigenvectors?";
+  return "v and Av are not on the same line, so v is not an eigenvector. Keep looking!";
+}
+function draw(moved) {
+  var M = K[cur][1], p = v(), w = Av(), h = hit();
+  if (!moved) H.setPosition(JXG.COORDS_BY_USER, p);
+  $("t").value = t; $("r").value = r; $("tout").textContent = t + "\u00b0"; $("rout").textContent = num(r);
+  $("t").setAttribute("aria-valuetext", t + " degrees"); 
+  ["a", "b", "c", "d"].forEach(function (q, j) { $(q).textContent = num(M[j]); });
+  $("v1").textContent = "v = (" + num(p[0]) + ", " + num(p[1]) + ")"; $("v2").textContent = "Av = (" + num(w[0]) + ", " + num(w[1]) + ")";
+  $("box").setAttribute("aria-label", "Graph of v = (" + num(p[0]) + ", " + num(p[1]) + ") and A times v = (" + num(w[0]) + ", " + num(w[1]) + ").");
+  var m = say(); if ($("msg").textContent !== m) $("msg").textContent = m; $("msg").className = h ? "yes" : "";
+  B.fullUpdate(); fit();
+}
+H.on("drag", function () {   // snaps to every 5 degrees, so the exact directions are easy to hit
+  var x = H.X(), y = H.Y(), n = Math.hypot(x, y); if (n < 0.05) return;
+  t = ((Math.round(Math.atan2(y, x) * 180 / Math.PI / 5) * 5) + 360) % 360; r = Math.max(0.5, Math.min(1.5, Math.round(n * 4) / 4)); draw(true);
+});
+H.on("up", function () { draw(); });
+$("kind").addEventListener("change", function () { cur = +this.value; t = 15; r = 1; draw(); });
+$("t").addEventListener("input", function () { t = +this.value; draw(); });
+$("r").addEventListener("input", function () { r = +this.value; draw(); });
+function fit() { try { var f = window.frameElement; if (f) { f.style.width = "100%"; f.style.aspectRatio = "auto"; f.style.height = document.querySelector("main").offsetHeight + 4 + "px"; } } catch (err) {} }
+window.addEventListener("resize", function () { var b = $("box"); B.resizeContainer(b.clientWidth, b.clientHeight, true); B.setBoundingBox(BB, true); fit(); });
+new ResizeObserver(fit).observe(document.querySelector("main"));
+draw();
+</script>
+</body>
+</html>

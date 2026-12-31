@@ -55,7 +55,7 @@
   <remark xml:id="warn-row-vs-column-space">
     <title>Rows and Columns Behave Differently</title>
     <p>
-      Row operations can change the column space, but they don't change its <em>dimension</em>. The row space is even better, because it doesn't change at all!
+      Row operations can change the column space, but they don't change its <em>dimension</em>. For example, the span of the columns could be a plane before and a plane after, but it might be a <em>different</em> plane! The row space is even better, because it doesn't change at all!
     </p>
   </remark>
 

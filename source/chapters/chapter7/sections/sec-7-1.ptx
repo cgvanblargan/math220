@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-7-1" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Eigenvalues and Eigenvectors</title>
+
+  <introduction>
+    <p>
+      We learn what eigenvalues and eigenvectors are, and then how to find them.
+    </p>
+  </introduction>
+
+  <xi:include href="./7-1/sec1-meaning.ptx"/>
+  <xi:include href="./7-1/sec2-eigenvalues.ptx"/>
+  <xi:include href="./7-1/sec3-multiplicity.ptx"/>
+  <xi:include href="./7-1/sec4-eigenvectors.ptx"/>
+  <xi:include href="./7-1/practice.ptx"/>
+  <xi:include href="./7-1/homework.ptx"/>
+</section>

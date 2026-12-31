@@ -56,10 +56,20 @@
         </p></solution>
     </task>
     <task>
+      <title>Why does it swap the rows?</title>
+      <statement><p>Look at the first row of <m>E</m>, which is <m>0, 1</m>. What does it do when you multiply it by <m>A</m>?</p></statement>
+      <solution><p>
+          The <m>0</m> gets rid of row 1 of <m>A</m>, and the <m>1</m> pulls out row 2. So the first row of <m>EA</m> is row 2 of <m>A</m>! The second row of <m>E</m> is <m>1, 0</m>, so it does the opposite. It pulls out row 1 of <m>A</m>.
+        </p></solution>
+    </task>
+    <task>
       <title>Step 3: Undo it</title>
       <statement><p>Find <m>E^{-1}</m>. How do you undo a swap?</p></statement>
       <solution><p>
           Swap them back! So <m>E^{-1} = \begin{bmatrix} 0 \amp 1 \\ 1 \amp 0 \end{bmatrix}</m>. In this case, it's the same as <m>E</m>.
+        </p>
+        <p>
+          Why does this give us <m>E^{-1}E = I_2</m>? Remember that <m>E</m> is just <m>I_2</m> with its rows swapped. When we multiply by <m>E^{-1}</m>, it swaps them back, so we get <m>I_2</m> again!
         </p></solution>
     </task>
   </example>

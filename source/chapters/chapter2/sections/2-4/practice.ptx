@@ -37,4 +37,10 @@
       <solution><p>There are <m>3</m> vectors in the basis, and the vectors have <m>4</m> components. So <m>W</m> is a <m>3</m>-dimensional space living in <m>\R^4</m>.</p></solution>
     </task>
   </exercise>
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-practice-2-4" iframe="question-form.html?set=Practice+Problems" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
 </exercises>

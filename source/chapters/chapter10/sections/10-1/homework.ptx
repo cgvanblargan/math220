@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-10-1">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-10-1-svd">
+    <title>Using an SVD</title>
+    <introduction>
+      <p>
+        The factorization given below is a singular value decomposition (SVD) of a matrix <m>A</m>, where <m>A = U\Sigma V^T</m>:
+        <me>\begin{aligned} U \amp = \begin{bmatrix} \frac{5}{\sqrt{30}} \amp 0 \amp \frac{1}{\sqrt{6}} \\[3pt] \frac{2}{\sqrt{30}} \amp \frac{1}{\sqrt{5}} \amp -\frac{2}{\sqrt{6}} \\[3pt] \frac{1}{\sqrt{30}} \amp -\frac{2}{\sqrt{5}} \amp -\frac{1}{\sqrt{6}} \end{bmatrix} \\[8pt] \Sigma \amp = \begin{bmatrix} \sqrt{6} \amp 0 \\ 0 \amp 1 \\ 0 \amp 0 \end{bmatrix} \\[8pt] V^T \amp = \begin{bmatrix} \frac{2}{\sqrt{5}} \amp \frac{1}{\sqrt{5}} \\[3pt] \frac{1}{\sqrt{5}} \amp -\frac{2}{\sqrt{5}} \end{bmatrix} \end{aligned}</me>
+        Use the SVD to answer the following questions.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Verify that <m>U</m> and <m>V</m> are orthogonal matrices.</p></statement>
+      <answer><p>For each matrix, the dot product of any two different columns is <m>0</m>, and each column has length <m>1</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>What is the size of <m>A</m>? What is the size of <m>A^TA</m>?</p></statement>
+      <answer><p><m>A</m> is <m>3 \times 2</m>, and <m>A^TA</m> is <m>2 \times 2</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>What is the rank of <m>A</m>?</p></statement>
+      <answer><p><m>2</m></p></answer>
+    </task>
+    <task>
+      <statement><p>What are the eigenvalues of <m>A^TA</m>? How do you know that these are <em>all</em> of the eigenvalues (unlike in the video in <xref ref="subsec-svd" text="title"/>)? Hint: you must look at the size of <m>A^TA</m>.</p></statement>
+      <answer><p><m>6</m> and <m>1</m>. A <m>2 \times 2</m> matrix has at most two eigenvalues, and we found two.</p></answer>
+    </task>
+    <task>
+      <statement><p>Using the SVD, express <m>A</m> as a sum of rank <m>1</m> matrices. (You can leave your matrices as a product of column and row vectors.) This part should not involve any computation.</p></statement>
+      <answer><p><me>\begin{aligned} A = \; \amp \sqrt{6}\begin{bmatrix} \frac{5}{\sqrt{30}} \\[2pt] \frac{2}{\sqrt{30}} \\[2pt] \frac{1}{\sqrt{30}} \end{bmatrix}\begin{bmatrix} \frac{2}{\sqrt{5}} \amp \frac{1}{\sqrt{5}} \end{bmatrix} \\[6pt] \amp + 1\begin{bmatrix} 0 \\[2pt] \frac{1}{\sqrt{5}} \\[2pt] -\frac{2}{\sqrt{5}} \end{bmatrix}\begin{bmatrix} \frac{1}{\sqrt{5}} \amp -\frac{2}{\sqrt{5}} \end{bmatrix} \end{aligned}</me></p></answer>
+    </task>
+    <task>
+      <statement><p>Find the rank <m>1</m> approximation of <m>A</m>.</p></statement>
+      <answer><p><m>\begin{bmatrix} 2 \amp 1 \\[2pt] \frac{4}{5} \amp \frac{2}{5} \\[2pt] \frac{2}{5} \amp \frac{1}{5} \end{bmatrix}</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-10-1-determinant">
+    <title>Singular Values and the Determinant</title>
+    <introduction>
+      <p>
+        Suppose <m>A</m> is a square matrix, and <m>A = U\Sigma V^T</m> is a singular value decomposition of <m>A</m>. In this question, you will show that <m>|\det(A)|</m> is the product of the singular values of <m>A</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>If <m>Q</m> is an orthogonal matrix, then <m>Q^TQ = I_n</m>. Take the determinant of both sides, and use the properties of determinants to show that <m>\det(Q) = \pm 1</m>.</p></statement>
+      <answer><p><m>\det(Q^T)\det(Q) = (\det(Q))^2 = 1</m>, so <m>\det(Q) = \pm 1</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>What is <m>\det(\Sigma)</m>?</p></statement>
+      <answer><p><m>\Sigma</m> is a diagonal matrix here, so its determinant is <m>\sigma_1\sigma_2 \cdots \sigma_n</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>Put these together to find <m>|\det(A)|</m>.</p></statement>
+      <answer><p><m>\det(A) = \det(U)\det(\Sigma)\det(V^T) = \pm\sigma_1\sigma_2 \cdots \sigma_n</m>, so <m>|\det(A)| = \sigma_1\sigma_2 \cdots \sigma_n</m>.</p></answer>
+    </task>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-homework-10-1" iframe="question-form.html?set=Homework" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>

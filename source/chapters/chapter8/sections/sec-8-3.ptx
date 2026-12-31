@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-8-3" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Eigenvectors and Populations</title>
+
+  <introduction>
+    <p>
+      We use eigenvalues and eigenvectors to predict what happens to a population, even after a really long time!
+    </p>
+  </introduction>
+
+  <xi:include href="./8-3/sec1-iterates.ptx"/>
+  <xi:include href="./8-3/sec2-population-example.ptx"/>
+  <xi:include href="./8-3/sec3-long-term.ptx"/>
+  <xi:include href="./8-3/sec4-long-term-example.ptx"/>
+  <xi:include href="./8-3/practice.ptx"/>
+  <xi:include href="./8-3/homework.ptx"/>
+</section>

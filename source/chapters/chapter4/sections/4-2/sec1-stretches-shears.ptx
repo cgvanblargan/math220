@@ -45,6 +45,10 @@
     </task>
   </example>
 
+  <p>
+    Why do we only look at the unit square? Linear transformations are really well-behaved! If you understand what happens to the unit square, you basically understand what happens to everything.
+  </p>
+
   <fact xml:id="fact-stretches">
     <title>Stretches and Shrinks</title>
     <statement><p>
@@ -52,6 +56,10 @@
         <ul><li><p><m>\begin{bmatrix} k \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} ka \\ b \end{bmatrix}</m> is a <term>horizontal stretch</term> if <m>k \gt 1</m>, and a <term>horizontal shrink</term> if <m>0 \lt k \lt 1</m>.</p></li><li><p><m>\begin{bmatrix} 1 \amp 0 \\ 0 \amp k \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} a \\ kb \end{bmatrix}</m> is a <term>vertical stretch</term> if <m>k \gt 1</m>, and a <term>vertical shrink</term> if <m>0 \lt k \lt 1</m>.</p></li></ul>
       </p></statement>
   </fact>
+
+  <p>
+    Look at how the multiplication works. In <m>\begin{bmatrix} k \amp 0 \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix}</m>, the <m>k</m> lines up with the <m>a</m>, and the zeros get rid of everything else.
+  </p>
 
   <p>
     You might also see these called expansions and contractions.
@@ -93,6 +101,10 @@
         <ul><li><p><m>\begin{bmatrix} 1 \amp k \\ 0 \amp 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} a+kb \\ b \end{bmatrix}</m> is a <term>horizontal shear</term>. The vector <m>\vec{e}_1</m> stays the same.</p></li><li><p><m>\begin{bmatrix} 1 \amp 0 \\ k \amp 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} a \\ ka+b \end{bmatrix}</m> is a <term>vertical shear</term>. The vector <m>\vec{e}_2</m> stays the same.</p></li></ul>
       </p></statement>
   </fact>
+
+  <p>
+    A shear matrix is almost the identity matrix, except for the <m>k</m> in the corner. Shears are probably the least intuitive of all of these, so it's okay if they seem a little funky!
+  </p>
 
   <p>
     Here is the vertical shear with <m>A = \begin{bmatrix} 1 \amp 0 \\ 2 \amp 1 \end{bmatrix}</m>. This time, <m>\vec{e}_2</m> stays the same, and <m>\vec{e}_1</m> goes to <m>\begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>.

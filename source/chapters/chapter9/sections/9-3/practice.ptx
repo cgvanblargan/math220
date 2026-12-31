@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-9-3">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-9-3-orthogonal">
+    <title>Is It an Orthogonal Matrix?</title>
+    <introduction>
+      <p>
+        Determine if each matrix is an orthogonal matrix. If it is, find its inverse.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{bmatrix} \frac{3}{5} \amp -\frac{4}{5} \\[2pt] \frac{4}{5} \amp \frac{3}{5} \end{bmatrix}</m></p></statement>
+      <solution><p>
+          Yes! The columns are orthogonal, because <m>-\frac{12}{25} + \frac{12}{25} = 0</m>. They both have length <m>1</m>, because <m>\frac{9}{25} + \frac{16}{25} = 1</m>. The inverse is just the transpose:
+          <me>\begin{bmatrix} \frac{3}{5} \amp \frac{4}{5} \\[2pt] -\frac{4}{5} \amp \frac{3}{5} \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 1 \amp -1 \\ 1 \amp 1 \end{bmatrix}</m></p></statement>
+      <solution><p>No. The columns are orthogonal, but they both have length <m>\sqrt{2}</m>. Remember, an orthogonal matrix has to have ortho<em>normal</em> columns!</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-9-3-diagonalize">
+    <title>Diagonalizing a Matrix</title>
+    <introduction>
+      <p>
+        Suppose <m>A = \begin{bmatrix} 1 \amp 0 \\ 6 \amp -1 \end{bmatrix}</m>. The eigenvalues are <m>\lambda_1 = 1</m> and <m>\lambda_2 = -1</m>, with eigenvectors <m>\vec{v}_1 = \begin{bmatrix} 1 \\ 3 \end{bmatrix}</m> and <m>\vec{v}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Diagonalize <m>A</m>.</p></statement>
+      <solution><p>
+          Put the eigenvectors into <m>P</m> and the eigenvalues into <m>D</m>, in the same order:
+          <me>P = \begin{bmatrix} 1 \amp 0 \\ 3 \amp 1 \end{bmatrix}, \quad D = \begin{bmatrix} 1 \amp 0 \\ 0 \amp -1 \end{bmatrix}</me>
+          Then use the formula for the inverse of a <m>2 \times 2</m> matrix:
+          <me>P^{-1} = \frac{1}{1 - 0}\begin{bmatrix} 1 \amp 0 \\ -3 \amp 1 \end{bmatrix} = \begin{bmatrix} 1 \amp 0 \\ -3 \amp 1 \end{bmatrix}</me>
+          So the diagonalization is
+          <me>A = \begin{bmatrix} 1 \amp 0 \\ 3 \amp 1 \end{bmatrix}\begin{bmatrix} 1 \amp 0 \\ 0 \amp -1 \end{bmatrix}\begin{bmatrix} 1 \amp 0 \\ -3 \amp 1 \end{bmatrix}.</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Use this to find a formula for <m>A^k</m>.</p></statement>
+      <solution><p>
+          Just take powers of the diagonal entries of <m>D</m>:
+          <me>A^k = \begin{bmatrix} 1 \amp 0 \\ 3 \amp 1 \end{bmatrix}\begin{bmatrix} 1^k \amp 0 \\ 0 \amp (-1)^k \end{bmatrix}\begin{bmatrix} 1 \amp 0 \\ -3 \amp 1 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-9-3-not">
+    <title>Can You Diagonalize It?</title>
+    <statement>
+      <p>
+        Diagonalize the matrix <m>\begin{bmatrix} 2 \amp 1 \\ 0 \amp 2 \end{bmatrix}</m>, if possible.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        The matrix is in echelon form, so the only eigenvalue is <m>\lambda = 2</m>. To find the eigenvectors, subtract <m>2</m> along the diagonal:
+        <me>\left[\begin{array}{rr|r} 0 \amp 1 \amp 0 \\ 0 \amp 0 \amp 0 \end{array}\right]</me>
+        So <m>v_2 = 0</m> and <m>v_1</m> is free. The eigenspace is <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 0 \end{bmatrix} \right\}</m>, which is only one-dimensional. We would need two linearly independent eigenvectors to get an eigenbasis for <m>\R^2</m>. So this matrix is <alert>not diagonalizable</alert>.
+      </p>
+    </solution>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-practice-9-3" iframe="question-form.html?set=Practice+Problems" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>

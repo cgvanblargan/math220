@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-subspace-examples">
+  <title>Examples of Subspaces</title>
+
+  <p>
+    The definition doesn't really make a lot of sense until you see some examples! We go through four of them. Some are subspaces, and some are not.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-subspace-examples">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="EOPPDF0JjVY" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    Here's something to keep in mind for all of these. To show that something <em>is</em> a subspace, you have to show that the criteria are true for <em>any</em> vectors you could pick. To show that it's <em>not</em> a subspace, you only need <alert>one example</alert> where something goes wrong!
+  </p>
+
+  <example xml:id="ex-subspace-bb">
+    <title>Vectors Where Both Components are the Same</title>
+    <introduction>
+      <p>
+        Show that <m>H = \left\{ \begin{bmatrix} b \\ b \end{bmatrix} \; \middle| \; b \text{ is in } \R \right\}</m> is a subspace of <m>\R^2</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Get a feel for it</title>
+      <statement><p>What are some of the vectors in <m>H</m>?</p></statement>
+      <solution><p>Pick some numbers for <m>b</m>. You could have <m>\begin{bmatrix} 1 \\ 1 \end{bmatrix}</m>, <m>\begin{bmatrix} -5 \\ -5 \end{bmatrix}</m>, or <m>\begin{bmatrix} 0 \\ 0 \end{bmatrix}</m>.</p></solution>
+    </task>
+    <task>
+      <title>Criterion 1</title>
+      <statement><p>Is the zero vector in <m>H</m>?</p></statement>
+      <solution><p>Yes! We just saw that when <m>b = 0</m>, we get <m>\begin{bmatrix} 0 \\ 0 \end{bmatrix}</m>.</p></solution>
+    </task>
+    <task>
+      <title>Criterion 2</title>
+      <statement><p>Is <m>H</m> closed under vector addition? Before you do any math, what do you think?</p></statement>
+      <solution><p>
+          Take <em>any</em> two vectors in <m>H</m>, and add them:
+          <me>\begin{bmatrix} b_1 \\ b_1 \end{bmatrix} + \begin{bmatrix} b_2 \\ b_2 \end{bmatrix} = \begin{bmatrix} b_1 + b_2 \\ b_1 + b_2 \end{bmatrix}</me>
+          The two components are still the same as each other, so the sum is in <m>H</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Criterion 3</title>
+      <statement><p>Is <m>H</m> closed under scalar multiplication?</p></statement>
+      <solution><p>
+          Take any vector in <m>H</m> and any scalar <m>c</m>:
+          <me>c\begin{bmatrix} b_1 \\ b_1 \end{bmatrix} = \begin{bmatrix} cb_1 \\ cb_1 \end{bmatrix}</me>
+          The components are the same, so this is in <m>H</m>. All three criteria are true, so <m>H</m> <alert>is a subspace</alert> of <m>\R^2</m>!
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-subspace-b2">
+    <title>Vectors with a 2 in the Second Component</title>
+    <statement>
+      <p>
+        Show that <m>H = \left\{ \begin{bmatrix} b \\ 2 \end{bmatrix} \; \middle| \; b \text{ is in } \R \right\}</m> is <em>not</em> a subspace of <m>\R^2</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Some of the vectors in <m>H</m> are <m>\begin{bmatrix} 5 \\ 2 \end{bmatrix}</m>, <m>\begin{bmatrix} 0 \\ 2 \end{bmatrix}</m>, and <m>\begin{bmatrix} -1 \\ 2 \end{bmatrix}</m>. Is the zero vector in <m>H</m>? Definitely not! There's always a <m>2</m> in the second component, so you can never get <m>\begin{bmatrix} 0 \\ 0 \end{bmatrix}</m>. The first criterion fails, so <m>H</m> is <alert>not a subspace</alert>.
+      </p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-subspace-diagonal">
+    <title>Diagonal Matrices</title>
+    <introduction>
+      <p>
+        Let <m>H</m> be the set of all diagonal <m>2 \times 2</m> matrices, <m>\left\{ \begin{bmatrix} a_{11} \amp 0 \\ 0 \amp a_{22} \end{bmatrix} \; \middle| \; a_{11}, a_{22} \text{ are in } \R \right\}</m>. Is <m>H</m> a subspace of <m>M_{2 \times 2}</m>?
+      </p>
+    </introduction>
+    <task>
+      <title>Criterion 1</title>
+      <statement><p>Is the zero vector in <m>H</m>?</p></statement>
+      <solution><p>The zero vector is the zero matrix, <m>\begin{bmatrix} 0 \amp 0 \\ 0 \amp 0 \end{bmatrix}</m>. If we make both of the diagonal entries <m>0</m>, that's what we get. So yes!</p></solution>
+    </task>
+    <task>
+      <title>Criterion 2</title>
+      <statement><p>Is <m>H</m> closed under vector addition?</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \amp \begin{bmatrix} a_{11} \amp 0 \\ 0 \amp a_{22} \end{bmatrix} + \begin{bmatrix} b_{11} \amp 0 \\ 0 \amp b_{22} \end{bmatrix} \\[4pt] \amp = \begin{bmatrix} a_{11} + b_{11} \amp 0 \\ 0 \amp a_{22} + b_{22} \end{bmatrix} \end{aligned}</me>
+          The entries that aren't on the diagonal are still <m>0</m>, so the sum is still a diagonal matrix. Yes!
+        </p></solution>
+    </task>
+    <task>
+      <title>Criterion 3</title>
+      <statement><p>Is <m>H</m> closed under scalar multiplication?</p></statement>
+      <solution><p>
+          <me>c\begin{bmatrix} a_{11} \amp 0 \\ 0 \amp a_{22} \end{bmatrix} = \begin{bmatrix} ca_{11} \amp 0 \\ 0 \amp ca_{22} \end{bmatrix}</me>
+          This is still a diagonal matrix. So all three are true, and <m>H</m> <alert>is a subspace</alert> of <m>M_{2 \times 2}</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-subspace-det-zero">
+    <title>Matrices with Determinant 0</title>
+    <introduction>
+      <p>
+        Let <m>H</m> be the set of all <m>2 \times 2</m> matrices <m>A</m> where <m>\det(A) = 0</m>. Is <m>H</m> a subspace of <m>M_{2 \times 2}</m>? This is kind of an interesting one!
+      </p>
+    </introduction>
+    <task>
+      <title>Criterion 1</title>
+      <statement><p>Is the zero vector in <m>H</m>?</p></statement>
+      <solution><p>The zero vector is <m>\begin{bmatrix} 0 \amp 0 \\ 0 \amp 0 \end{bmatrix}</m>, and its determinant is <m>0</m>. So yes!</p></solution>
+    </task>
+    <task>
+      <title>Criterion 2</title>
+      <statement><p>It turns out that <m>H</m> is <em>not</em> closed under vector addition. Can you find two matrices in <m>H</m> where the sum is not in <m>H</m>? Try to find an example on your own first!</p></statement>
+      <solution><p>
+          Here's an easy one. Let
+          <me>\vec{u} = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 0 \end{bmatrix} \quad \text{and} \quad \vec{v} = \begin{bmatrix} 0 \amp 0 \\ 0 \amp 1 \end{bmatrix}.</me>
+          Both of these have determinant <m>0</m>, so they're both in <m>H</m>. But when we add them, we get
+          <me>\vec{u} + \vec{v} = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \end{bmatrix}.</me>
+          That's the identity matrix, which has determinant <m>1</m>. So <m>\vec{u} + \vec{v}</m> is not in <m>H</m>! The second criterion fails, so <m>H</m> is <alert>not a subspace</alert>.
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-subspace-examples">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Check the zero vector first. If it's not in <m>H</m>, then you're already done, and <m>H</m> is not a subspace!</p></li>
+        <li><p>To show that <m>H</m> is a subspace, use <em>any</em> two vectors in <m>H</m>, not specific ones.</p></li>
+        <li><p>To show that <m>H</m> is not a subspace, you just need one example where a criterion fails.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-subspace-examples" iframe="question-form.html?page=Examples+of+Subspaces" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

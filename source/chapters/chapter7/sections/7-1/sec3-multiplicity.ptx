@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-multiplicity">
+  <title>Multiplicities of Eigenvalues</title>
+
+  <p>
+    We look back at the last three examples to see how many eigenvalues a matrix can have. Then we find the eigenvalues of some <m>3 \times 3</m> matrices!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-multiplicity">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="75de7wLBtfw" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <fact xml:id="fact-eigenvalues-2x2">
+    <title>Eigenvalues of 2x2 Matrices</title>
+    <statement><p>
+        We've seen that a <m>2 \times 2</m> matrix can have:
+        <ul><li><p><alert>Two distinct real eigenvalues.</alert> For example, <m>\begin{bmatrix} 2 \amp 7 \\ 7 \amp 2 \end{bmatrix}</m> has <m>\lambda = 9</m> and <m>\lambda = -5</m>.</p></li><li><p><alert>One repeated real eigenvalue.</alert> For example, <m>\begin{bmatrix} 2 \amp 1 \\ -1 \amp 4 \end{bmatrix}</m> only has <m>\lambda = 3</m>.</p></li><li><p><alert>Two distinct complex eigenvalues.</alert> For example, <m>\begin{bmatrix} 5 \amp 3 \\ -4 \amp 4 \end{bmatrix}</m> has no real eigenvalues.</p></li></ul>
+      </p></statement>
+  </fact>
+
+  <p>
+    These are the only three possibilities, and it's pretty easy to see why. For a <m>2 \times 2</m> matrix, the characteristic polynomial is always a quadratic. And these are the three types of roots that a quadratic can have!
+  </p>
+
+  <definition xml:id="def-multiplicity">
+    <title>Algebraic Multiplicity</title>
+    <statement><p>
+        The <term>algebraic multiplicity</term> of an eigenvalue <m>\lambda</m> is its multiplicity as a root of the characteristic equation. In other words, it's the number of times that its factor shows up in the characteristic polynomial.
+      </p></statement>
+  </definition>
+
+  <example xml:id="ex-multiplicity-2x2">
+    <title>Finding Multiplicities</title>
+    <introduction>
+      <p>
+        State the multiplicity of each eigenvalue.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{bmatrix} 2 \amp 7 \\ 7 \amp 2 \end{bmatrix}</m>, where the characteristic equation is <m>(\lambda - 9)(\lambda + 5) = 0</m></p></statement>
+      <solution><p>Each factor only shows up once. So <m>\lambda = 9</m> has multiplicity <m>1</m>, and <m>\lambda = -5</m> has multiplicity <m>1</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 2 \amp 1 \\ -1 \amp 4 \end{bmatrix}</m>, where the characteristic equation is <m>(\lambda - 3)(\lambda - 3) = 0</m></p></statement>
+      <solution><p>The factor <m>\lambda - 3</m> shows up twice. So <m>\lambda = 3</m> has multiplicity <m>2</m>.</p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-eigenvalues-echelon">
+    <title>A Matrix in Echelon Form</title>
+    <introduction>
+      <p>
+        Find the eigenvalues of <m>A = \begin{bmatrix} 4 \amp -2 \amp 5 \\ 0 \amp 3 \amp 1 \\ 0 \amp 0 \amp 2 \end{bmatrix}</m> and their multiplicities.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Subtract <m>\lambda</m> along the diagonal, and take the determinant.</p></statement>
+      <solution><p>
+          This matrix is in echelon form, so the determinant is just the product of the diagonal entries. It's a super easy determinant!
+          <me>\begin{aligned} \amp \begin{vmatrix} 4-\lambda \amp -2 \amp 5 \\ 0 \amp 3-\lambda \amp 1 \\ 0 \amp 0 \amp 2-\lambda \end{vmatrix} \\[6pt] \amp = (4 - \lambda)(3 - \lambda)(2 - \lambda) \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>What are the eigenvalues?</p></statement>
+      <solution><p>Set it equal to <m>0</m>. The eigenvalues are <m>\lambda = 4</m>, <m>\lambda = 3</m>, and <m>\lambda = 2</m>. Each one has multiplicity <m>1</m>, because each factor only shows up once. Notice that these are exactly the numbers on the diagonal of <m>A</m>!</p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-eigenvalues-3x3">
+    <title>A Matrix That is Not in Echelon Form</title>
+    <introduction>
+      <p>
+        Find the eigenvalues of <m>A = \begin{bmatrix} -5 \amp 2 \amp -6 \\ 2 \amp -2 \amp 3 \\ 4 \amp -2 \amp 5 \end{bmatrix}</m> and their multiplicities. This one is more of a computation, so it's good practice with determinants! Try it on your own, and then compare.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>Use a cofactor expansion along the first row of <m>A - \lambda I_3</m>.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \amp \begin{vmatrix} -5-\lambda \amp 2 \amp -6 \\ 2 \amp -2-\lambda \amp 3 \\ 4 \amp -2 \amp 5-\lambda \end{vmatrix} \\[6pt] \amp = (-5 - \lambda)\begin{vmatrix} -2-\lambda \amp 3 \\ -2 \amp 5-\lambda \end{vmatrix} \\[6pt] \amp - 2\begin{vmatrix} 2 \amp 3 \\ 4 \amp 5-\lambda \end{vmatrix} \\[6pt] \amp - 6\begin{vmatrix} 2 \amp -2-\lambda \\ 4 \amp -2 \end{vmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>Simplify each piece.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \amp (-5 - \lambda)(\lambda^2 - 3\lambda - 4) \\ \amp \quad - 2(-2\lambda - 2) - 6(4\lambda + 4) \\[6pt] \amp = (-5 - \lambda)(\lambda + 1)(\lambda - 4) \\ \amp \quad + 4(\lambda + 1) - 24(\lambda + 1) \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3</title>
+      <statement><p>Every term has a factor of <m>\lambda + 1</m>. Factor it out!</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \amp (\lambda + 1)\big[(-5 - \lambda)(\lambda - 4) + 4 - 24\big] \\ \amp = (\lambda + 1)(-\lambda^2 - \lambda) \\ \amp = (\lambda + 1)(-\lambda)(\lambda + 1) \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 4</title>
+      <statement><p>What are the eigenvalues and their multiplicities?</p></statement>
+      <solution><p>Set the characteristic polynomial equal to <m>0</m>. There are two factors of <m>\lambda + 1</m>, so <m>\lambda = -1</m> has multiplicity <m>2</m>. There is only one factor of <m>-\lambda</m>, so <m>\lambda = 0</m> has multiplicity <m>1</m>.</p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-multiplicity">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>The multiplicity of an eigenvalue is how many times its factor shows up in the characteristic polynomial.</p></li>
+        <li><p>A <m>2 \times 2</m> matrix has two distinct real eigenvalues, one repeated real eigenvalue, or two complex eigenvalues.</p></li>
+        <li><p>If a matrix is in echelon form, the eigenvalues are the numbers on the diagonal.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-multiplicity" iframe="question-form.html?page=Multiplicities+of+Eigenvalues" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

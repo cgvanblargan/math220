@@ -72,4 +72,10 @@
       <answer><p>Answers will vary. For the example in part (a), <m>(a, b, c) = \left(\frac{1}{2}, 1, \frac{3}{2}\right)</m>.</p></answer>
     </task>
   </exercise>
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-homework-2-4" iframe="question-form.html?set=Homework" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
 </exercises>

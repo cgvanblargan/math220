@@ -36,6 +36,10 @@
       </p></statement>
   </theorem>
 
+  <p>
+    Where does the rank of <m>n</m> come from? The rank-nullity theorem says that <m>\text{rank} + \text{nullity} = n</m>. So if the nullity is <m>0</m>, the rank has to be <m>n</m>.
+  </p>
+
   <example xml:id="ex-why-one-to-one">
     <title>Why is Nullity 0 Enough?</title>
     <statement>
@@ -88,6 +92,15 @@
         </p></solution>
     </task>
   </example>
+
+  <p>
+    Look back at the rank in all three examples:
+    <ul>
+      <li><p>In the first one, the rank matched the dimension of the codomain, but not the domain. It was only onto.</p></li>
+      <li><p>In the second one, the rank matched the dimension of the domain, but not the codomain. It was only one-to-one.</p></li>
+      <li><p>In the last one, it matched both. So it was both!</p></li>
+    </ul>
+  </p>
 
   <p>
     This isn't really a whole new thing to memorize! It's the same rule we used in <xref ref="subsec-supplemental" text="title"/>. Onto compares the rank to the number of <em>rows</em>, and one-to-one compares the rank to the number of <em>columns</em>.

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-9-1">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-9-1-distance">
+    <title>Finding the Distance to a Subspace</title>
+    <introduction>
+      <p>
+        Let <m>\vec{y} = \begin{bmatrix} 0 \\ 1 \\ 0 \\ 2 \end{bmatrix}</m> and <m>W = \operatorname{span}\left\{ \begin{bmatrix} 2 \\ 0 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \\ -1 \\ 0 \end{bmatrix} \right\}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Confirm that the vectors spanning <m>W</m> are orthogonal.</p></statement>
+      <solution><p>Call them <m>\vec{q}_1</m> and <m>\vec{q}_2</m>. Then <m>\vec{q}_1 \cdot \vec{q}_2 = 0 + 0 + 0 + 0 = 0</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Compute the projection of <m>\vec{y}</m> onto <m>W</m>.</p></statement>
+      <solution><p>
+          Project onto each vector, and add them up:
+          <me>\begin{aligned} \operatorname{proj}_W\vec{y} \amp = \frac{2}{4 + 1}\vec{q}_1 + \frac{1}{1 + 1}\vec{q}_2 \\ \amp = \frac{2}{5}\begin{bmatrix} 2 \\ 0 \\ 0 \\ 1 \end{bmatrix} + \frac{1}{2}\begin{bmatrix} 0 \\ 1 \\ -1 \\ 0 \end{bmatrix} \\ \amp = \begin{bmatrix} \frac{4}{5} \\[2pt] \frac{1}{2} \\[2pt] -\frac{1}{2} \\[2pt] \frac{2}{5} \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Write out the orthogonal decomposition <m>\vec{y} = \hat{y} + \vec{e}</m>.</p></statement>
+      <solution><p>
+          The projection is <m>\hat{y}</m>. Then <m>\vec{e} = \vec{y} - \hat{y}</m>, so
+          <me>\vec{y} = \underbrace{\begin{bmatrix} \frac{4}{5} \\[2pt] \frac{1}{2} \\[2pt] -\frac{1}{2} \\[2pt] \frac{2}{5} \end{bmatrix}}_{\hat{y}} + \underbrace{\begin{bmatrix} -\frac{4}{5} \\[2pt] \frac{1}{2} \\[2pt] \frac{1}{2} \\[2pt] \frac{8}{5} \end{bmatrix}}_{\vec{e}}.</me>
+          Here <m>\hat{y}</m> is in <m>W</m>, and <m>\vec{e}</m> is orthogonal to <m>W</m>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Find the distance from <m>\vec{y}</m> to <m>W</m>.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \|\vec{e}\| \amp = \sqrt{\frac{16}{25} + \frac{1}{4} + \frac{1}{4} + \frac{64}{25}} \\ \amp = \sqrt{\frac{37}{10}} \approx 1.92 \end{aligned}</me>
+        </p></solution>
+    </task>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-practice-9-1" iframe="question-form.html?set=Practice+Problems" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>

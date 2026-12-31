@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-9-2" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Least Squares</title>
+
+  <introduction>
+    <p>
+      We use projections to find the best answer when there is no exact answer. This is how you find the line that best fits a set of data!
+    </p>
+  </introduction>
+
+  <xi:include href="./9-2/sec1-introduction.ptx"/>
+  <xi:include href="./9-2/sec2-normal-equations.ptx"/>
+  <xi:include href="./9-2/sec3-example.ptx"/>
+  <xi:include href="./9-2/practice.ptx"/>
+  <xi:include href="./9-2/homework.ptx"/>
+</section>

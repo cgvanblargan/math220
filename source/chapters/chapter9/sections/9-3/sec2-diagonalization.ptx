@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-diagonalization">
+  <title>Diagonalization of a Matrix</title>
+
+  <p>
+    Taking powers of a matrix usually takes a lot of work. We look at a type of matrix where it's easy, and then we learn how to use it for other matrices too!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-diagonalization">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="e2ojPtSgnk8" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    A <term>diagonal matrix</term> has zeros everywhere that's not on the diagonal.
+  </p>
+
+  <fact xml:id="fact-diagonal-powers">
+    <title>Powers of Diagonal Matrices</title>
+    <statement><p>
+        If <m>D</m> is a diagonal matrix, you can take powers of it by taking powers of the diagonal entries:
+        <me>D = \begin{bmatrix} d_1 \amp 0 \amp \cdots \amp 0 \\ 0 \amp d_2 \amp \cdots \amp 0 \\ \vdots \amp \vdots \amp \ddots \amp \vdots \\ 0 \amp 0 \amp \cdots \amp d_n \end{bmatrix}</me>
+        <me>D^k = \begin{bmatrix} d_1^k \amp 0 \amp \cdots \amp 0 \\ 0 \amp d_2^k \amp \cdots \amp 0 \\ \vdots \amp \vdots \amp \ddots \amp \vdots \\ 0 \amp 0 \amp \cdots \amp d_n^k \end{bmatrix}</me>
+      </p></statement>
+  </fact>
+
+  <example xml:id="ex-why-diagonal-powers">
+    <title>Why is it So Easy?</title>
+    <statement>
+      <p>
+        Square the matrix <m>\begin{bmatrix} d_1 \amp 0 \\ 0 \amp d_2 \end{bmatrix}</m>. Try it on your own first!
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <me>\begin{bmatrix} d_1 \amp 0 \\ 0 \amp d_2 \end{bmatrix}\begin{bmatrix} d_1 \amp 0 \\ 0 \amp d_2 \end{bmatrix} = \begin{bmatrix} d_1^2 \amp 0 \\ 0 \amp d_2^2 \end{bmatrix}</me>
+        All of the zeros make everything else disappear! If you keep multiplying, the same thing happens every time. This does <em>not</em> work for matrices that aren't diagonal. For those, you would have to do the matrix multiplication over and over again, which gets a little bit messy.
+      </p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-diagonal-powers">
+    <title>Taking Powers of a Diagonal Matrix</title>
+    <statement>
+      <p>
+        Suppose <m>D = \begin{bmatrix} 2 \amp 0 \\ 0 \amp -1 \end{bmatrix}</m>. Find <m>D^2</m> and <m>D^5</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <me>D^2 = \begin{bmatrix} 2^2 \amp 0 \\ 0 \amp (-1)^2 \end{bmatrix} = \begin{bmatrix} 4 \amp 0 \\ 0 \amp 1 \end{bmatrix}</me>
+        <me>D^5 = \begin{bmatrix} 2^5 \amp 0 \\ 0 \amp (-1)^5 \end{bmatrix} = \begin{bmatrix} 32 \amp 0 \\ 0 \amp -1 \end{bmatrix}</me>
+      </p>
+    </solution>
+  </example>
+
+  <p>
+    Now we learn about diagonal<em>izable</em> matrices, which are not the same thing as diagonal matrices!
+  </p>
+
+  <definition xml:id="def-diagonalizable">
+    <title>Diagonalizable Matrix</title>
+    <statement><p>
+        An <m>n \times n</m> matrix <m>A</m> is <term>diagonalizable</term> if there is an invertible matrix <m>P</m> and a diagonal matrix <m>D</m> such that
+        <me>A = PDP^{-1}.</me>
+        This is called the <term>diagonalization</term> of <m>A</m>.
+      </p></statement>
+  </definition>
+
+  <fact xml:id="fact-diagonalizable-powers">
+    <title>Powers of Diagonalizable Matrices</title>
+    <statement><p>
+        If <m>A = PDP^{-1}</m>, then <m>A^k = PD^kP^{-1}</m>.
+      </p></statement>
+  </fact>
+
+  <example xml:id="ex-why-diagonalizable-powers">
+    <title>Why Does This Work?</title>
+    <statement>
+      <p>
+        Use <m>A = PDP^{-1}</m> to compute <m>A^2</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Matrix multiplication is associative, so we can move the parentheses around. Group the <m>P^{-1}</m> and the <m>P</m> in the middle together. They cancel out!
+        <me>\begin{aligned} A^2 \amp = (PDP^{-1})(PDP^{-1}) \\ \amp = PD(P^{-1}P)DP^{-1} \\ \amp = PDI_nDP^{-1} \\ \amp = PD^2P^{-1} \end{aligned}</me>
+        If you keep going, the same thing happens for every power of <m>A</m>. For fun, you can try a few more to see the pattern!
+      </p>
+    </solution>
+  </example>
+
+  <p>
+    Why is this useful? In general, taking powers of a matrix takes a lot of time to compute. But taking powers of <m>D</m> is easy, because it's diagonal! So <m>PD^kP^{-1}</m> is much quicker than doing <m>A^k</m> from scratch.
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-diagonalization">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>To take a power of a diagonal matrix, take powers of the diagonal entries.</p></li>
+        <li><p><m>A</m> is diagonalizable if <m>A = PDP^{-1}</m>, where <m>D</m> is diagonal.</p></li>
+        <li><p><m>A^k = PD^kP^{-1}</m></p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-diagonalization" iframe="question-form.html?page=Diagonalization+of+a+Matrix" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

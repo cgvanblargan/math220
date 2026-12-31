@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-10-1" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>The Singular Value Decomposition</title>
+
+  <introduction>
+    <p>
+      We break a matrix into three pieces, and then we use the biggest pieces to approximate it.
+    </p>
+  </introduction>
+
+  <xi:include href="./10-1/sec1-svd.ptx"/>
+  <xi:include href="./10-1/sec2-low-rank.ptx"/>
+  <xi:include href="./10-1/sec3-picture.ptx"/>
+  <xi:include href="./10-1/practice.ptx"/>
+  <xi:include href="./10-1/homework.ptx"/>
+</section>

@@ -17,6 +17,7 @@
   <p>
     If <m>A</m> is invertible, then we can use row operations to reduce it to the identity matrix. Each row operation corresponds to multiplying by an elementary matrix on the left. The first one gives us <m>E_1A</m>, then the next one gives us <m>E_2E_1A</m>, and we keep going until we get to <m>I_n</m>:
     <me>(E_m \cdots E_2E_1)A = I_n</me>
+    We can put the parentheses wherever we want, because matrix multiplication is associative.
     But <m>A^{-1}</m> is the unique matrix that satisfies <m>A^{-1}A = I_n</m>. So the thing in the parentheses has to be <m>A^{-1}</m>!
   </p>
 

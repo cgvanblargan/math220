@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-10-1">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-10-1-svd">
+    <title>Using an SVD</title>
+    <introduction>
+      <p>
+        The factorization below is a singular value decomposition of a matrix <m>A</m>, where <m>A = U\Sigma V^T</m>:
+        <me>\begin{aligned} U \amp = \begin{bmatrix} \frac{3}{5} \amp \frac{4}{5} \\[2pt] \frac{4}{5} \amp -\frac{3}{5} \end{bmatrix} \\[8pt] \Sigma \amp = \begin{bmatrix} 30 \amp 0 \amp 0 \\ 0 \amp 15 \amp 0 \end{bmatrix} \\[8pt] V^T \amp = \begin{bmatrix} \frac{1}{3} \amp \frac{2}{3} \amp \frac{2}{3} \\[2pt] \frac{2}{3} \amp \frac{1}{3} \amp -\frac{2}{3} \\[2pt] \frac{2}{3} \amp -\frac{2}{3} \amp \frac{1}{3} \end{bmatrix} \end{aligned}</me>
+        Answer these questions <em>without</em> multiplying the three matrices together.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>What is the size of <m>A</m>? What is the size of <m>A^TA</m>?</p></statement>
+      <solution><p><m>A</m> is the same size as <m>\Sigma</m>, so it's <m>2 \times 3</m>. Then <m>A^T</m> is <m>3 \times 2</m>, so <m>A^TA</m> is <m>3 \times 3</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>What is the rank of <m>A</m>?</p></statement>
+      <solution><p>There are two singular values in <m>\Sigma</m>, so the rank is <m>2</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>What are all of the eigenvalues of <m>A^TA</m>?</p></statement>
+      <solution><p>Square the singular values to get <m>30^2 = 900</m> and <m>15^2 = 225</m>. But <m>A^TA</m> is a <m>3 \times 3</m> matrix, so it has three eigenvalues. The rank is only <m>2</m>, so the last one is <m>0</m>. The eigenvalues are <m>900</m>, <m>225</m>, and <m>0</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Express <m>A</m> as a sum of rank <m>1</m> matrices. You can leave it as a product of vectors.</p></statement>
+      <solution><p>
+          Use the columns of <m>U</m> and the rows of <m>V^T</m>:
+          <me>\begin{aligned} A = \; \amp 30\begin{bmatrix} \frac{3}{5} \\[2pt] \frac{4}{5} \end{bmatrix}\begin{bmatrix} \frac{1}{3} \amp \frac{2}{3} \amp \frac{2}{3} \end{bmatrix} \\[6pt] \amp + 15\begin{bmatrix} \frac{4}{5} \\[2pt] -\frac{3}{5} \end{bmatrix}\begin{bmatrix} \frac{2}{3} \amp \frac{1}{3} \amp -\frac{2}{3} \end{bmatrix} \end{aligned}</me>
+          Notice that the third row of <m>V^T</m> never shows up!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Find the rank <m>1</m> approximation of <m>A</m>. Write it as one matrix.</p></statement>
+      <solution><p>
+          Just keep the first term, and multiply it out:
+          <me>\begin{aligned} \amp 30\begin{bmatrix} \frac{3}{5} \\[2pt] \frac{4}{5} \end{bmatrix}\begin{bmatrix} \frac{1}{3} \amp \frac{2}{3} \amp \frac{2}{3} \end{bmatrix} \\[6pt] \amp = \frac{30}{15}\begin{bmatrix} 3 \amp 6 \amp 6 \\ 4 \amp 8 \amp 8 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 6 \amp 12 \amp 12 \\ 8 \amp 16 \amp 16 \end{bmatrix} \end{aligned}</me>
+          The rows are multiples of each other, so this really does have rank <m>1</m>.
+        </p></solution>
+    </task>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-practice-10-1" iframe="question-form.html?set=Practice+Problems" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>

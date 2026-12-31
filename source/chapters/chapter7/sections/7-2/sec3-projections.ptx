@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-projections">
+  <title>Projections onto Vectors</title>
+
+  <p>
+    What does a dot product actually tell you? It measures how much of one vector lies in the direction of another! We use this to project a vector onto another vector.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-projections">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="bAxeJdFMuD8" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-dot-standard">
+    <title>Dotting with the Standard Basis Vectors</title>
+    <statement>
+      <p>
+        Let <m>\vec{v} = (3, 5)</m>. Compute <m>\vec{v} \cdot \vec{e}_1</m> and <m>\vec{v} \cdot \vec{e}_2</m>. What do you notice?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <me>\vec{v} \cdot \vec{e}_1 = (3, 5) \cdot (1, 0) = 3</me>
+        <me>\vec{v} \cdot \vec{e}_2 = (3, 5) \cdot (0, 1) = 5</me>
+        We get the first coordinate and the second coordinate of <m>\vec{v}</m>!
+      </p>
+    </solution>
+  </example>
+
+  <p>
+    So <m>\vec{v} \cdot \vec{e}_1</m> tells us how much of <m>\vec{v}</m> lies in the direction of <m>\vec{e}_1</m>. If we multiply that number by <m>\vec{e}_1</m>, we get the <term>projection</term> of <m>\vec{v}</m> onto <m>\vec{e}_1</m>.
+  </p>
+
+  <image source="projection-e1" width="55%">
+      <shortdescription>The vector v = (v1, v2) and its projection straight down onto the x-axis, which is the vector (v1, 0).</shortdescription>
+    </image>
+
+  <p>
+    From the picture, the projection of <m>\vec{v}</m> onto <m>\vec{e}_1</m> is <m>(v_1, 0) = v_1\vec{e}_1 = (\vec{v} \cdot \vec{e}_1)\vec{e}_1</m>. Why would we write it in this more complicated way? Because this form is going to generalize to other vectors!
+  </p>
+
+  <definition xml:id="def-projection-unit">
+    <title>Projection onto a Unit Vector</title>
+    <statement><p>
+        Suppose <m>\vec{v}</m> is a vector in <m>\R^n</m>, and <m>\vec{u}</m> is any <alert>unit vector</alert> in <m>\R^n</m>. The (orthogonal) <term>projection of <m>\vec{v}</m> onto <m>\vec{u}</m></term> is
+        <me>\operatorname{proj}_{\vec{u}}\vec{v} = (\vec{v} \cdot \vec{u})\vec{u}.</me>
+        The number <m>\vec{v} \cdot \vec{u}</m> measures the amount of <m>\vec{v}</m> in the direction of <m>\vec{u}</m>.
+      </p></statement>
+  </definition>
+
+  <image source="projection-unit" width="60%">
+      <shortdescription>A unit vector u with a dashed line through it. The vector v projects onto the line in the same direction as u. The vector w projects onto the line in the opposite direction.</shortdescription>
+    </image>
+
+  <p>
+    Notice that <m>\vec{w}</m> projects onto the <em>negative</em> direction of <m>\vec{u}</m>, and that's totally fine! It just means the dot product is negative.
+  </p>
+
+  <example xml:id="ex-why-projection">
+    <title>Where Does This Formula Come From?</title>
+    <introduction>
+      <p>
+        Here's an outline of why this works in <m>\R^2</m>. The trick is to rotate the picture we already have!
+      </p>
+    </introduction>
+    <task>
+      <statement><p><alert>Dot products don't change when you rotate.</alert> If we rotate <m>\vec{v}</m> and <m>\vec{w}</m> by the same angle <m>\theta</m> to get <m>\vec{v}_\theta</m> and <m>\vec{w}_\theta</m>, then <m>\vec{v} \cdot \vec{w} = \vec{v}_\theta \cdot \vec{w}_\theta</m>. As a challenge, try to show this! Use the rotation matrix from <xref ref="subsec-reflections-rotations" text="title"/>.</p></statement>
+      <solution><p>
+          Multiply by the rotation matrix to get
+          <me>\begin{aligned} \vec{v}_\theta \amp = \begin{bmatrix} v_1\cos\theta - v_2\sin\theta \\ v_1\sin\theta + v_2\cos\theta \end{bmatrix} \\[6pt] \vec{w}_\theta \amp = \begin{bmatrix} w_1\cos\theta - w_2\sin\theta \\ w_1\sin\theta + w_2\cos\theta \end{bmatrix} \end{aligned}</me>
+          Now take the dot product. The terms with <m>\sin\theta\cos\theta</m> all cancel out, and we're left with
+          <me>\begin{aligned} \amp v_1w_1(\cos^2\theta + \sin^2\theta) \\ \amp \quad + v_2w_2(\sin^2\theta + \cos^2\theta) \\ \amp = v_1w_1 + v_2w_2 \\ \amp = \vec{v} \cdot \vec{w}. \end{aligned}</me>
+          This works because <m>\cos^2\theta + \sin^2\theta = 1</m>!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><alert>Now rotate the picture.</alert> Start with the projection of <m>\vec{v}</m> onto <m>\vec{e}_1</m>. Rotate it so that <m>\vec{e}_1</m> becomes the unit vector <m>\vec{u}</m>, and <m>\vec{v}</m> becomes a vector <m>\vec{w}</m>. What is the projection of <m>\vec{w}</m> onto <m>\vec{u}</m>?</p></statement>
+      <solution><p>
+          The projection has the same length as before, which was <m>\vec{v} \cdot \vec{e}_1</m>, and now it goes in the direction of <m>\vec{u}</m>. So it's <m>(\vec{v} \cdot \vec{e}_1)\vec{u}</m>. But dot products don't change when you rotate, so <m>\vec{v} \cdot \vec{e}_1 = \vec{w} \cdot \vec{u}</m>. That gives us <m>(\vec{w} \cdot \vec{u})\vec{u}</m>, which is our formula!
+        </p>
+        <image source="projection-rotate" width="95%">
+      <shortdescription>Two graphs. On the left, v is projected onto e1, along the x-axis. On the right, the whole picture is rotated, so w is projected onto a unit vector u.</shortdescription>
+    </image></solution>
+    </task>
+  </example>
+
+  <p>
+    We showed this in <m>\R^2</m>, and then we just take it as the definition of a projection in higher dimensions.
+  </p>
+
+  <example xml:id="ex-projection-unit">
+    <title>Projecting onto a Unit Vector</title>
+    <introduction>
+      <p>
+        Compute the projection of <m>\vec{v} = (1, 2, 3)</m> onto the unit vector <m>\vec{u} = \frac{1}{\sqrt{5}}(2, 0, 1)</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>How much of <m>\vec{v}</m> lies in the direction of <m>\vec{u}</m>?</p></statement>
+      <solution><p>
+          Move the scalar out in front, and then take the dot product:
+          <me>\vec{v} \cdot \vec{u} = \frac{1}{\sqrt{5}}(1 \cdot 2 + 2 \cdot 0 + 3 \cdot 1) = \frac{5}{\sqrt{5}}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>Multiply that number by <m>\vec{u}</m>.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \operatorname{proj}_{\vec{u}}\vec{v} \amp = \frac{5}{\sqrt{5}} \cdot \frac{1}{\sqrt{5}}(2, 0, 1) \\ \amp = \frac{5}{5}(2, 0, 1) \\ \amp = (2, 0, 1) \end{aligned}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <fact xml:id="fact-projection-line">
+    <title>Projection onto Any Vector or Line</title>
+    <statement><p>
+        Suppose <m>\vec{w}</m> is a nonzero vector (not necessarily a unit vector). Then the projection of <m>\vec{v}</m> onto <m>\vec{w}</m> is
+        <me>\operatorname{proj}_{\vec{w}}\vec{v} = \frac{\vec{v} \cdot \vec{w}}{\|\vec{w}\|^2}\vec{w}.</me>
+        This is also called the projection of <m>\vec{v}</m> onto <em>the line in the direction of <m>\vec{w}</m></em>.
+      </p></statement>
+  </fact>
+
+  <image source="projection-line" width="55%">
+      <shortdescription>A line through the origin in the direction of w. The vector v is projected onto this line, and the projection is longer than w.</shortdescription>
+    </image>
+
+  <example xml:id="ex-why-projection-line">
+    <title>Why Do We Divide by the Length Squared?</title>
+    <statement>
+      <p>
+        The idea is the same, but we need a unit vector. How can we get one from <m>\vec{w}</m>?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Projecting onto <m>\vec{w}</m> is the same as projecting onto the unit vector <m>\frac{\vec{w}}{\|\vec{w}\|}</m>, because they're on the same line. So use the formula we already have:
+        <me>\left(\vec{v} \cdot \frac{\vec{w}}{\|\vec{w}\|}\right)\frac{\vec{w}}{\|\vec{w}\|} = \frac{\vec{v} \cdot \vec{w}}{\|\vec{w}\|^2}\vec{w}</me>
+        The length shows up twice, so it gets squared!
+      </p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-projection-line">
+    <title>Projecting onto a Line</title>
+    <introduction>
+      <p>
+        Compute the projection of <m>\vec{v} = (1, 7)</m> onto the line in the direction of the vector <m>\vec{w} = (-4, 2)</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>Find <m>\vec{v} \cdot \vec{w}</m> and <m>\|\vec{w}\|^2</m>.</p></statement>
+      <solution><p>
+          <me>\vec{v} \cdot \vec{w} = 1(-4) + 7 \cdot 2 = 10</me>
+          <me>\begin{aligned} \|\vec{w}\|^2 \amp = \vec{w} \cdot \vec{w} \\[6pt] \amp = (-4)^2 + 2^2 \\[6pt] \amp = 20 \end{aligned}</me>
+          We're squaring the length, so there are no square roots!
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>Plug everything into the formula.</p></statement>
+      <solution><p><me>\begin{aligned} \amp \operatorname{proj}_{\vec{w}}\vec{v} \\[6pt] \amp = \frac{10}{20}(-4, 2) \\[6pt] \amp = \frac{1}{2}(-4, 2) \\[6pt] \amp = (-2, 1) \end{aligned}</me></p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-projections">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>\vec{v} \cdot \vec{u}</m> tells you how much of <m>\vec{v}</m> goes in the direction of the unit vector <m>\vec{u}</m>.</p></li>
+        <li><p>For a <em>unit</em> vector, <m>\operatorname{proj}_{\vec{u}}\vec{v} = (\vec{v} \cdot \vec{u})\vec{u}</m>.</p></li>
+        <li><p>For <em>any</em> nonzero vector, <m>\operatorname{proj}_{\vec{w}}\vec{v} = \frac{\vec{v} \cdot \vec{w}}{\|\vec{w}\|^2}\vec{w}</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-projections" iframe="question-form.html?page=Projections+onto+Vectors" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-svd">
+  <title>The Singular Value Decomposition (SVD)</title>
+
+  <p>
+    We learn how to break <em>any</em> matrix into three pieces that are nice to work with. We're going to focus on the main points, so that we can get to a really important application!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-svd">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="OaMsaIcpV1w" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video corrections:</alert>
+    <ul><li><p>On the slide at 4:45, the fourth entry in the last row of <m>V^T</m> should be <m>\frac{1}{2}</m>, not <m>-\frac{1}{2}</m>.</p></li><li><p>On the slide at 6:01, the top middle entry of <m>U</m> should be <m>\frac{2}{\sqrt{6}}</m>, not <m>\frac{1}{\sqrt{6}}</m>. The answers don't change!</p></li></ul>
+  </p>
+
+  <definition xml:id="def-singular-values">
+    <title>Singular Values</title>
+    <statement><p>
+        The <term>singular values</term> of a matrix <m>A</m> are the square roots of the eigenvalues of <m>A^TA</m>. We call them <m>\sigma_1, \ldots, \sigma_n</m>, and we put them in decreasing order, so <m>\sigma_1</m> is the biggest. That is,
+        <me>\sigma_i = \sqrt{\lambda_i}.</me>
+      </p></statement>
+  </definition>
+
+  <p>
+    The eigenvalues of <m>A^TA</m> are never negative. That's important, because otherwise we couldn't take their square roots! Here are the main things to know. We're going to skip the reasons why they're true, but we do have the tools to show them.
+  </p>
+
+  <fact xml:id="fact-ata">
+    <title>Properties of the Singular Values</title>
+    <statement><p>
+        <ul>
+          <li><p>The eigenvalues of <m>A^TA</m> are never negative, so the singular values are all real numbers.</p></li>
+          <li><p>Eigenvectors of <m>A^TA</m> from <em>different</em> eigenspaces are orthogonal.</p></li>
+          <li><p>The number of nonzero singular values is the rank of <m>A</m>.</p></li>
+          <li><p>Suppose <m>\vec{v}_1, \ldots, \vec{v}_n</m> is an orthonormal basis of eigenvectors of <m>A^TA</m>, in the same order as the singular values. If <m>A</m> has rank <m>r</m>, then <m>\{A\vec{v}_1, \ldots, A\vec{v}_r\}</m> is an orthogonal basis for the column space of <m>A</m>.</p></li>
+        </ul>
+      </p></statement>
+  </fact>
+
+  <theorem xml:id="thm-svd">
+    <title>The Singular Value Decomposition</title>
+    <statement><p>
+        Let <m>A</m> be an <m>m \times n</m> matrix with rank <m>r</m>. Then we can write
+        <me>A = U\Sigma V^T</me>
+        where:
+        <ul><li><p><m>\Sigma</m> is an <m>m \times n</m> matrix with the first <m>r</m> singular values of <m>A</m> along its main diagonal, and zeros everywhere else.</p></li><li><p><m>U</m> is an <m>m \times m</m> orthogonal matrix.</p></li><li><p><m>V</m> is an <m>n \times n</m> orthogonal matrix.</p></li></ul>
+        This is called the <term>singular value decomposition</term> (or <term>SVD</term>) of <m>A</m>.
+      </p></statement>
+  </theorem>
+
+  <p>
+    The most important one to pay attention to is <m>\Sigma</m>! It might not be a square matrix, so by the <q>main diagonal,</q> we mean the entries that start at the top left corner and go down to the right.
+  </p>
+
+  <example xml:id="ex-where-svd">
+    <title>Where Do U and V Come From?</title>
+    <statement>
+      <p>
+        You won't have to find an SVD from scratch in this course. But if you're curious, what goes in the columns of <m>U</m> and <m>V</m>?
+      </p>
+    </statement>
+    <solution>
+      <p><ul><li><p>The columns of <m>V</m> are eigenvectors of <m>A^TA</m>, normalized so that they have length <m>1</m>. The first column goes with the biggest eigenvalue, and so on.</p></li><li><p>For the first <m>r</m> columns of <m>U</m>, the <m>i</m>th column is <m>\vec{u}_i = \frac{A\vec{v}_i}{\sigma_i}</m>. If there are more columns, they are chosen so that <m>U</m> is an orthogonal matrix.</p></li></ul></p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-svd">
+    <title>Looking at an SVD</title>
+    <introduction>
+      <p>
+        Let
+        <me>A = \begin{bmatrix} -1 \amp 1 \amp 3 \amp 5 \amp 6 \\ 3 \amp -1 \amp 3 \amp -1 \amp 6 \\ -1 \amp 3 \amp -3 \amp 1 \amp -6 \end{bmatrix}.</me>
+        A singular value decomposition of <m>A</m> is <m>A = U\Sigma V^T</m>, where
+        <me>\begin{aligned} U \amp = \begin{bmatrix} \frac{1}{\sqrt{3}} \amp \frac{2}{\sqrt{6}} \amp 0 \\[3pt] \frac{1}{\sqrt{3}} \amp -\frac{1}{\sqrt{6}} \amp \frac{1}{\sqrt{2}} \\[3pt] -\frac{1}{\sqrt{3}} \amp \frac{1}{\sqrt{6}} \amp \frac{1}{\sqrt{2}} \end{bmatrix} \\[8pt] \Sigma \amp = \begin{bmatrix} 12 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 6 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 2 \amp 0 \amp 0 \end{bmatrix} \\[8pt] V^T \amp = \begin{bmatrix} \frac{1}{4\sqrt{3}} \amp -\frac{1}{4\sqrt{3}} \amp \frac{3}{4\sqrt{3}} \amp \frac{1}{4\sqrt{3}} \amp \frac{6}{4\sqrt{3}} \\[3pt] -\frac{1}{\sqrt{6}} \amp \frac{1}{\sqrt{6}} \amp 0 \amp \frac{2}{\sqrt{6}} \amp 0 \\[3pt] \frac{1}{\sqrt{2}} \amp \frac{1}{\sqrt{2}} \amp 0 \amp 0 \amp 0 \\[3pt] \frac{1}{4} \amp -\frac{1}{4} \amp \frac{3}{4} \amp \frac{1}{4} \amp -\frac{2}{4} \\[3pt] \frac{1}{2} \amp -\frac{1}{2} \amp -\frac{1}{2} \amp \frac{1}{2} \amp 0 \end{bmatrix} \end{aligned}</me>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>What do you notice about these matrices?</p></statement>
+      <solution><p>
+          <ul>
+            <li><p><m>A</m> is always the same size as <m>\Sigma</m>. Here, they are both <m>3 \times 5</m>.</p></li>
+            <li><p><m>U</m> and <m>V^T</m> are always orthogonal matrices. You can check this if you want to!</p></li>
+            <li><p>The singular values go along the diagonal of <m>\Sigma</m> in decreasing order: <m>\sigma_1 = 12</m>, <m>\sigma_2 = 6</m>, and <m>\sigma_3 = 2</m>.</p></li>
+          </ul>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>What is the rank of <m>A</m>?</p></statement>
+      <solution><p>We could find the rank the usual way, but we can figure it out just by looking at the SVD. There are three singular values in <m>\Sigma</m>, so the rank is <alert><m>3</m></alert>. It always works out that way!</p></solution>
+    </task>
+    <task>
+      <statement><p>What can you say about the eigenvalues of <m>A^TA</m>?</p></statement>
+      <solution><p>
+          We know that <m>\sigma_i = \sqrt{\lambda_i}</m>, so <m>\lambda_i = \sigma_i^2</m>. Square each of the singular values:
+          <me>12^2 = 144, \quad 6^2 = 36, \quad 2^2 = 4</me>
+          These are the <em>three largest</em> eigenvalues of <m>A^TA</m>. That's all we can immediately read off from the SVD.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Are those <em>all</em> of the eigenvalues of <m>A^TA</m>? Think about its size!</p></statement>
+      <solution><p>
+          Since <m>A</m> is <m>3 \times 5</m>, the matrix <m>A^TA</m> is <m>5 \times 5</m>. So it has five eigenvalues (counting multiplicity), and we've only found three of them. The other two have to be <m>0</m>. That's because <m>A</m> has rank <m>3</m>, so there are only three nonzero singular values.
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-svd">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>A = U\Sigma V^T</m>, where <m>U</m> and <m>V</m> are orthogonal matrices, and <m>\Sigma</m> is the same size as <m>A</m>.</p></li>
+        <li><p>The number of nonzero singular values in <m>\Sigma</m> is the rank of <m>A</m>.</p></li>
+        <li><p>If you square the singular values, you get eigenvalues of <m>A^TA</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-svd" iframe="question-form.html?page=The+Singular+Value+Decomposition+(SVD)" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

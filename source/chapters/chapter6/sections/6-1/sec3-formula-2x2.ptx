@@ -14,12 +14,6 @@
   </figure>
 
   <!-- NOTES -->
-  <!-- CHECK THE AUDIO AT 2:54. If the video says "isn't invertible", move this line out of the comment:
-  <p>
-    <alert>Video correction:</alert> At 2:54, the matrix <em>is</em> invertible, because its determinant is <m>10</m>, not <m>0</m>.
-  </p>
-  -->
-
   <theorem xml:id="thm-det-2x2">
     <title>The Determinant of a 2x2 Matrix</title>
     <statement><p>

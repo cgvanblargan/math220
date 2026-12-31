@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-finding-eigenvectors">
+  <title>Finding Eigenvectors</title>
+
+  <p>
+    We figured out how to find eigenvalues. Now we need to find the eigenvectors that go with them! It turns out we already have all the tools to do this.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-finding-eigenvectors">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="ojyC7I0jbfs" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    Suppose we know an eigenvalue <m>\lambda</m>. We're trying to find <m>\vec{v}</m> where <m>A\vec{v} = \lambda \vec{v}</m>. If we do the same simplifying steps as before, this becomes
+    <me>(A - \lambda I_n)\vec{v} = \vec{0}.</me>
+    This is a matrix equation! We have a matrix times an unknown vector, and we know how to turn that into an augmented matrix, like we did in <xref ref="subsec-matrix-equation" text="title"/>.
+  </p>
+
+  <algorithm xml:id="alg-eigenvectors">
+    <title>Finding the Eigenvectors for an Eigenvalue</title>
+    <statement><p><ol><li><p>Subtract <m>\lambda</m> along the diagonal of <m>A</m>.</p></li><li><p>Solve the augmented matrix <m>\left[\begin{array}{c|c} A - \lambda I_n \amp \vec{0} \end{array}\right]</m>. There are always zeros on the right side!</p></li><li><p>Write the solutions in parametric vector form. The eigenvectors are all of the solutions <em>except</em> <m>\vec{0}</m>.</p></li></ol></p></statement>
+  </algorithm>
+
+  <example xml:id="ex-one-eigenvector">
+    <title>Finding One Eigenvector</title>
+    <introduction>
+      <p>
+        Given that <m>\lambda = 10</m> is an eigenvalue of <m>A = \begin{bmatrix} 4 \amp -2 \\ -3 \amp 9 \end{bmatrix}</m>, find a corresponding eigenvector.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>Set up the augmented matrix, and row reduce it.</p></statement>
+      <solution><p>
+          Subtract <m>10</m> along the diagonal:
+          <me>\left[\begin{array}{rr|r} -6 \amp -2 \amp 0 \\ -3 \amp -1 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{2} \to \Ro{2} - \tfrac{1}{2}\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rr|r} -6 \amp -2 \amp 0 \\ 0 \amp 0 \amp 0 \end{array}\right]</me>
+          Using <m>-\tfrac{1}{6}\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rr|r} 1 \amp \frac{1}{3} \amp 0 \\ 0 \amp 0 \amp 0 \end{array}\right]</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>Write the solutions in parametric vector form.</p></statement>
+      <solution><p>
+          The columns go with <m>v_1</m> and <m>v_2</m>, the components of the vector <m>\vec{v}</m> that we're solving for. The second column doesn't have a pivot, so <m>v_2</m> is free. The first row says that <m>v_1 + \frac{1}{3}v_2 = 0</m>, so <m>v_1 = -\frac{1}{3}v_2</m>.
+          <me>\vec{v} = \begin{bmatrix} v_1 \\ v_2 \end{bmatrix} = \begin{bmatrix} -\frac{1}{3}v_2 \\ v_2 \end{bmatrix} = v_2\begin{bmatrix} -\frac{1}{3} \\ 1 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3</title>
+      <statement><p>Pick one specific eigenvector.</p></statement>
+      <solution><p>
+          Usually, you can choose anything you want for a free variable. But something is different here! We have to choose a <alert>nonzero</alert> <m>v_2</m>, because the zero vector is not allowed to be an eigenvector. So pick your favorite nonzero number! If we choose <m>v_2 = 3</m>, we get
+          <me>\vec{v} = 3\begin{bmatrix} -\frac{1}{3} \\ 1 \end{bmatrix} = \begin{bmatrix} -1 \\ 3 \end{bmatrix}.</me>
+          Any nonzero multiple of this vector is also an eigenvector.
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-all-eigenvectors">
+    <title>Finding All of the Eigenvectors</title>
+    <introduction>
+      <p>
+        Find <em>all</em> eigenvectors corresponding to the eigenvalue <m>\lambda = 3</m> for <m>A = \begin{bmatrix} 4 \amp 2 \amp 3 \\ -1 \amp 1 \amp -3 \\ 2 \amp 4 \amp 9 \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>Set up the augmented matrix, and row reduce it. (You can skip right to this step, because it always works out this way!)</p></statement>
+      <solution><p>
+          Subtract <m>3</m> along the diagonal:
+          <me>\left[\begin{array}{rrr|r} 1 \amp 2 \amp 3 \amp 0 \\ -1 \amp -2 \amp -3 \amp 0 \\ 2 \amp 4 \amp 6 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{2} \to \Ro{2} + \Ro{1}</m> and <m>\Ro{3} \to \Ro{3} - 2\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 2 \amp 3 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \end{array}\right]</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>Write the solutions in parametric vector form.</p></statement>
+      <solution><p>
+          Both <m>v_2</m> and <m>v_3</m> are free. The first row says that <m>v_1 = -2v_2 - 3v_3</m>. The other rows just say <m>0 = 0</m>, so they don't tell us anything.
+          <me>\begin{aligned} \vec{v} \amp = \begin{bmatrix} -2v_2 - 3v_3 \\ v_2 \\ v_3 \end{bmatrix} \\[6pt] \amp = v_2\begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix} + v_3\begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix} \end{aligned}</me>
+          If you want to review this step, look back at <xref ref="subsec-parametric-vector-form" text="title"/>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3</title>
+      <statement><p>So every eigenvector is in <m>\operatorname{span}\left\{ \begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix} \right\}</m>. But there is one vector in this span that is <em>not</em> an eigenvector. Which one is it?</p></statement>
+      <solution><p>It's <m>\vec{0}</m>! It's in the span, because you could make both weights <m>0</m>. But the zero vector is never an eigenvector. So the set of all eigenvectors is <m>\operatorname{span}\left\{ \begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix} \right\}</m>, <alert>except for <m>\vec{0}</m></alert>.</p></solution>
+    </task>
+    <task>
+      <title>Just for fun</title>
+      <statement><p>List a few specific eigenvectors.</p></statement>
+      <solution><p>
+          Here are three of them:
+          <me>\begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}, \quad \begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix}, \quad \begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix} + 3\begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix}</me>
+          Any linear combination works, as long as it isn't <m>\vec{0}</m>!
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-finding-eigenvectors">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>To find eigenvectors, solve <m>(A - \lambda I_n)\vec{v} = \vec{0}</m>.</p></li>
+        <li><p>To find <em>one</em> eigenvector, pick any nonzero solution.</p></li>
+        <li><p>The set of <em>all</em> eigenvectors for <m>\lambda</m> is a span, except for the zero vector.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-finding-eigenvectors" iframe="question-form.html?page=Finding+Eigenvectors" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

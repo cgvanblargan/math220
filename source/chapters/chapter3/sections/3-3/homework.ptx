@@ -50,4 +50,10 @@
     </statement>
     <answer><p><m>0</m>, <m>1</m>, or <m>2</m></p></answer>
   </exercise>
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-homework-3-3" iframe="question-form.html?set=Homework" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
 </exercises>

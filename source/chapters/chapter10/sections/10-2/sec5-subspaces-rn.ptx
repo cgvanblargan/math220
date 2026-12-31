@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-subspaces-rn">
+  <title>Subspaces of Euclidean Spaces</title>
+
+  <p>
+    What do <em>all</em> of the subspaces of <m>\R^n</m> look like? It turns out that we already know!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-subspaces-rn">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="8mnKjjVb6Ho" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-planes-subspaces">
+    <title>Which Planes are Subspaces?</title>
+    <introduction>
+      <p>
+        Which planes in <m>\R^3</m> are subspaces of <m>\R^3</m>?
+      </p>
+    </introduction>
+    <task>
+      <statement><p>What if the plane does not go through the origin?</p></statement>
+      <solution><p>Then it doesn't contain the zero vector. So we can immediately say that it's <alert>not</alert> a subspace!</p></solution>
+    </task>
+    <task>
+      <statement><p>What if the plane does go through the origin?</p></statement>
+      <solution><p>
+          Now it contains the zero vector. A plane through the origin is also the <alert>span of two vectors</alert>. We're about to see that this makes it a subspace!
+        </p>
+        <image source="planes-subspace" width="90%">
+      <shortdescription>On the left, a plane that sits above the origin and does not go through it. On the right, a plane that goes through the origin.</shortdescription>
+    </image></solution>
+    </task>
+  </example>
+
+  <theorem xml:id="thm-subspaces-rn">
+    <title>Subspaces of Rn</title>
+    <statement><p>
+        If <m>H = \operatorname{span}\{\vec{v}_1, \ldots, \vec{v}_p\}</m> for some vectors in <m>\R^n</m>, then <m>H</m> is a subspace of <m>\R^n</m>.
+      </p>
+      <p>
+        We also have that <em>every</em> subspace of <m>\R^n</m> is in this form. It's always the span of some vectors in <m>\R^n</m>.
+      </p></statement>
+  </theorem>
+
+  <p>
+    So <alert>the subspaces of <m>\R^n</m> are exactly the spans</alert>! This is why it was okay to use the word <q>subspace</q> for a span, all the way back in <xref ref="subsec-span" text="title"/>.
+  </p>
+
+  <example xml:id="ex-why-span-subspace">
+    <title>Why is a Span Always a Subspace?</title>
+    <statement>
+      <p>
+        Here's an optional challenge. Check the three criteria for <m>H = \operatorname{span}\{\vec{v}_1, \vec{v}_2\}</m>. (The same idea works for more vectors.)
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol>
+          <li><p>If you make both weights <m>0</m>, you get <m>0\vec{v}_1 + 0\vec{v}_2 = \vec{0}</m>. So the zero vector is in the span.</p></li>
+          <li><p>If you add two linear combinations, you get another linear combination: <me>\begin{aligned} \amp (a\vec{v}_1 + b\vec{v}_2) + (c\vec{v}_1 + d\vec{v}_2) \\ \amp = (a + c)\vec{v}_1 + (b + d)\vec{v}_2 \end{aligned}</me></p></li>
+          <li><p>If you multiply a linear combination by a scalar, you also get another linear combination: <me>k(a\vec{v}_1 + b\vec{v}_2) = (ka)\vec{v}_1 + (kb)\vec{v}_2</me></p></li>
+        </ol>
+        All three are true, so the span is a subspace!
+      </p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-subspace-r4">
+    <title>Is It a Subspace?</title>
+    <statement>
+      <p>
+        Is this set a subspace of <m>\R^4</m>?
+        <me>\left\{ r\begin{bmatrix} 0 \\ 2 \\ 2 \\ -6 \end{bmatrix} + s\begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \end{bmatrix} + t\begin{bmatrix} -1 \\ 0 \\ 5 \\ 6 \end{bmatrix} \right\}</me>
+        Here <m>r</m>, <m>s</m>, and <m>t</m> are any real numbers.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        If you look at this long enough, you'll see that it's all of the linear combinations of these three vectors. That's just what a span is! So this set is
+        <me>\operatorname{span}\left\{ \begin{bmatrix} 0 \\ 2 \\ 2 \\ -6 \end{bmatrix}, \begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \end{bmatrix}, \begin{bmatrix} -1 \\ 0 \\ 5 \\ 6 \end{bmatrix} \right\}.</me>
+        Every span is a subspace, so <alert>yes</alert>, it's a subspace of <m>\R^4</m>. That was pretty quick!
+      </p>
+    </solution>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-subspaces-rn">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Every span of vectors in <m>\R^n</m> is a subspace of <m>\R^n</m>, and every subspace of <m>\R^n</m> is a span.</p></li>
+        <li><p>Lines and planes are only subspaces if they go through the origin.</p></li>
+        <li><p>To show that a set is a subspace of <m>\R^n</m>, try to write it as a span!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-subspaces-rn" iframe="question-form.html?page=Subspaces+of+Euclidean+Spaces" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

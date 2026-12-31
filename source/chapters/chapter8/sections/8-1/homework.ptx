@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-8-1">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-8-1-r2">
+    <title>An Orthonormal Basis for the Plane</title>
+    <introduction>
+      <p>
+        Suppose <m>\vec{v}_1 = \begin{bmatrix} \frac{\sqrt{2}}{2} \\[3pt] \frac{\sqrt{2}}{2} \end{bmatrix}</m> and <m>\vec{v}_2 = \begin{bmatrix} -\frac{\sqrt{2}}{2} \\[3pt] \frac{\sqrt{2}}{2} \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Justify why <m>\{\vec{v}_1, \vec{v}_2\}</m> form an orthonormal basis for <m>\R^2</m>.</p></statement>
+      <answer><p>The dot product is <m>0</m>, and both lengths are <m>1</m>, so it is an orthonormal set. That makes the vectors linearly independent, and two linearly independent vectors span <m>\R^2</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>Write <m>\begin{bmatrix} 1 \\ 2 \end{bmatrix}</m> as a linear combination of <m>\vec{v}_1</m> and <m>\vec{v}_2</m> using dot products.</p></statement>
+      <answer><p><m>\frac{3\sqrt{2}}{2}\vec{v}_1 + \frac{\sqrt{2}}{2}\vec{v}_2</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-8-1-r3">
+    <title>An Orthonormal Basis for Three-Dimensional Space</title>
+    <introduction>
+      <p>
+        Consider this orthonormal basis for <m>\R^3</m>:
+        <me>\begin{aligned} \vec{v}_1 \amp = \frac{1}{3}\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix} \\[4pt] \vec{v}_2 \amp = \frac{1}{3}\begin{bmatrix} 2 \\ 1 \\ -2 \end{bmatrix} \\[4pt] \vec{v}_3 \amp = \frac{1}{3}\begin{bmatrix} 2 \\ -2 \\ 1 \end{bmatrix} \end{aligned}</me>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Write <m>\vec{w} = \begin{bmatrix} 3 \\ 0 \\ 3 \end{bmatrix}</m> as a linear combination of <m>\vec{v}_1</m>, <m>\vec{v}_2</m>, and <m>\vec{v}_3</m> using dot products.</p></statement>
+      <answer><p><m>\vec{w} = 3\vec{v}_1 + 0\vec{v}_2 + 3\vec{v}_3</m></p></answer>
+    </task>
+    <task>
+      <statement><p>One of the weights is <m>0</m>. What does that tell you about <m>\vec{w}</m> and that basis vector?</p></statement>
+      <answer><p>They are orthogonal.</p></answer>
+    </task>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-homework-8-1" iframe="question-form.html?set=Homework" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>

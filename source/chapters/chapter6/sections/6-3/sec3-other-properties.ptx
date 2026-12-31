@@ -76,6 +76,10 @@
     </p>
   </warning>
 
+  <p>
+    Why does it work for products, but not for sums? The product <m>AB</m> means that we do one transformation after another, so the areas multiply. There is no reason like that for <m>A + B</m>.
+  </p>
+
   <example xml:id="ex-det-sum">
     <title>Finding a Counterexample</title>
     <statement>

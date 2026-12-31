@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-eigenbasis">
+  <title>Eigenbasis</title>
+
+  <p>
+    Sometimes we can make a whole basis for <m>\R^n</m> using only eigenvectors! We see how to tell when this is possible.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-eigenbasis">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="WV2eUfycifM" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video correction:</alert> At 5:26, I switched the two eigenspaces. For <m>\lambda = 0</m> it is the span of <m>(3, 1, 0)</m>, and for <m>\lambda = 1</m> it is the span of <m>(1, 0, 0)</m>. The answer is the same: there is no eigenbasis!
+  </p>
+
+  <theorem xml:id="thm-independent-eigenvectors">
+    <title>Linearly Independent Eigenvectors</title>
+    <statement><p>
+        Eigenvectors corresponding to <em>distinct</em> eigenvalues are linearly independent. Even more, different eigenspaces only have the zero vector in common.
+      </p>
+      <p>
+        So if you combine the basis vectors from all of the different eigenspaces, <alert>that set is always linearly independent</alert>. This means the dimension of the span of the eigenvectors is equal to the sum of the dimensions of the eigenspaces.
+      </p></statement>
+  </theorem>
+
+  <p>
+    That was a lot of theory! We're not going to go into why it's true. Let's just see how to use it.
+  </p>
+
+  <example xml:id="ex-span-eigenvectors">
+    <title>Finding the Span of the Eigenvectors</title>
+    <statement>
+      <p>
+        Determine the span of the eigenvectors of <m>A = \begin{bmatrix} 4 \amp 2 \amp 3 \\ -1 \amp 1 \amp -3 \\ 2 \amp 4 \amp 9 \end{bmatrix}</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        We already found the eigenspaces of this matrix:
+        <ul>
+          <li><p>For <m>\lambda_1 = 3</m>, it's <m>\operatorname{span}\left\{ \begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix} \right\}</m>.</p></li>
+          <li><p>For <m>\lambda_2 = 8</m>, it's <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ -1 \\ 2 \end{bmatrix} \right\}</m>.</p></li>
+        </ul>
+        Put all of those vectors together:
+        <me>\operatorname{span}\left\{ \begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 1 \\ -1 \\ 2 \end{bmatrix} \right\}</me>
+        We know this set is linearly independent, because of how we made it. So we have three linearly independent vectors, which means that the dimension is <m>3</m>. And a three-dimensional span living in <m>\R^3</m> has to be <alert>all of <m>\R^3</m></alert>!
+      </p>
+    </solution>
+  </example>
+
+  <definition xml:id="def-eigenbasis">
+    <title>Eigenbasis</title>
+    <statement><p>
+        Suppose <m>A</m> is an <m>n \times n</m> matrix. If there is a collection of eigenvectors of <m>A</m> that form a basis for <m>\R^n</m>, then this basis is called an <term>eigenbasis</term> for <m>\R^n</m>.
+      </p></statement>
+  </definition>
+
+  <p>
+    So in the last example, <m>\left\{ \begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 1 \\ -1 \\ 2 \end{bmatrix} \right\}</m> is an eigenbasis for <m>\R^3</m>. They're all eigenvectors of <m>A</m>, and they form a basis for <m>\R^3</m>.
+  </p>
+
+  <example xml:id="ex-no-eigenbasis">
+    <title>An Eigenbasis Does Not Always Exist</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} 1 \amp -3 \amp 1 \\ 0 \amp 0 \amp 6 \\ 0 \amp 0 \amp 0 \end{bmatrix}</m>. Can you form an eigenbasis for <m>\R^3</m> with eigenvectors of <m>A</m>?
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>Find the eigenvalues.</p></statement>
+      <solution><p>
+          The matrix is in echelon form, so the determinant is very easy:
+          <me>\begin{vmatrix} 1-\lambda \amp -3 \amp 1 \\ 0 \amp -\lambda \amp 6 \\ 0 \amp 0 \amp -\lambda \end{vmatrix} = (1 - \lambda)(-\lambda)(-\lambda)</me>
+          The eigenvalues are <m>\lambda = 0</m> and <m>\lambda = 1</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>Find the eigenspace for <m>\lambda = 0</m>.</p></statement>
+      <solution><p>
+          We subtract <m>0</m> along the diagonal, so nothing changes:
+          <me>\left[\begin{array}{rrr|r} 1 \amp -3 \amp 1 \amp 0 \\ 0 \amp 0 \amp 6 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \end{array}\right]</me>
+          The second row says that <m>v_3 = 0</m>, and <m>v_2</m> is free. Then the first row says that <m>v_1 = 3v_2</m>. So the eigenspace is <m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ 1 \\ 0 \end{bmatrix} \right\}</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3</title>
+      <statement><p>Find the eigenspace for <m>\lambda = 1</m>.</p></statement>
+      <solution><p>
+          Subtract <m>1</m> along the diagonal:
+          <me>\left[\begin{array}{rrr|r} 0 \amp -3 \amp 1 \amp 0 \\ 0 \amp -1 \amp 6 \amp 0 \\ 0 \amp 0 \amp -1 \amp 0 \end{array}\right]</me>
+          The last row says that <m>v_3 = 0</m>, and then the second row says that <m>v_2 = 0</m>. The first column doesn't have a pivot, so <m>v_1</m> is free. The eigenspace is <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} \right\}</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 4</title>
+      <statement><p>What is the span of the eigenvectors? See if you can answer the question before you open this!</p></statement>
+      <solution><p>
+          The span of the eigenvectors is <m>\operatorname{span}\left\{ \begin{bmatrix} 3 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} \right\}</m>. There are only two vectors, so it's two-dimensional. It can't be all of <m>\R^3</m>! So <alert>no</alert>, we cannot form an eigenbasis for <m>\R^3</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-eigenbasis">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>An eigenbasis is a basis made out of eigenvectors.</p></li>
+        <li><p>Put together the basis vectors from every eigenspace. They are always linearly independent, so you just have to count them!</p></li>
+        <li><p>If there are <m>n</m> of them, you have an eigenbasis for <m>\R^n</m>. If there are fewer than <m>n</m>, then there is no eigenbasis.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-eigenbasis" iframe="question-form.html?page=Eigenbasis" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

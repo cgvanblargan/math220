@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-eigen-population-example">
+  <title>An Example with a Population Matrix</title>
+
+  <p>
+    We use the formula from the last page to find the population at <em>any</em> time <m>n</m>.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-eigen-population-example">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="9E_bQ-yHQBo" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video corrections:</alert>
+    <ul><li><p>At 0:50, the initial population vector should be <m>(8, -3)</m>, since <m>\vec{v}_1 + 2\vec{v}_2 = (8, -3)</m>.</p></li><li><p>At 3:13, the second component should be <m>3(1.2)^n - 6(-0.6)^n</m>, with a minus sign.</p></li></ul>
+  </p>
+
+  <example xml:id="ex-population-formula">
+    <title>Finding a Formula for the Population</title>
+    <introduction>
+      <p>
+        A population of insects made up of juveniles and adults changes over time according to the matrix <m>A = \begin{bmatrix} 0.6 \amp 0.8 \\ 0.9 \amp 0 \end{bmatrix}</m>. The eigenvalues are <m>\lambda_1 = 1.2</m> and <m>\lambda_2 = -0.6</m>, with corresponding eigenvectors <m>\vec{v}_1 = \begin{bmatrix} 4 \\ 3 \end{bmatrix}</m> and <m>\vec{v}_2 = \begin{bmatrix} 2 \\ -3 \end{bmatrix}</m>.
+      </p>
+      <p>
+        Suppose the initial population vector is <m>\vec{x}_0 = \begin{bmatrix} 8 \\ -3 \end{bmatrix}</m>. Notice that <m>\vec{x}_0 = \vec{v}_1 + 2\vec{v}_2</m>. Find a formula for <m>\vec{x}_n</m>, the population vector at time <m>n</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>Break it up using linearity.</p></statement>
+      <solution><p>
+          We could plug right into the formula from the last page, but it's kind of nice to break it up first:
+          <me>\begin{aligned} \vec{x}_n \amp = T^{(n)}(\vec{v}_1 + 2\vec{v}_2) \\ \amp = T^{(n)}(\vec{v}_1) + 2T^{(n)}(\vec{v}_2) \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>Use the fact that <m>\vec{v}_1</m> and <m>\vec{v}_2</m> are eigenvectors.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \vec{x}_n \amp = \lambda_1^n\vec{v}_1 + 2\lambda_2^n\vec{v}_2 \\ \amp = (1.2)^n\begin{bmatrix} 4 \\ 3 \end{bmatrix} + 2(-0.6)^n\begin{bmatrix} 2 \\ -3 \end{bmatrix} \end{aligned}</me>
+          This is a formula for <m>\vec{x}_n</m> that works for <em>any</em> <m>n</m>. Pretty neat!
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3</title>
+      <statement><p>If you want to, write it as one vector.</p></statement>
+      <solution><p>
+          <me>\vec{x}_n = \begin{bmatrix} 4(1.2)^n + 4(-0.6)^n \\ 3(1.2)^n - 6(-0.6)^n \end{bmatrix}</me>
+          Here's a quick way to check it. When <m>n = 0</m>, we get <m>\begin{bmatrix} 4+4 \\ 3-6 \end{bmatrix} = \begin{bmatrix} 8 \\ -3 \end{bmatrix}</m>, which is <m>\vec{x}_0</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    A real population can't have a negative number of adults! We're just practicing the formula here.
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-eigen-population-example">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>Write the starting vector as a linear combination of eigenvectors.</p></li>
+        <li><p>Split it up with linearity, and multiply each eigenvector by its eigenvalue to the <m>n</m>th power.</p></li>
+        <li><p>Plug in <m>n = 0</m> to check your formula. You should get the starting vector!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-eigen-population-example" iframe="question-form.html?page=An+Example+with+a+Population+Matrix" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

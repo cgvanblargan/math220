@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-eigenspaces">
+  <title>Eigenspaces</title>
+
+  <p>
+    We collect all of the eigenvectors for one eigenvalue into a single space. We'll use this to build another special type of basis!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-eigenspaces">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="rE_1UDl9Etk" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video correction:</alert> At 0:33, the eigenspace is all solutions to <m>(A - \lambda I_n)\vec{v} = \vec{0}</m>, not <m>\det(A - \lambda I_n) = 0</m>. The determinant equation gives the eigenvalues!
+  </p>
+
+  <definition xml:id="def-eigenspace">
+    <title>Eigenspace</title>
+    <statement><p>
+        Suppose <m>\lambda</m> is an eigenvalue of <m>A</m>. The <term>eigenspace</term> corresponding to <m>\lambda</m> is the set containing all corresponding eigenvectors, <em>as well as <m>\vec{0}</m></em>. That is, the eigenspace is the set of all solutions to
+        <me>(A - \lambda I_n)\vec{v} = \vec{0}.</me>
+      </p></statement>
+  </definition>
+
+  <p>
+    The zero vector is never an eigenvector, but it <em>is</em> in the eigenspace. This makes things easier, because the solutions are always a span, and a span automatically includes <m>\vec{0}</m>.
+  </p>
+
+  <example xml:id="ex-eigenspaces">
+    <title>Finding Eigenspaces</title>
+    <introduction>
+      <p>
+        Find all eigenvalues and corresponding eigenspaces of <m>A = \begin{bmatrix} 4 \amp 2 \amp 3 \\ -1 \amp 1 \amp -3 \\ 2 \amp 4 \amp 9 \end{bmatrix}</m>. We'll focus on the main steps, since we already know how to do each one.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>Find the eigenvalues.</p></statement>
+      <solution><p>
+          The characteristic equation simplifies to
+          <me>(\lambda - 3)^2(\lambda - 8) = 0,</me>
+          so the eigenvalues are <m>\lambda_1 = 3</m> and <m>\lambda_2 = 8</m>. (If you want to review how to do this, look back at <xref ref="subsec-characteristic-equation" text="title"/> and <xref ref="subsec-multiplicity" text="title"/>.)
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>Find the eigenspace for <m>\lambda_1 = 3</m>.</p></statement>
+      <solution><p>
+          Subtract <m>3</m> along the diagonal, and solve the augmented matrix. We did this exact one in <xref ref="subsec-finding-eigenvectors" text="title"/>! The solutions are
+          <me>\vec{v} = s\begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix} + t\begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}.</me>
+          These are all eigenvectors, except for when <m>s = t = 0</m>. The eigenspace includes the zero vector too, so it's just the whole span:
+          <me>\operatorname{span}\left\{ \begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix} \right\}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3</title>
+      <statement><p>Find the eigenspace for <m>\lambda_2 = 8</m>.</p></statement>
+      <solution><p>
+          It's the same exact procedure! Subtract <m>8</m> along the diagonal:
+          <me>\left[\begin{array}{rrr|r} -4 \amp 2 \amp 3 \amp 0 \\ -1 \amp -7 \amp -3 \amp 0 \\ 2 \amp 4 \amp 1 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{1} \leftrightarrow \Ro{2}</m> and <m>-\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 7 \amp 3 \amp 0 \\ -4 \amp 2 \amp 3 \amp 0 \\ 2 \amp 4 \amp 1 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{2} \to \Ro{2} + 4\Ro{1}</m> and <m>\Ro{3} \to \Ro{3} - 2\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 7 \amp 3 \amp 0 \\ 0 \amp 30 \amp 15 \amp 0 \\ 0 \amp -10 \amp -5 \amp 0 \end{array}\right]</me>
+          Using <m>\tfrac{1}{30}\Ro{2}</m> and <m>\Ro{3} \to \Ro{3} + 10\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 7 \amp 3 \amp 0 \\ 0 \amp 1 \amp \frac{1}{2} \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \end{array}\right]</me>
+          Using <m>\Ro{1} \to \Ro{1} - 7\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rrr|r} 1 \amp 0 \amp -\frac{1}{2} \amp 0 \\ 0 \amp 1 \amp \frac{1}{2} \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \end{array}\right]</me>
+          So <m>v_3</m> is free, and <m>v_1 = \frac{1}{2}v_3</m> and <m>v_2 = -\frac{1}{2}v_3</m>. If we let <m>v_3 = 2s</m>, then <m>\vec{v} = s\begin{bmatrix} 1 \\ -1 \\ 2 \end{bmatrix}</m>. The eigenspace is <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ -1 \\ 2 \end{bmatrix} \right\}</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-eigenspaces">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>The eigenspace for <m>\lambda</m> is all of the eigenvectors, plus the zero vector.</p></li>
+        <li><p>To find it, solve <m>(A - \lambda I_n)\vec{v} = \vec{0}</m>, and take the span of the vectors in the parametric vector form.</p></li>
+        <li><p>Each eigenvalue has its own eigenspace.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-eigenspaces" iframe="question-form.html?page=Eigenspaces" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

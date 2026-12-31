@@ -33,6 +33,9 @@
       <title>Step 1: Write it as a linear combination</title>
       <statement><p>Write <m>\begin{bmatrix} 1 \\ 8 \end{bmatrix}</m> as a linear combination of <m>\begin{bmatrix} -2 \\ 4 \end{bmatrix}</m> and <m>\begin{bmatrix} 3 \\ 9 \end{bmatrix}</m>.</p></statement>
       <solution><p>
+          Why do we want to do this? We only know what <m>T</m> does to <m>\begin{bmatrix} -2 \\ 4 \end{bmatrix}</m> and <m>\begin{bmatrix} 3 \\ 9 \end{bmatrix}</m>. So we want to write <m>\begin{bmatrix} 1 \\ 8 \end{bmatrix}</m> using those two vectors!
+        </p>
+        <p>
           We need weights <m>a</m> and <m>b</m> so that <m>a\begin{bmatrix} -2 \\ 4 \end{bmatrix} + b\begin{bmatrix} 3 \\ 9 \end{bmatrix} = \begin{bmatrix} 1 \\ 8 \end{bmatrix}</m>. That's a linear system, so use an augmented matrix:
           <me>\left[\begin{array}{rr|r} -2 \amp 3 \amp 1 \\ 4 \amp 9 \amp 8 \end{array}\right]</me>
           Using <m>\Ro{2} \to \Ro{2} + 2\Ro{1}</m>:

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-orthogonal-decomposition">
+  <title>Orthogonal Decomposition</title>
+
+  <p>
+    We split a vector into two pieces, one that is in a subspace and one that is orthogonal to it. This also tells us how far the vector is from the subspace!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-orthogonal-decomposition">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="nCFG8BP5Yuo" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <theorem xml:id="thm-orthogonal-decomposition">
+    <title>Orthogonal Decomposition</title>
+    <statement><p>
+        Let <m>W</m> be a subspace of <m>\R^n</m>. Then each <m>\vec{y}</m> in <m>\R^n</m> can be written uniquely in the form
+        <me>\vec{y} = \hat{y} + \vec{e}</me>
+        where <m>\hat{y} = \operatorname{proj}_W\vec{y}</m>, and <m>\vec{e}</m> is orthogonal to <m>W</m>. We call <m>\vec{e}</m> the <term>error</term>.
+      </p></statement>
+  </theorem>
+
+  <p>
+    Saying that <m>\vec{e}</m> is orthogonal to <m>W</m> means that it's orthogonal to <em>every</em> vector in <m>W</m>. Here's what this looks like when <m>W</m> is a line in <m>\R^2</m>, and when <m>W</m> is a plane in <m>\R^3</m>. It's the same deal both times!
+  </p>
+
+  <image source="orthogonal-decomposition-line" width="48%">
+      <shortdescription>W is a line through the origin. The vector y is projected onto W to get y-hat. The error e goes from the tip of y-hat to the tip of y, and it makes a right angle with W.</shortdescription>
+    </image>
+
+  <image source="subspace-projection" width="62%">
+      <shortdescription>W is a plane. The vector y sticks out of the plane. Its projection y-hat lies in the plane. The error e goes from the tip of y-hat straight up to the tip of y, and it makes a right angle with the plane.</shortdescription>
+    </image>
+
+  <p>
+    Why should <m>\vec{e}</m> be orthogonal to <m>W</m>? The projection <m>\hat{y}</m> is how much of <m>\vec{y}</m> is in <m>W</m>. The error <m>\vec{e}</m> is <alert>what is left over</alert>. So none of <m>\vec{e}</m> is lying in <m>W</m>!
+  </p>
+
+  <theorem xml:id="thm-best-approximation">
+    <title>The Best Approximation Theorem</title>
+    <statement><p>
+        <m>\hat{y}</m> is the closest point in <m>W</m> to <m>\vec{y}</m>. That is,
+        <me>\|\vec{y} - \hat{y}\| \leq \|\vec{y} - \vec{v}\|</me>
+        for any vector <m>\vec{v}</m> in <m>W</m>.
+      </p></statement>
+  </theorem>
+
+  <definition xml:id="def-distance-subspace">
+    <title>Distance to a Subspace</title>
+    <statement><p>
+        The <term>distance</term> from <m>\vec{y}</m> to <m>W</m> is the length of the error:
+        <me>\|\vec{e}\| = \|\vec{y} - \hat{y}\|</me>
+      </p></statement>
+  </definition>
+
+  <example xml:id="ex-decomposition">
+    <title>Finding an Orthogonal Decomposition</title>
+    <introduction>
+      <p>
+        Let
+        <me>\begin{aligned} \amp W = \operatorname{span}\left\{ \begin{bmatrix} 0 \\ 1 \\ -4 \\ -1 \end{bmatrix}, \begin{bmatrix} 3 \\ 5 \\ 1 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ 0 \\ 1 \\ -4 \end{bmatrix} \right\} \\[6pt] \text{and} \quad \amp \vec{y} = \begin{bmatrix} 10 \\ -8 \\ 2 \\ 0 \end{bmatrix}. \end{aligned}</me>
+        Find the orthogonal decomposition of <m>\vec{y}</m> with respect to <m>W</m>. Then find the closest point in <m>W</m> to <m>\vec{y}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>What is <m>\hat{y}</m>?</p></statement>
+      <solution><p>We already did all of the hard work on the last page! The projection is <m>\hat{y} = \begin{bmatrix} 0 \\ -2 \\ 4 \\ -2 \end{bmatrix}</m>.</p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>What is <m>\vec{e}</m>?</p></statement>
+      <solution><p>
+          Since <m>\vec{y} = \hat{y} + \vec{e}</m>, we can subtract <m>\hat{y}</m> over to the other side:
+          <me>\begin{aligned} \vec{e} \amp = \vec{y} - \hat{y} \\[6pt] \amp = \begin{bmatrix} 10 \\ -8 \\ 2 \\ 0 \end{bmatrix} - \begin{bmatrix} 0 \\ -2 \\ 4 \\ -2 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 10 \\ -6 \\ -2 \\ 2 \end{bmatrix} \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3</title>
+      <statement><p>Write out the orthogonal decomposition.</p></statement>
+      <solution><p>
+          <me>\vec{y} = \begin{bmatrix} 0 \\ -2 \\ 4 \\ -2 \end{bmatrix} + \begin{bmatrix} 10 \\ -6 \\ -2 \\ 2 \end{bmatrix}</me>
+          We stop there! Leave it as a sum, so you can see which part is <m>\hat{y}</m> and which part is <m>\vec{e}</m>. If you add them together, you just get <m>\vec{y}</m> back.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 4</title>
+      <statement><p>Find the closest point in <m>W</m> to <m>\vec{y}</m>.</p></statement>
+      <solution><p>The Best Approximation Theorem tells us that it's just the projection, <m>(0, -2, 4, -2)</m>.</p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-distance-xy-plane">
+    <title>Finding the Distance to a Plane</title>
+    <introduction>
+      <p>
+        Let <m>\vec{y} = (2, 3, 4)</m>. Find the orthogonal decomposition of <m>\vec{y}</m> with respect to the <m>xy</m>-plane. Then find the distance from <m>\vec{y}</m> to the <m>xy</m>-plane.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find the orthogonal decomposition.</p></statement>
+      <solution><p>
+          We found that <m>\hat{y} = (2, 3, 0)</m>. So <m>\vec{e} = (2, 3, 4) - (2, 3, 0) = (0, 0, 4)</m>, and
+          <me>\vec{y} = \begin{bmatrix} 2 \\ 3 \\ 0 \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ 4 \end{bmatrix}.</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Find the distance.</p></statement>
+      <solution><p>
+          The error goes straight up from the <m>xy</m>-plane, so you should be able to see that its length is just <m>4</m>. But let's compute it anyway!
+          <me>\begin{aligned} \|\vec{e}\| \amp = \sqrt{0^2 + 0^2 + 4^2} \\[6pt] \amp = \sqrt{16} \\[6pt] \amp = 4 \end{aligned}</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-orthogonal-decomposition">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>\vec{y} = \hat{y} + \vec{e}</m>, where <m>\hat{y} = \operatorname{proj}_W\vec{y}</m> is in <m>W</m>, and <m>\vec{e} = \vec{y} - \hat{y}</m> is orthogonal to <m>W</m>.</p></li>
+        <li><p><m>\hat{y}</m> is the closest point in <m>W</m> to <m>\vec{y}</m>.</p></li>
+        <li><p>The distance from <m>\vec{y}</m> to <m>W</m> is <m>\|\vec{e}\|</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-orthogonal-decomposition" iframe="question-form.html?page=Orthogonal+Decomposition" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

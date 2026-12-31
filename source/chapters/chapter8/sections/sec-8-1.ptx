@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-8-1" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Orthonormal Bases</title>
+
+  <introduction>
+    <p>
+      We combine two ideas we already know, a basis and an orthonormal set. Together, they make it really easy to write a vector as a linear combination!
+    </p>
+  </introduction>
+
+  <xi:include href="./8-1/sec1-orthonormal-basis.ptx"/>
+  <xi:include href="./8-1/sec2-orthonormal-example.ptx"/>
+  <xi:include href="./8-1/practice.ptx"/>
+  <xi:include href="./8-1/homework.ptx"/>
+</section>

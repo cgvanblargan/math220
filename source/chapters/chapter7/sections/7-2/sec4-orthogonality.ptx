@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-orthogonality">
+  <title>Orthogonality and Orthonormal Sets</title>
+
+  <p>
+    We use projections to figure out when two vectors are perpendicular. Then we look at whole sets of vectors that are all perpendicular to each other!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-orthogonality">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="sfqtBqSElDU" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <definition xml:id="def-orthogonal">
+    <title>Orthogonal Vectors</title>
+    <statement><p>
+        Two vectors are <term>orthogonal</term> (or <term>perpendicular</term>) if <m>\vec{v} \cdot \vec{w} = 0</m>. We write this as <m>\vec{v} \perp \vec{w}</m>.
+      </p></statement>
+  </definition>
+
+  <example xml:id="ex-why-orthogonal">
+    <title>Why is the Dot Product 0?</title>
+    <statement>
+      <p>
+        Suppose <m>\vec{v}</m> and <m>\vec{w}</m> make a right angle. What is the projection of <m>\vec{v}</m> onto <m>\vec{w}</m>?
+      </p>
+    </statement>
+    <solution>
+      <image source="orthogonal-vectors" width="42%">
+      <shortdescription>Vectors v and w start at the same point and make a right angle.</shortdescription>
+    </image>
+      <p>
+        If you project <m>\vec{v}</m> onto <m>\vec{w}</m>, you just get the zero vector. None of <m>\vec{v}</m> lies in the direction of <m>\vec{w}</m>! Look at the formula for the projection. The only way that can happen is if <m>\vec{v} \cdot \vec{w} = 0</m>.
+      </p>
+    </solution>
+  </example>
+
+  <p>
+    This is clear from the picture in <m>\R^2</m> and <m>\R^3</m>. But what would it mean for vectors to be perpendicular in higher dimensions? We can't see that! So we take this as the <em>definition</em> of orthogonality.
+  </p>
+
+  <example xml:id="ex-orthogonal-pairs">
+    <title>Which Vectors are Orthogonal?</title>
+    <statement>
+      <p>
+        Let <m>\vec{q} = (1, 2, 3, 4)</m>, <m>\vec{v} = (2, 1, 0, -1)</m>, and <m>\vec{w} = (1, 1, -1, 0)</m>. Which vectors are orthogonal to each other?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Take the dot product of each pair, and see if it's <m>0</m>:
+        <ul>
+          <li><p><m>\vec{q} \cdot \vec{v} = 2 + 2 + 0 - 4 = 0</m>, so <m>\vec{q}</m> and <m>\vec{v}</m> are orthogonal.</p></li>
+          <li><p><m>\vec{q} \cdot \vec{w} = 1 + 2 - 3 + 0 = 0</m>, so <m>\vec{q}</m> and <m>\vec{w}</m> are orthogonal.</p></li>
+          <li><p><m>\vec{v} \cdot \vec{w} = 2 + 1 + 0 + 0 = 3</m>, so <m>\vec{v}</m> and <m>\vec{w}</m> are <em>not</em> orthogonal.</p></li>
+        </ul>
+      </p>
+    </solution>
+  </example>
+
+  <definition xml:id="def-orthogonal-set">
+    <title>Orthogonal and Orthonormal Sets</title>
+    <statement><p>
+        <ul><li><p>An <term>orthogonal set</term> is a collection of vectors that are all orthogonal to each other.</p></li><li><p>An <term>orthonormal set</term> is an orthogonal set where each vector is also a <alert>unit vector</alert>.</p></li></ul>
+      </p></statement>
+  </definition>
+
+  <p>
+    For example, the standard basis vectors <m>\{\vec{e}_1, \vec{e}_2, \vec{e}_3\}</m> form an orthonormal set in <m>\R^3</m>. They all make right angles with each other, and they all have length <m>1</m>. If you rotate all three of them together, you get another orthonormal set!
+  </p>
+
+  <example xml:id="ex-orthonormal-sets">
+    <title>Orthogonal, Orthonormal, or Neither?</title>
+    <introduction>
+      <p>
+        Determine if each set is orthogonal or orthonormal. If it is orthogonal but not orthonormal, normalize each vector to make an orthonormal set. Try these on your own, and then check your answers!
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 5 \\ -4 \\ 0 \\ 3 \end{bmatrix}, \begin{bmatrix} -4 \\ 1 \\ -3 \\ 8 \end{bmatrix}, \begin{bmatrix} 3 \\ 3 \\ 5 \\ -1 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>
+          We have to check <em>every</em> pair:
+          <ul>
+            <li><p>First and second: <m>-20 - 4 + 0 + 24 = 0</m></p></li>
+            <li><p>First and third: <m>15 - 12 + 0 - 3 = 0</m></p></li>
+            <li><p>Second and third: <m>-12 + 3 - 15 - 8 = -32</m></p></li>
+          </ul>
+          The last one is not <m>0</m>, so this is <alert>not an orthogonal set</alert>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} -0.6 \\ 0.8 \end{bmatrix}, \begin{bmatrix} 0.8 \\ 0.6 \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>
+          There is only one pair, and <m>(-0.6)(0.8) + (0.8)(0.6) = 0</m>. So it's an orthogonal set. Now check the lengths:
+          <me>\begin{aligned} \amp \sqrt{(-0.6)^2 + (0.8)^2} \\[6pt] \amp = \sqrt{0.36 + 0.64} \\[6pt] \amp = 1 \end{aligned}</me>
+          <me>\begin{aligned} \amp \sqrt{(0.8)^2 + (0.6)^2} \\[6pt] \amp = \sqrt{0.64 + 0.36} \\[6pt] \amp = 1 \end{aligned}</me>
+          They're both unit vectors, so the set is <alert>orthonormal</alert>!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} \frac{1}{3} \\ \frac{1}{3} \\ \frac{1}{3} \end{bmatrix}, \begin{bmatrix} -\frac{1}{2} \\ 0 \\ \frac{1}{2} \end{bmatrix} \right\}</m></p></statement>
+      <solution><p>
+          The dot product is <m>-\frac{1}{6} + 0 + \frac{1}{6} = 0</m>, so it's an orthogonal set. The lengths are
+          <me>\sqrt{\frac{1}{9} + \frac{1}{9} + \frac{1}{9}} = \sqrt{\frac{1}{3}} = \frac{1}{\sqrt{3}}</me>
+          and
+          <me>\sqrt{\frac{1}{4} + 0 + \frac{1}{4}} = \sqrt{\frac{1}{2}} = \frac{1}{\sqrt{2}}.</me>
+          These are not <m>1</m>, so the set is <alert>orthogonal, but not orthonormal</alert>.
+        </p>
+        <p>
+          To normalize, divide each vector by its length. Dividing by <m>\frac{1}{\sqrt{3}}</m> is the same as multiplying by <m>\sqrt{3}</m>, and dividing by <m>\frac{1}{\sqrt{2}}</m> is the same as multiplying by <m>\sqrt{2}</m>. So our orthonormal set is
+          <me>\left\{ \begin{bmatrix} \frac{\sqrt{3}}{3} \\[3pt] \frac{\sqrt{3}}{3} \\[3pt] \frac{\sqrt{3}}{3} \end{bmatrix}, \begin{bmatrix} -\frac{\sqrt{2}}{2} \\[3pt] 0 \\[3pt] \frac{\sqrt{2}}{2} \end{bmatrix} \right\}.</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-orthogonality">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>\vec{v}</m> and <m>\vec{w}</m> are orthogonal when <m>\vec{v} \cdot \vec{w} = 0</m>.</p></li>
+        <li><p>To check if a set is orthogonal, check every pair.</p></li>
+        <li><p>An orthonormal set is orthogonal, <em>and</em> every vector has length <m>1</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-orthogonality" iframe="question-form.html?page=Orthogonality+and+Orthonormal+Sets" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

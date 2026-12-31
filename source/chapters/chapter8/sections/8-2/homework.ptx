@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-8-2">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-8-2-bases">
+    <title>Bases for Eigenspaces</title>
+    <introduction>
+      <p>
+        Find a basis for the eigenspace corresponding to each listed eigenvalue.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>A = \begin{bmatrix} 6 \amp -2 \\ 1 \amp 3 \end{bmatrix}</m>, <m>\lambda = 4, 5</m></p></statement>
+      <answer><p>For <m>\lambda = 4</m>: <m>\left\{ \begin{bmatrix} 1 \\ 1 \end{bmatrix} \right\}</m>. For <m>\lambda = 5</m>: <m>\left\{ \begin{bmatrix} 2 \\ 1 \end{bmatrix} \right\}</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p><m>A = \begin{bmatrix} 2 \amp 0 \amp 0 \\ -1 \amp 3 \amp 0 \\ 4 \amp -2 \amp 1 \end{bmatrix}</m>, <m>\lambda = 1, 2, 3</m></p></statement>
+      <answer><p>For <m>\lambda = 1</m>: <m>\left\{ \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} \right\}</m>. For <m>\lambda = 2</m>: <m>\left\{ \begin{bmatrix} 1 \\ 1 \\ 2 \end{bmatrix} \right\}</m>. For <m>\lambda = 3</m>: <m>\left\{ \begin{bmatrix} 0 \\ 1 \\ -1 \end{bmatrix} \right\}</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p><m>A = \begin{bmatrix} 5 \amp 2 \amp -1 \\ 2 \amp 8 \amp -2 \\ 1 \amp 2 \amp 3 \end{bmatrix}</m>, <m>\lambda = 4</m></p></statement>
+      <answer><p><m>\left\{ \begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} \right\}</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-8-2-eigenbasis">
+    <title>[C] Finding an Eigenbasis</title>
+    <introduction>
+      <p>
+        The eigenvalues of <m>A = \begin{bmatrix} 3 \amp -1 \amp -1 \\ -1 \amp 3 \amp -1 \\ -1 \amp -1 \amp 3 \end{bmatrix}</m> are <m>\lambda = 1</m> and <m>\lambda = 4</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>You may use a calculator (such as Wolfram Alpha) to help with this part. State the eigenspaces corresponding to each eigenvalue. Each answer should be written in the form <m>\operatorname{span}\{\vec{v}_1, \ldots, \vec{v}_p\}</m>.</p></statement>
+      <answer><p>For <m>\lambda = 1</m>: <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} \right\}</m>. For <m>\lambda = 4</m>: <m>\operatorname{span}\left\{ \begin{bmatrix} -1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} -1 \\ 0 \\ 1 \end{bmatrix} \right\}</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>Do the eigenvectors of <m>A</m> form a basis (which would be an eigenbasis) for <m>\R^3</m>? Explain why.</p></statement>
+      <answer><p>Yes. There are three linearly independent eigenvectors, so they span <m>\R^3</m>.</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-8-2-true-false">
+    <title>True or False</title>
+    <introduction>
+      <p>
+        Determine whether each statement is true or false. Explain why in a sentence or two.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>If two eigenvectors of <m>A</m> are linearly independent, then they must have different eigenvalues.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+    <task>
+      <statement><p>The zero vector is in every eigenspace.</p></statement>
+      <answer><p>True</p></answer>
+    </task>
+    <task>
+      <statement><p>If a <m>3 \times 3</m> matrix has three different real eigenvalues, then its eigenvectors form an eigenbasis for <m>\R^3</m>.</p></statement>
+      <answer><p>True</p></answer>
+    </task>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-homework-8-2" iframe="question-form.html?set=Homework" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>

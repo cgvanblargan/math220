@@ -58,6 +58,10 @@
       </p></statement>
   </theorem>
 
+  <p>
+    Technically, we've only made this argument for invertible matrices, because we reduced all the way to <m>I_n</m>. So let's check one that isn't invertible.
+  </p>
+
   <example xml:id="ex-det-echelon-zero">
     <title>Does It Work for Singular Matrices Too?</title>
     <statement>

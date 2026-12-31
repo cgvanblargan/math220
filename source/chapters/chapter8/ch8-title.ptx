@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-eigenbases" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Eigenbases and Populations</title>
+
+  <introduction>
+    <p>
+      In this chapter, we look at two special types of bases. An orthonormal basis makes it easy to write a vector as a linear combination. An eigenbasis makes it easy to do a linear transformation over and over again. We use an eigenbasis to figure out what happens to a population in the long term!
+    </p>
+  </introduction>
+
+  <xi:include href="./sections/sec-8-1.ptx" />
+  <xi:include href="./sections/sec-8-2.ptx" />
+  <xi:include href="./sections/sec-8-3.ptx" />
+</chapter>

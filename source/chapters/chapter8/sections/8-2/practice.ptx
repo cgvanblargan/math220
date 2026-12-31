@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-8-2">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-8-2-yes">
+    <title>Is There an Eigenbasis?</title>
+    <introduction>
+      <p>
+        The matrix <m>\begin{bmatrix} 1 \amp 2 \amp 3 \\ 0 \amp 4 \amp 5 \\ 0 \amp 0 \amp 6 \end{bmatrix}</m> has three eigenvalues:
+        <ul><li><p><m>\lambda_1 = 6</m>, where the eigenvectors are the nonzero vectors in the form <m>t\begin{bmatrix} 16 \\ 25 \\ 10 \end{bmatrix}</m></p></li><li><p><m>\lambda_2 = 4</m>, where the eigenvectors are the nonzero vectors in the form <m>t\begin{bmatrix} 2 \\ 3 \\ 0 \end{bmatrix}</m></p></li><li><p><m>\lambda_3 = 1</m>, where the eigenvectors are the nonzero vectors in the form <m>t\begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}</m></p></li></ul>
+      </p>
+    </introduction>
+    <task>
+      <statement><p>State the eigenspace for each eigenvalue.</p></statement>
+      <solution><p>Include the zero vector, and each one is just a span:<ul><li><p>For <m>\lambda_1 = 6</m>, it's <m>\operatorname{span}\left\{ \begin{bmatrix} 16 \\ 25 \\ 10 \end{bmatrix} \right\}</m>.</p></li><li><p>For <m>\lambda_2 = 4</m>, it's <m>\operatorname{span}\left\{ \begin{bmatrix} 2 \\ 3 \\ 0 \end{bmatrix} \right\}</m>.</p></li><li><p>For <m>\lambda_3 = 1</m>, it's <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} \right\}</m>.</p></li></ul></p></solution>
+    </task>
+    <task>
+      <statement><p>Can you form an eigenbasis for <m>\R^3</m>?</p></statement>
+      <solution><p><alert>Yes!</alert> Put the three vectors together. They come from different eigenspaces, so they are always linearly independent. Three linearly independent vectors in <m>\R^3</m> span all of <m>\R^3</m>, so they form an eigenbasis.</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-8-2-no">
+    <title>How About This One?</title>
+    <statement>
+      <p>
+        The matrix <m>\begin{bmatrix} 4 \amp 0 \amp 2 \\ 2 \amp 3 \amp 1 \\ 0 \amp 0 \amp 3 \end{bmatrix}</m> has two eigenvalues. For <m>\lambda_1 = 4</m>, the eigenspace is <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 2 \\ 0 \end{bmatrix} \right\}</m>. For <m>\lambda_2 = 3</m>, the eigenspace is <m>\operatorname{span}\left\{ \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} \right\}</m>. Can you form an eigenbasis for <m>\R^3</m>?
+      </p>
+    </statement>
+    <solution>
+      <p><alert>No.</alert> The span of the eigenvectors is <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 2 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} \right\}</m>. This is only a plane in <m>\R^3</m>, so it's not all of <m>\R^3</m>.</p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="prac-8-2-find">
+    <title>Finding the Eigenspaces Yourself</title>
+    <statement>
+      <p>
+        Find a basis for the eigenspace of <m>A = \begin{bmatrix} 4 \amp 2 \\ -1 \amp 1 \end{bmatrix}</m> corresponding to each eigenvalue, <m>\lambda = 2</m> and <m>\lambda = 3</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        For <m>\lambda = 2</m>, subtract <m>2</m> along the diagonal, and row reduce:
+        <me>\left[\begin{array}{rr|r} 2 \amp 2 \amp 0 \\ -1 \amp -1 \amp 0 \end{array}\right]</me>
+        Using <m>\tfrac{1}{2}\Ro{1}</m> and <m>\Ro{2} \to \Ro{2} + \Ro{1}</m>:
+        <me>\leadsto \left[\begin{array}{rr|r} 1 \amp 1 \amp 0 \\ 0 \amp 0 \amp 0 \end{array}\right]</me>
+        So <m>v_1 = -v_2</m>, and a basis is <m>\left\{ \begin{bmatrix} -1 \\ 1 \end{bmatrix} \right\}</m>.
+      </p>
+      <p>
+        For <m>\lambda = 3</m>, subtract <m>3</m> along the diagonal:
+        <me>\left[\begin{array}{rr|r} 1 \amp 2 \amp 0 \\ -1 \amp -2 \amp 0 \end{array}\right]</me>
+        Using <m>\Ro{2} \to \Ro{2} + \Ro{1}</m>:
+        <me>\leadsto \left[\begin{array}{rr|r} 1 \amp 2 \amp 0 \\ 0 \amp 0 \amp 0 \end{array}\right]</me>
+        So <m>v_1 = -2v_2</m>, and a basis is <m>\left\{ \begin{bmatrix} -2 \\ 1 \end{bmatrix} \right\}</m>.
+      </p>
+    </solution>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-practice-8-2" iframe="question-form.html?set=Practice+Problems" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>

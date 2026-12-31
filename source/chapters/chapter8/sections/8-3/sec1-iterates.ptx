@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-eigen-iterates">
+  <title>Using an Eigenbasis in Iterates of a Linear Transformation</title>
+
+  <p>
+    Having an eigenbasis is super useful! We see how it makes it really easy to do a linear transformation over and over again, like we do with population matrices.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-eigen-iterates">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="RRe3LNiXHbY" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-juveniles-adults">
+    <title>Setting Up a Population Matrix</title>
+    <statement>
+      <p>
+        Suppose that <m>60\%</m> of juveniles produce offspring each year, <m>80\%</m> of adults produce offspring, and <m>90\%</m> of juveniles survive to adulthood the next year. No adults live beyond 2 years. Find the population matrix. (This is a bit of review from <xref ref="subsec-butterflies" text="title"/>.)
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Put the juveniles (J) first and the adults (A) second:
+        <me>A = \begin{array}{cc} \amp \begin{array}{cc} J \amp \; A \end{array} \\ \begin{array}{c} J \\ A \end{array} \amp \begin{bmatrix} 0.6 \amp 0.8 \\ 0.9 \amp 0 \end{bmatrix} \end{array}</me>
+        The first column tells us what happens with the juveniles. They produce <m>0.6</m> new juveniles, and <m>0.9</m> of them become adults. The second column tells us what happens with the adults. They produce <m>0.8</m> juveniles, and the last entry is <m>0</m>, because they all die at the end of the year.
+      </p>
+    </solution>
+  </example>
+
+  <p>
+    If <m>\vec{x}_0</m> is the initial population vector and <m>T(\vec{x}) = A\vec{x}</m>, then the population after <m>n</m> years is <m>\vec{x}_n = A^n\vec{x}_0</m>. We also write this as <m>T^{(n)}(\vec{x}_0)</m>, which means that we do <m>T</m> a total of <m>n</m> times:
+    <me>\begin{aligned} \amp T^{(n)}(\vec{x}_0) \\[6pt] \amp = (T \circ T \circ \cdots \circ T)(\vec{x}_0) \\[6pt] \amp = A^n\vec{x}_0 \end{aligned}</me>
+  </p>
+
+  <example xml:id="ex-iterate-eigenvector">
+    <title>What if the Starting Vector is an Eigenvector?</title>
+    <introduction>
+      <p>
+        Suppose <m>\vec{x}_0 = \begin{bmatrix} 400 \\ 300 \end{bmatrix}</m>. It turns out that <m>\vec{x}_0</m> is an eigenvector of <m>A</m> with eigenvalue <m>\lambda = 1.2</m>. What is <m>\vec{x}_n</m>?
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find <m>\vec{x}_1</m>.</p></statement>
+      <solution><p>We know that <m>\vec{x}_1 = A\vec{x}_0</m>. You could do the whole computation, but we already know that <m>\vec{x}_0</m> is an eigenvector! So <m>\vec{x}_1 = \lambda\vec{x}_0</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Find <m>\vec{x}_2</m>.</p></statement>
+      <solution><p>
+          Plug <m>\vec{x}_1</m> into <m>T</m>. Since <m>T</m> is linear, we can bring the <m>\lambda</m> outside:
+          <me>\begin{aligned} \vec{x}_2 \amp = T(\lambda\vec{x}_0) \\ \amp = \lambda T(\vec{x}_0) \\ \amp = \lambda(\lambda\vec{x}_0) \\ \amp = \lambda^2\vec{x}_0 \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Can you guess what <m>\vec{x}_n</m> is?</p></statement>
+      <solution><p>
+          Every time we do <m>T</m>, we just multiply by <m>\lambda</m> again! So
+          <me>\vec{x}_n = \lambda^n\vec{x}_0 = (1.2)^n\begin{bmatrix} 400 \\ 300 \end{bmatrix}.</me>
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    The point is that iterating a linear transformation is really easy if you start with an eigenvector. But what if you don't? That's where an eigenbasis comes in! We can still do this if we write the starting vector as a <em>linear combination</em> of eigenvectors.
+  </p>
+
+  <theorem xml:id="thm-iterates-eigenbasis">
+    <title>Iterates in Terms of Eigenvectors</title>
+    <statement><p>
+        Suppose <m>\vec{x} = a_1\vec{v}_1 + \cdots + a_m\vec{v}_m</m>, where <m>\vec{v}_1, \ldots, \vec{v}_m</m> are eigenvectors of <m>A</m> with corresponding eigenvalues <m>\lambda_1, \ldots, \lambda_m</m>. If <m>T(\vec{x}) = A\vec{x}</m>, then
+        <me>T^{(n)}(\vec{x}) = a_1\lambda_1^n\vec{v}_1 + \cdots + a_m\lambda_m^n\vec{v}_m.</me>
+      </p></statement>
+  </theorem>
+
+  <example xml:id="ex-why-iterates">
+    <title>Why is This True?</title>
+    <introduction>
+      <p>
+        Suppose <m>\vec{x} = a_1\vec{v}_1 + a_2\vec{v}_2</m>. Try this on your own first. It's a fun exercise! (The same argument works with more eigenvectors.)
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find <m>T(\vec{x})</m>.</p></statement>
+      <solution><p>
+          Linear transformations split up over sums, and we can pull the scalars out. Then use what it means to be an eigenvector:
+          <me>\begin{aligned} T(\vec{x}) \amp = a_1T(\vec{v}_1) + a_2T(\vec{v}_2) \\ \amp = a_1\lambda_1\vec{v}_1 + a_2\lambda_2\vec{v}_2 \end{aligned}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Find <m>T^{(2)}(\vec{x})</m>. What is the pattern?</p></statement>
+      <solution><p>
+          Do the same thing again, starting with what we just found:
+          <me>\begin{aligned} T(T(\vec{x})) \amp = a_1\lambda_1T(\vec{v}_1) + a_2\lambda_2T(\vec{v}_2) \\ \amp = a_1\lambda_1^2\vec{v}_1 + a_2\lambda_2^2\vec{v}_2 \end{aligned}</me>
+          Each time, we get another <m>\lambda_1</m> on the first term and another <m>\lambda_2</m> on the second term. So <m>T^{(n)}(\vec{x}) = a_1\lambda_1^n\vec{v}_1 + a_2\lambda_2^n\vec{v}_2</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-eigen-iterates">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>If <m>\vec{x}_0</m> is an eigenvector, then <m>A^n\vec{x}_0 = \lambda^n\vec{x}_0</m>.</p></li>
+        <li><p>If <m>\vec{x}</m> is a linear combination of eigenvectors, raise each eigenvalue to the <m>n</m>th power.</p></li>
+        <li><p>This is much faster than multiplying by the matrix over and over again!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-eigen-iterates" iframe="question-form.html?page=Using+an+Eigenbasis+in+Iterates+of+a+Linear+Transformation" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-subspace-definition">
+  <title>Definition of a Subspace</title>
+
+  <p>
+    We've been using the word <q>subspace</q> for a while now, for the span of some vectors in <m>\R^n</m>. Here we learn what it means for <em>any</em> vector space.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-subspace-definition">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="KNPobJnmO8E" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <definition xml:id="def-subspace">
+    <title>Subspace</title>
+    <statement><p>
+        A <term>subspace</term> <m>H</m> of a vector space <m>V</m> is a subset of <m>V</m> where <m>H</m> is a vector space itself.
+      </p></statement>
+  </definition>
+
+  <p>
+    When we say that <m>H</m> is a <em>subset</em> of <m>V</m>, we mean that everything in <m>H</m> is also in <m>V</m>. So a subspace is like <alert>a vector space living in a bigger vector space</alert>!
+  </p>
+
+  <p>
+    Do we have to check all ten axioms to see if something is a subspace? Luckily, no! Some of them are automatically true, just because <m>H</m> lives in <m>V</m>. It turns out that you only have to check three things.
+  </p>
+
+  <theorem xml:id="thm-subspace-criteria">
+    <title>Criteria for a Subspace</title>
+    <statement><p>
+        A subset <m>H</m> of a vector space <m>V</m> is a subspace if all three of these are true:
+        <ol><li><p>The <alert>zero vector</alert> of <m>V</m> is in <m>H</m>.</p></li><li><p><m>H</m> is <alert>closed under vector addition</alert>. That is, if <m>\vec{u}</m> and <m>\vec{v}</m> are in <m>H</m>, then <m>\vec{u} + \vec{v}</m> is also in <m>H</m>.</p></li><li><p><m>H</m> is <alert>closed under scalar multiplication</alert>. That is, if <m>\vec{u}</m> is in <m>H</m> and <m>c</m> is any scalar, then <m>c\vec{u}</m> is also in <m>H</m>.</p></li></ol>
+      </p></statement>
+  </theorem>
+
+  <example xml:id="ex-why-three">
+    <title>Why Only Three?</title>
+    <statement>
+      <p>
+        Look back at the ten axioms in <xref ref="def-vector-space" text="type-global-title"/>. Which ones do we get for free?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ul>
+          <li><p>Axioms 2, 3, 7, 8, 9, and 10 are just properties of addition and scalar multiplication. They're true for everything in <m>V</m>, so they're true for everything in <m>H</m>. We get those for free!</p></li>
+          <li><p>That leaves 1, 4, 5, and 6. But if you think about it carefully, axiom 5 follows from the others. If <m>\vec{u}</m> is in <m>H</m>, then axiom 6 says that <m>(-1)\vec{u}</m> is in <m>H</m>, and that's just <m>-\vec{u}</m>.</p></li>
+        </ul>
+        So we only have to check axioms 4, 1, and 6. Those are the three criteria!
+      </p>
+    </solution>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-subspace-definition">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>A subspace is a vector space living in a bigger vector space.</p></li>
+        <li><p>You only have to check three things: the zero vector, addition, and scalar multiplication.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-subspace-definition" iframe="question-form.html?page=Definition+of+a+Subspace" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

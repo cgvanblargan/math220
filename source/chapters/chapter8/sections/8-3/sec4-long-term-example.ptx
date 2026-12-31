@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-long-term-example">
+  <title>An Example of Finding Long-Term Behavior</title>
+
+  <p>
+    We put everything together with a new example about students skipping class!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-long-term-example">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="Sxx5mxZZHZY" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <example xml:id="ex-skipping-class">
+    <title>How Often Does a Student Skip Class?</title>
+    <introduction>
+      <p>
+        Suppose that a student attending class today has a <m>10\%</m> chance of skipping the next class, and a student that skipped today has a <m>60\%</m> chance of skipping the next class.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find a matrix that describes how the probabilities of skipping (S) or attending (A) class change from one day to the next. Try this on your own first!</p></statement>
+      <solution><p>
+          <me>\begin{array}{cc} \amp \begin{array}{cc} S \amp \; A \end{array} \\ \begin{array}{c} S \\ A \end{array} \amp \begin{bmatrix} 0.6 \amp 0.1 \\ 0.4 \amp 0.9 \end{bmatrix} \end{array}</me>
+          The first column is for students who skipped today. <m>60\%</m> of them skip again tomorrow, so the <m>40\%</m> left over attend. The second column is for students who attended today. <m>10\%</m> of them skip tomorrow, so the <m>90\%</m> left over attend.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Determine the long-term growth rate of the population.</p></statement>
+      <solution><p>
+          All we need is the dominant eigenvalue!
+          <me>\begin{aligned} \begin{vmatrix} 0.6-\lambda \amp 0.1 \\ 0.4 \amp 0.9-\lambda \end{vmatrix} \amp = \lambda^2 - 1.5\lambda + 0.5 \\ \amp = (\lambda - 1)(\lambda - 0.5) \end{aligned}</me>
+          The eigenvalues are <m>1</m> and <m>0.5</m>. The dominant eigenvalue is <m>\lambda_1 = 1</m>, so the population tends towards a constant.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Find the long-term proportion of classes skipped by the student.</p></statement>
+      <solution><p>
+          Now we need the eigenvector for <m>\lambda_1 = 1</m>. Subtract <m>1</m> along the diagonal, and row reduce:
+          <me>\left[\begin{array}{rr|r} -0.4 \amp 0.1 \amp 0 \\ 0.4 \amp -0.1 \amp 0 \end{array}\right] \leadsto \left[\begin{array}{rr|r} 1 \amp -\frac{1}{4} \amp 0 \\ 0 \amp 0 \amp 0 \end{array}\right]</me>
+          So <m>v_1 = \frac{1}{4}v_2</m>, and the eigenvectors are the nonzero multiples of <m>\begin{bmatrix} \frac{1}{4} \\ 1 \end{bmatrix}</m>. We just need one of them. Multiply by <m>4</m> to get whole numbers, which look a little bit better: <m>\vec{v}_1 = \begin{bmatrix} 1 \\ 4 \end{bmatrix}</m>.
+        </p>
+        <p>
+          Divide by the sum of the entries, <m>1 + 4 = 5</m>:
+          <me>\frac{1}{5}\begin{bmatrix} 1 \\ 4 \end{bmatrix} = \begin{bmatrix} \frac{1}{5} \\[2pt] \frac{4}{5} \end{bmatrix}</me>
+          In the long term, the student skips <alert><m>\frac{1}{5}</m> of the classes</alert>, and attends the other <m>\frac{4}{5}</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    Here's what is really cool about this. The only things we needed were the eigenvalues and eigenvectors. It didn't even matter what the initial population vector was!
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-long-term-example">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>To find the long-term growth rate, find the dominant eigenvalue.</p></li>
+        <li><p>To find the long-term distribution, find an eigenvector for the dominant eigenvalue, and divide it by the sum of its entries.</p></li>
+        <li><p>The initial population vector doesn't matter in the long term.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-long-term-example" iframe="question-form.html?page=An+Example+of+Finding+Long-Term+Behavior" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

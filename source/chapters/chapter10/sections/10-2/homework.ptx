@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-10-2">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-10-2-matrices">
+    <title>Subspaces of Matrices</title>
+    <introduction>
+      <p>
+        Determine if each subset below is a subspace of <m>M_{2 \times 2}</m> (the vector space of all <m>2 \times 2</m> matrices).
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} a \amp b \\ 0 \amp c \end{bmatrix} \; \middle| \; a, b, c \text{ are in } \R \right\}</m></p></statement>
+      <answer><p>Yes</p></answer>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} a \amp b \\ 0 \amp 1 \end{bmatrix} \; \middle| \; a, b \text{ are in } \R \right\}</m></p></statement>
+      <answer><p>No, because it does not contain the zero vector.</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-10-2-span">
+    <title>Writing a Set as a Span</title>
+    <introduction>
+      <p>
+        For each set, find vectors so that the set is the span of those vectors. Then explain why this shows that the set is a subspace of <m>\R^3</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>The set of all vectors in the form <m>\begin{bmatrix} 5t \\ -t \\ 2t \end{bmatrix}</m>, where <m>t</m> is any real number</p></statement>
+      <answer><p><m>\operatorname{span}\left\{ \begin{bmatrix} 5 \\ -1 \\ 2 \end{bmatrix} \right\}</m>. Every span of vectors in <m>\R^3</m> is a subspace of <m>\R^3</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>The set of all vectors in the form <m>\begin{bmatrix} 2b - c \\ b \\ 3c \end{bmatrix}</m>, where <m>b</m> and <m>c</m> are any real numbers</p></statement>
+      <answer><p><m>\operatorname{span}\left\{ \begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} -1 \\ 0 \\ 3 \end{bmatrix} \right\}</m>. Every span of vectors in <m>\R^3</m> is a subspace of <m>\R^3</m>.</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-10-2-r4">
+    <title>Is It a Subspace?</title>
+    <introduction>
+      <p>
+        Determine if each subset below is a subspace of <m>\R^4</m>. Justify your answer.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><me>\left\{ r\begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \end{bmatrix} + s\begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \end{bmatrix} + t\begin{bmatrix} 0 \\ 2 \\ 1 \\ 1 \end{bmatrix} \right\}</me> where <m>r</m>, <m>s</m>, and <m>t</m> are any real numbers</p></statement>
+      <answer><p>Yes, because it is a span.</p></answer>
+    </task>
+    <task>
+      <statement><p><me>\left\{ \begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \end{bmatrix} + s\begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \end{bmatrix} + t\begin{bmatrix} 0 \\ 2 \\ 1 \\ 1 \end{bmatrix} \right\}</me> where <m>s</m> and <m>t</m> are any real numbers</p></statement>
+      <answer><p>No, because it does not contain the zero vector.</p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-10-2-true-false">
+    <title>True or False</title>
+    <introduction>
+      <p>
+        Determine whether each statement is true or false. Explain why in a sentence or two.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Every vector space is a subspace of itself.</p></statement>
+      <answer><p>True</p></answer>
+    </task>
+    <task>
+      <statement><p><m>\R^2</m> is a subspace of <m>\R^3</m>.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+    <task>
+      <statement><p>Every line in <m>\R^2</m> is a subspace of <m>\R^2</m>.</p></statement>
+      <answer><p>False</p></answer>
+    </task>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-homework-10-2" iframe="question-form.html?set=Homework" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>

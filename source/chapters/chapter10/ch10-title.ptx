@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-svd-vector-spaces" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>The SVD and Vector Spaces</title>
+
+  <introduction>
+    <p>
+      We made it to the last chapter! First, we use the singular value decomposition to break a matrix into pieces, which is how you can compress data. You can even try it out on a picture! Then we take a step back, and see that vectors can be a lot more than just lists of numbers.
+    </p>
+  </introduction>
+
+  <xi:include href="./sections/sec-10-1.ptx" />
+  <xi:include href="./sections/sec-10-2.ptx" />
+</chapter>

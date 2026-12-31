@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-9-2">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-9-2-line">
+    <title>The Line of Best Fit</title>
+    <introduction>
+      <p>
+        Find the equation <m>y = mx + b</m> of the least-squares line that best fits the data points <m>(2, 1)</m>, <m>(5, 2)</m>, <m>(7, 3)</m>, and <m>(8, 3)</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Set up the system <m>A\vec{x} = \vec{b}</m>. Is it consistent?</p></statement>
+      <solution><p>
+          Plug each point into <m>mx + b = y</m>. With <m>m</m> in the first column and <m>b</m> in the second column, we get
+          <me>\left[\begin{array}{rr|r} 2 \amp 1 \amp 1 \\ 5 \amp 1 \amp 2 \\ 7 \amp 1 \amp 3 \\ 8 \amp 1 \amp 3 \end{array}\right]</me>
+          Row reducing shows that this is inconsistent, so no line goes through all of the points. We need least squares!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Compute <m>A^TA</m> and <m>A^T\vec{b}</m>.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} A^TA \amp = \begin{bmatrix} 2 \amp 5 \amp 7 \amp 8 \\ 1 \amp 1 \amp 1 \amp 1 \end{bmatrix}\begin{bmatrix} 2 \amp 1 \\ 5 \amp 1 \\ 7 \amp 1 \\ 8 \amp 1 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 142 \amp 22 \\ 22 \amp 4 \end{bmatrix} \end{aligned}</me>
+          <me>A^T\vec{b} = \begin{bmatrix} 2 \amp 5 \amp 7 \amp 8 \\ 1 \amp 1 \amp 1 \amp 1 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \\ 3 \\ 3 \end{bmatrix} = \begin{bmatrix} 57 \\ 9 \end{bmatrix}</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Solve the normal equations, and write out the line.</p></statement>
+      <solution><p>
+          <me>\left[\begin{array}{rr|r} 142 \amp 22 \amp 57 \\ 22 \amp 4 \amp 9 \end{array}\right]</me>
+          When you row reduce this (a calculator is fine here), you get <m>m = \frac{5}{14}</m> and <m>b = \frac{2}{7}</m>. So the line is
+          <me>y = \frac{5}{14}x + \frac{2}{7}.</me>
+        </p></solution>
+    </task>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-practice-9-2" iframe="question-form.html?set=Practice+Problems" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>

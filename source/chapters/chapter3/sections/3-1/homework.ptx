@@ -83,4 +83,10 @@
       <answer><p><m>0, 1, 1, 2, 3, 5, 8</m>. The components of <m>\vec{x}_k</m> are <m>F_{k+1}</m> and <m>F_k</m>.</p></answer>
     </task>
   </exercise>
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-homework-3-1" iframe="question-form.html?set=Homework" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
 </exercises>

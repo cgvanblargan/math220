@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-least-squares-intro">
+  <title>Introduction to Least-Squares Approximation</title>
+
+  <p>
+    What do you do when a system has no solution, but you still need an answer? This is a really important application of projections!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-least-squares-intro">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="ip4D-M96P7Y" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video correction:</alert> At 2:05, the last row should be <m>0 \;\; 0 \; | \; 1</m>, not <m>0 \;\; 0 \; | \; 5</m>. The row operation should be <m>\Ro{3} \to \Ro{3} - 2\Ro{2}</m>. There is still no solution!
+  </p>
+
+  <example xml:id="ex-line-three-points">
+    <title>Is There a Line Through All Three Points?</title>
+    <introduction>
+      <p>
+        Consider the points <m>(1, 0)</m>, <m>(2, 1)</m>, and <m>(3, 3)</m>. Determine if there is a line <m>y = mx + b</m> that passes through all three points.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>Plug each point into <m>y = mx + b</m> to get a system of equations. Then write the augmented matrix.</p></statement>
+      <solution><p>
+          We're solving for <m>m</m> and <m>b</m>:
+          <me>\begin{aligned} 0 \amp = m \cdot 1 + b \\ 1 \amp = m \cdot 2 + b \\ 3 \amp = m \cdot 3 + b \end{aligned}</me>
+          Put the coefficients for <m>m</m> in the first column, and the coefficients for <m>b</m> in the second column. The coefficients for <m>b</m> are all <m>1</m>.
+          <me>\left[\begin{array}{rr|r} 1 \amp 1 \amp 0 \\ 2 \amp 1 \amp 1 \\ 3 \amp 1 \amp 3 \end{array}\right]</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>Row reduce it. Is there a solution?</p></statement>
+      <solution><p>
+          <me>\left[\begin{array}{rr|r} 1 \amp 1 \amp 0 \\ 2 \amp 1 \amp 1 \\ 3 \amp 1 \amp 3 \end{array}\right]</me>
+          Using <m>\Ro{2} \to \Ro{2} - 2\Ro{1}</m> and <m>\Ro{3} \to \Ro{3} - 3\Ro{1}</m>:
+          <me>\leadsto \left[\begin{array}{rr|r} 1 \amp 1 \amp 0 \\ 0 \amp -1 \amp 1 \\ 0 \amp -2 \amp 3 \end{array}\right]</me>
+          Using <m>\Ro{3} \to \Ro{3} - 2\Ro{2}</m>:
+          <me>\leadsto \left[\begin{array}{rr|r} 1 \amp 1 \amp 0 \\ 0 \amp -1 \amp 1 \\ 0 \amp 0 \amp 1 \end{array}\right]</me>
+          The last row says <m>0 = 1</m>, so there is <alert>no solution</alert>. There is no line that passes through all three points!
+        </p>
+        <image source="least-squares-points" width="45%">
+      <shortdescription>The points (1, 0), (2, 1), and (3, 3). They do not lie on one line.</shortdescription>
+    </image></solution>
+    </task>
+  </example>
+
+  <p>
+    Inconsistent systems come up a lot in applications. When you need a solution and there isn't one, the best you can do is find an <m>\vec{x}</m> that makes <m>A\vec{x}</m> as close as possible to <m>\vec{b}</m>. In other words, we want to minimize the distance between <m>A\vec{x}</m> and <m>\vec{b}</m>.
+  </p>
+
+  <p>
+    In our example, we wanted a line that goes through all three points. We can't have that, but maybe we can get a line that is <em>close</em> to all three points! We measure how far each point is from the line <em>vertically</em>, and we make the sum of the squares of those distances as small as we can. That's why it's called <term>least squares</term>!
+  </p>
+
+  <image source="least-squares-line" width="45%">
+      <shortdescription>The points (1, 0), (2, 1), and (3, 3) with a line that passes close to all of them. A short vertical segment connects each point to the line.</shortdescription>
+    </image>
+
+  <definition xml:id="def-least-squares">
+    <title>The Least-Squares Solution</title>
+    <statement><p>
+        If <m>A</m> is an <m>m \times n</m> matrix and <m>\vec{b}</m> is in <m>\R^m</m>, the <term>least-squares solution</term> of <m>A\vec{x} = \vec{b}</m> is a vector <m>\hat{x}</m> in <m>\R^n</m> such that
+        <me>\|\vec{b} - A\hat{x}\| \leq \|\vec{b} - A\vec{x}\|</me>
+        for any <m>\vec{x}</m> in <m>\R^n</m>.
+      </p>
+      <p>
+        The quantity <m>\|\vec{b} - A\hat{x}\|</m> is called the <term>least-squares error</term>.
+      </p></statement>
+  </definition>
+
+  <p>
+    That was a lot of words and a lot of notation! Here's what it's really saying: <alert><m>\hat{x}</m> makes the distance from <m>A\hat{x}</m> to <m>\vec{b}</m> as small as it can possibly be</alert>. If <m>A\vec{x} = \vec{b}</m> has an actual solution, then the error is just <m>0</m>.
+  </p>
+
+  <note xml:id="note-two-bs">
+    <title>Two Different b's!</title>
+    <p>
+      When we look for a line, there are two different <m>b</m>'s. The number <m>b</m> is the <m>y</m>-intercept in <m>y = mx + b</m>, and it's one of the things we're solving for. The vector <m>\vec{b}</m> is the right side of <m>A\vec{x} = \vec{b}</m>. Don't mix them up!
+    </p>
+  </note>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-least-squares-intro">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>If <m>A\vec{x} = \vec{b}</m> is inconsistent, we look for the <m>\hat{x}</m> that makes <m>A\hat{x}</m> as close as possible to <m>\vec{b}</m>.</p></li>
+        <li><p>This <m>\hat{x}</m> is called the least-squares solution.</p></li>
+        <li><p>We can use this to find the line that best fits a set of points.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-least-squares-intro" iframe="question-form.html?page=Introduction+to+Least-Squares+Approximation" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

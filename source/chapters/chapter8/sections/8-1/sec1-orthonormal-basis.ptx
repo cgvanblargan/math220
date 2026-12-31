@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-orthonormal-basis">
+  <title>Orthonormal Basis</title>
+
+  <p>
+    This is a special type of basis, and it saves you a lot of work! We review what a basis is first, and then we see what happens when the basis is also an orthonormal set.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-orthonormal-basis">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="s7elpvO9TbU" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    Let's review! A <term>basis</term> <m>\{\vec{v}_1, \ldots, \vec{v}_p\}</m> for a subspace <m>W</m> in <m>\R^n</m> satisfies two properties:
+  </p>
+
+  <p>
+    <ol><li><p>The span of the vectors is <m>W</m>.</p></li><li><p>The vectors are linearly independent.</p></li></ol>
+  </p>
+
+  <p>
+    Since there are <m>p</m> vectors in the basis, <m>W</m> is a <m>p</m>-dimensional space living in <m>\R^n</m>. There's another way to look at it, too. If you take any <m>\vec{w}</m> in <m>W</m>, it can be written <em>uniquely</em> as a linear combination of the basis vectors:
+    <me>\vec{w} = a_1\vec{v}_1 + \cdots + a_p\vec{v}_p</me>
+    We talked about this in <xref ref="subsec-what-basis-means" text="title"/>.
+  </p>
+
+  <definition xml:id="def-orthonormal-basis">
+    <title>Orthogonal and Orthonormal Bases</title>
+    <statement><p>
+        <ul><li><p>An <term>orthogonal basis</term> for a subspace <m>H</m> is a basis for <m>H</m> that is also an orthogonal set.</p></li><li><p>An <term>orthonormal basis</term> for a subspace <m>H</m> is a basis for <m>H</m> that is also an orthonormal set.</p></li></ul>
+      </p></statement>
+  </definition>
+
+  <fact xml:id="fact-orthogonal-independent">
+    <title>Orthogonal Sets are Linearly Independent</title>
+    <statement><p>
+        If a set is orthogonal, then it is automatically linearly independent (as long as none of the vectors is <m>\vec{0}</m>). So an orthogonal or orthonormal set of nonzero vectors is always a basis for the subspace that it spans.
+      </p></statement>
+  </fact>
+
+  <example xml:id="ex-orthonormal-bases">
+    <title>Two Examples of Orthonormal Bases</title>
+    <introduction>
+      <p>
+        Explain why each set is an orthonormal basis.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\{\vec{e}_1, \ldots, \vec{e}_n\}</m> for <m>\R^n</m></p></statement>
+      <solution><p>We already know that the standard basis vectors form a basis for <m>\R^n</m>. They all have length <m>1</m>, and they are all perpendicular to each other. So this is an orthonormal basis!</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} -0.6 \\ 0.8 \end{bmatrix}, \begin{bmatrix} 0.8 \\ 0.6 \end{bmatrix} \right\}</m> for <m>\R^2</m></p></statement>
+      <solution><p>
+          We showed in <xref ref="subsec-orthogonality" text="title"/> that this is an orthonormal set. So we get for free that the vectors are linearly independent. There are two of them, so they span a two-dimensional space, which is all of <m>\R^2</m>.
+        </p>
+        <image source="orthonormal-basis-r2" width="50%">
+      <shortdescription>The vectors (0.8, 0.6) and (-0.6, 0.8) both have length 1, and they make a right angle.</shortdescription>
+    </image></solution>
+    </task>
+  </example>
+
+  <p>
+    So why is an orthonormal basis so nice? It gives us a super quick way to find the weights in a linear combination!
+  </p>
+
+  <theorem xml:id="thm-orthonormal-weights">
+    <title>Weights with an Orthonormal Basis</title>
+    <statement><p>
+        Suppose <m>\{\vec{v}_1, \ldots, \vec{v}_p\}</m> is an <alert>orthonormal</alert> basis for a subspace <m>W</m>, and <m>\vec{w}</m> is in <m>W</m>. If <m>\vec{w} = a_1\vec{v}_1 + \cdots + a_p\vec{v}_p</m>, then
+        <me>a_i = \vec{w} \cdot \vec{v}_i.</me>
+      </p></statement>
+  </theorem>
+
+  <p>
+    Here's the intuition. The dot product <m>\vec{w} \cdot \vec{v}_i</m> measures how much of <m>\vec{w}</m> lies in the <m>\vec{v}_i</m> direction. So that's exactly the weight that we should give to <m>\vec{v}_i</m>!
+  </p>
+
+  <p>
+    When we had a basis that wasn't orthonormal, we had to turn this into an augmented matrix and solve it. That can be a lot of work! Now we just take some dot products.
+  </p>
+
+  <example xml:id="ex-why-orthonormal-weights">
+    <title>Why Does This Work?</title>
+    <statement>
+      <p>
+        Write <m>\vec{w} = a_1\vec{v}_1 + \cdots + a_p\vec{v}_p</m>. What happens when you dot both sides with <m>\vec{v}_i</m>?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        Distribute the dot product over the sum:
+        <me>\begin{aligned} \vec{w} \cdot \vec{v}_i = \; \amp a_1(\vec{v}_1 \cdot \vec{v}_i) + \cdots \\ \amp + a_i(\vec{v}_i \cdot \vec{v}_i) + \cdots \\ \amp + a_p(\vec{v}_p \cdot \vec{v}_i) \end{aligned}</me>
+        The vectors are orthogonal, so <m>\vec{v}_1 \cdot \vec{v}_i = 0</m>, and the same thing happens for every other term where the vectors are different. And <m>\vec{v}_i \cdot \vec{v}_i = 1</m>, because they're unit vectors. So all of the terms disappear except for one, and we're left with <m>\vec{w} \cdot \vec{v}_i = a_i</m>!
+      </p>
+    </solution>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-orthonormal-basis">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>An orthonormal basis is a basis where the vectors are all perpendicular to each other and all have length <m>1</m>.</p></li>
+        <li><p>Orthogonal sets of nonzero vectors are automatically linearly independent.</p></li>
+        <li><p>With an orthonormal basis, the weight on <m>\vec{v}_i</m> is just <m>\vec{w} \cdot \vec{v}_i</m>. No augmented matrix needed!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-orthonormal-basis" iframe="question-form.html?page=Orthonormal+Basis" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

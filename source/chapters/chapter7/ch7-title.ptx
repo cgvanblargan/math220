@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<chapter xml:id="ch-eigenvalues" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Eigenvalues and Orthogonality</title>
+
+  <introduction>
+    <p>
+      This chapter has two big ideas. First, we look at eigenvectors, which are the special vectors that a matrix only stretches or shrinks. Then we use the dot product to talk about length, distance, and right angles. We'll keep building on both of these for the rest of the course!
+    </p>
+    <p>
+      If you want to see what eigenvectors look like, 3Blue1Brown has a great video on <url href="https://www.youtube.com/watch?v=PFDu9oVAE-g" visual="youtube.com/watch?v=PFDu9oVAE-g">eigenvectors and eigenvalues</url>. It's optional, but it's really worth watching!
+    </p>
+  </introduction>
+
+  <xi:include href="./sections/sec-7-1.ptx" />
+  <xi:include href="./sections/sec-7-2.ptx" />
+</chapter>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-orthogonal-matrices">
+  <title>Orthogonal Matrices</title>
+
+  <p>
+    What happens if the columns of a square matrix form an orthonormal set? It makes finding the inverse super easy!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-orthogonal-matrices">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="rUKPcqEGkAg" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    At the start of the video, I mention the QR factorization. We won't cover that in this course!
+  </p>
+
+  <example xml:id="ex-qtq">
+    <title>What Happens When You Multiply?</title>
+    <statement>
+      <p>
+        Suppose the columns <m>\vec{q}_1, \vec{q}_2, \ldots, \vec{q}_n</m> of a matrix <m>Q</m> form an orthonormal set. What is <m>Q^TQ</m>?
+      </p>
+    </statement>
+    <solution>
+      <p>
+        The columns of <m>Q</m> become the rows of <m>Q^T</m>. So when we multiply, each entry is one of these vectors dotted with another one:
+        <me>Q^TQ = \begin{bmatrix} \vec{q}_1 \cdot \vec{q}_1 \amp \vec{q}_1 \cdot \vec{q}_2 \amp \cdots \\ \vec{q}_2 \cdot \vec{q}_1 \amp \vec{q}_2 \cdot \vec{q}_2 \amp \cdots \\ \vdots \amp \vdots \amp \ddots \end{bmatrix}</me>
+        When the two vectors are different, we get <m>0</m>, because they're orthogonal. Along the diagonal, we get <m>\vec{q}_i \cdot \vec{q}_i = 1</m>, because they're unit vectors. So we have <m>1</m>'s along the diagonal and <m>0</m>'s everywhere else. That's the identity matrix! So <m>Q^TQ = I_n</m>.
+      </p>
+    </solution>
+  </example>
+
+  <definition xml:id="def-orthogonal-matrix">
+    <title>Orthogonal Matrix</title>
+    <statement><p>
+        A <em>square</em> matrix <m>Q</m> is called an <term>orthogonal matrix</term> if its columns form an ortho<em>normal</em> set. This is equivalent to
+        <me>Q^T = Q^{-1}.</me>
+        That is, <m>QQ^T = Q^TQ = I_n</m>.
+      </p></statement>
+  </definition>
+
+  <p>
+    Be careful, because the language is a little bit confusing! An <em>orthogonal</em> matrix has <em>orthonormal</em> columns. It feels like we should call it an orthonormal matrix, but we don't.
+  </p>
+
+  <example xml:id="ex-rotation-orthogonal">
+    <title>Rotation Matrices</title>
+    <introduction>
+      <p>
+        Let <m>Q = \begin{bmatrix} \cos\theta \amp -\sin\theta \\ \sin\theta \amp \cos\theta \end{bmatrix}</m>. This is the matrix that rotates vectors counterclockwise by <m>\theta</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Show that <m>Q</m> is an orthogonal matrix.</p></statement>
+      <solution><p>
+          The columns are orthogonal:
+          <me>\cos\theta(-\sin\theta) + \sin\theta\cos\theta = 0</me>
+          And both columns have length <m>1</m>, because <m>\cos^2\theta + \sin^2\theta = 1</m>. So <m>Q</m> is an orthogonal matrix.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>What does <m>Q^T</m> do to vectors? Does this make sense?</p></statement>
+      <solution><p>
+          We can rewrite <m>Q^T</m> using <m>\cos(-\theta) = \cos\theta</m> and <m>\sin(-\theta) = -\sin\theta</m>:
+          <me>\begin{aligned} Q^T \amp = \begin{bmatrix} \cos\theta \amp \sin\theta \\ -\sin\theta \amp \cos\theta \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} \cos(-\theta) \amp -\sin(-\theta) \\ \sin(-\theta) \amp \cos(-\theta) \end{bmatrix} \end{aligned}</me>
+          This rotates vectors <em>clockwise</em> by <m>\theta</m>, so it's the inverse of <m>Q</m>. But we already knew that, because <m>Q</m> is an orthogonal matrix!
+        </p></solution>
+    </task>
+  </example>
+
+  <example xml:id="ex-reflection-orthogonal">
+    <title>Reflection Matrices</title>
+    <introduction>
+      <p>
+        Let <m>Q = \begin{bmatrix} 0 \amp -1 \\ -1 \amp 0 \end{bmatrix}</m>. This reflects vectors over the line <m>y = -x</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Is <m>Q</m> an orthogonal matrix?</p></statement>
+      <solution><p>Yes! Both columns clearly have length <m>1</m>, and their dot product is <m>0</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>What do you notice about <m>Q^T</m>?</p></statement>
+      <solution><p>It's the same as <m>Q</m>! We know that <m>Q^T = Q^{-1}</m>, so <m>Q</m> is its own inverse. This makes sense, because if you reflect a vector and then reflect it again, you get back to where you started. Most orthogonal matrices don't do this, but reflections do.</p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-orthogonal-matrices">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>An orthogonal matrix is a square matrix whose columns are an ortho<em>normal</em> set.</p></li>
+        <li><p>If <m>Q</m> is an orthogonal matrix, then <m>Q^{-1} = Q^T</m>. You can find the inverse just by taking the transpose!</p></li>
+        <li><p>Rotation and reflection matrices are orthogonal matrices.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-orthogonal-matrices" iframe="question-form.html?page=Orthogonal+Matrices" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

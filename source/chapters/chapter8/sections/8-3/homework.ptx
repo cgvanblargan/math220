@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="homework-8-3">
+  <title>Homework</title>
+  <introduction>
+    <p>
+      These problems are <alert>to be handed in</alert>. Be sure to show all your work, including each step of elimination, and clearly indicate your final answer. Only use
+      a calculator or computer algebra system on problems marked with [C].
+    </p>
+    <p>
+      Final answers are in the back of the book, in <xref ref="homework-answers" text="title"/>, so you can check your work.
+    </p>
+  </introduction>
+
+  <exercise xml:id="hw-8-3-hundred">
+    <title>A Really Big Power</title>
+    <introduction>
+      <p>
+        Let <m>A = \begin{bmatrix} -3 \amp 12 \\ -2 \amp 7 \end{bmatrix}</m>, <m>\vec{v}_1 = \begin{bmatrix} 3 \\ 1 \end{bmatrix}</m>, <m>\vec{v}_2 = \begin{bmatrix} 2 \\ 1 \end{bmatrix}</m>, and <m>T(\vec{x}) = A\vec{x}</m>. Given that <m>\vec{v}_1</m> and <m>\vec{v}_2</m> are eigenvectors of <m>A</m>, answer the following.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find the corresponding eigenvalues to <m>\vec{v}_1</m> and <m>\vec{v}_2</m>.</p></statement>
+      <answer><p><m>\lambda_1 = 1</m> and <m>\lambda_2 = 3</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Write <m>\begin{bmatrix} 1 \\ 1 \end{bmatrix}</m> as a linear combination of <m>\vec{v}_1</m> and <m>\vec{v}_2</m>.</p></statement>
+      <answer><p><m>\begin{bmatrix} 1 \\ 1 \end{bmatrix} = -\vec{v}_1 + 2\vec{v}_2</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Use the first two parts to quickly find <m>T^{(100)}\left(\begin{bmatrix} 1 \\ 1 \end{bmatrix}\right) = A^{100}\begin{bmatrix} 1 \\ 1 \end{bmatrix}</m>. (You will have expressions like <m>3^{100}</m> in your answer.)</p></statement>
+      <answer><p><m>-\begin{bmatrix} 3 \\ 1 \end{bmatrix} + 2 \cdot 3^{100}\begin{bmatrix} 2 \\ 1 \end{bmatrix}</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-8-3-difference">
+    <title>A Sequence of Vectors</title>
+    <introduction>
+      <p>
+        Suppose <m>\vec{u}</m> and <m>\vec{v}</m> are eigenvectors of a matrix <m>A</m>. The eigenvalue for <m>\vec{u}</m> is <m>3</m>, and the eigenvalue for <m>\vec{v}</m> is <m>-2</m>. Let <m>\vec{x}_0 = 4\vec{u} + 5\vec{v}</m> and <m>\vec{x}_n = A^n\vec{x}_0</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find a formula for <m>\vec{x}_n</m> in terms of <m>\vec{u}</m>, <m>\vec{v}</m>, and <m>n</m>.</p></statement>
+      <answer><p><m>\vec{x}_n = 4 \cdot 3^n\vec{u} + 5(-2)^n\vec{v}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Multiply your formula by <m>A</m> to show that <m>A\vec{x}_n = \vec{x}_{n+1}</m>.</p></statement>
+      <answer><p><m>A\vec{x}_n = 4 \cdot 3^n(3\vec{u}) + 5(-2)^n(-2\vec{v}) = 4 \cdot 3^{n+1}\vec{u} + 5(-2)^{n+1}\vec{v}</m></p></answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="hw-8-3-fibonacci">
+    <title>A Formula for the Fibonacci Numbers</title>
+    <introduction>
+      <p>
+        Consider <m>A = \begin{bmatrix} 1 \amp 1 \\ 1 \amp 0 \end{bmatrix}</m>. This is the Fibonacci matrix from <xref ref="hw-3-fibonacci" text="title"/>, in the homework for <xref ref="sec-3-1" text="title"/>. You may want to take a moment to review that question before moving on! We saw that if the initial vector is <m>\vec{x}_0 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}</m>, then
+        <me>\vec{x}_n = A^n\vec{x}_0 = \begin{bmatrix} F_{n+1} \\ F_n \end{bmatrix}</me>
+        where <m>F_n</m> is the <m>n</m>th Fibonacci number.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Compute the characteristic polynomial of <m>A</m>, and then use the quadratic formula to determine the eigenvalues. If you do this correctly, you should find <m>\lambda_1 = \frac{1 + \sqrt{5}}{2}</m> and <m>\lambda_2 = \frac{1 - \sqrt{5}}{2}</m>. Notice that <m>\lambda_1</m> is the golden ratio!</p></statement>
+      <answer><p>The characteristic polynomial is <m>\lambda^2 - \lambda - 1</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>Two specific eigenvectors corresponding to <m>\lambda_1</m> and <m>\lambda_2</m> are <m>\vec{v}_1 = \begin{bmatrix} \frac{1 + \sqrt{5}}{2} \\ 1 \end{bmatrix}</m> and <m>\vec{v}_2 = \begin{bmatrix} \frac{1 - \sqrt{5}}{2} \\ 1 \end{bmatrix}</m>. (You can find these by hand, so feel free to do it on your own for fun!) Write <m>\begin{bmatrix} 1 \\ 0 \end{bmatrix}</m> as a linear combination of <m>\vec{v}_1</m> and <m>\vec{v}_2</m>.</p></statement>
+      <answer><p><m>\begin{bmatrix} 1 \\ 0 \end{bmatrix} = \frac{1}{\sqrt{5}}\vec{v}_1 - \frac{1}{\sqrt{5}}\vec{v}_2</m></p></answer>
+    </task>
+    <task>
+      <statement><p>Use the results from above to find a formula for <m>\vec{x}_n = A^n\begin{bmatrix} 1 \\ 0 \end{bmatrix}</m>.</p></statement>
+      <answer><p><m>\vec{x}_n = \frac{1}{\sqrt{5}}\left(\frac{1 + \sqrt{5}}{2}\right)^n\vec{v}_1 - \frac{1}{\sqrt{5}}\left(\frac{1 - \sqrt{5}}{2}\right)^n\vec{v}_2</m></p></answer>
+    </task>
+    <conclusion>
+      <p>
+        There is nothing to answer here, we are just making an observation. Look at the second component of <m>\vec{x}_n</m>. We have derived a formula for the <m>n</m>th Fibonacci number!
+        <me>F_n = \frac{1}{\sqrt{5}}\left(\frac{1 + \sqrt{5}}{2}\right)^n - \frac{1}{\sqrt{5}}\left(\frac{1 - \sqrt{5}}{2}\right)^n</me>
+      </p>
+    </conclusion>
+  </exercise>
+
+  <exercise xml:id="hw-8-3-rabbits">
+    <title>Rabbits, Rabbits, Rabbits</title>
+    <introduction>
+      <p>
+        A population of rabbits is classified into two age groups: baby (or kit) and mature. Each year, <m>50\%</m> of mature rabbits survive, and <m>90\%</m> of baby rabbits survive and become mature rabbits. A mature rabbit produces <m>1.4</m> new baby rabbits (on average) per year, and baby rabbits do not reproduce.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Find a matrix that describes how the rabbit population changes from year to year.</p></statement>
+      <answer><p>With baby rabbits first and mature rabbits second: <m>\begin{bmatrix} 0 \amp 1.4 \\ 0.9 \amp 0.5 \end{bmatrix}</m></p></answer>
+    </task>
+    <task>
+      <statement><p>You may use a computer to find the eigenvalues. Find the dominant eigenvalue (the eigenvalue with the largest magnitude). By what factor does the population grow or decline each year?</p></statement>
+      <answer><p>The dominant eigenvalue is <m>1.4</m>. Long term, the population grows by a factor of <m>1.4</m> each year.</p></answer>
+    </task>
+    <task>
+      <statement><p>You may use a computer to find the eigenvectors. Find the long-term population distribution.</p></statement>
+      <answer><p>Half of the rabbits are baby rabbits, and half are mature rabbits.</p></answer>
+    </task>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-homework-8-3" iframe="question-form.html?set=Homework" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>

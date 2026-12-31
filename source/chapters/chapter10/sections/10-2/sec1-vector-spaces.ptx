@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-vector-spaces">
+  <title>Vector Spaces</title>
+
+  <p>
+    This topic is a bit more abstract, so it might seem a little bit weird at first! We've been working with vectors in <m>\R^n</m> this whole time. Now we see that other things can be vectors too.
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-vector-spaces">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="ruAGcahOv1Q" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    This is a great time to watch 3Blue1Brown's video on <url href="https://www.youtube.com/watch?v=TgKwz5Ikpc8" visual="youtube.com/watch?v=TgKwz5Ikpc8">abstract vector spaces</url>. It introduces vector spaces like we do here, but it gives a bit more context!
+  </p>
+
+  <definition xml:id="def-vector-space">
+    <title>Vector Space</title>
+    <statement><p>
+        A <term>vector space</term> is a nonempty set <m>V</m> of objects, called <em>vectors</em>, with two operations: we can <em>add</em> vectors together, and we can <em>multiply them by scalars</em>. They have to satisfy these ten axioms for all <m>\vec{u}</m>, <m>\vec{v}</m>, and <m>\vec{w}</m> in <m>V</m>, and all scalars <m>c</m> and <m>d</m>:
+        <ol><li><p>If <m>\vec{u}</m> and <m>\vec{v}</m> are in <m>V</m>, then <m>\vec{u} + \vec{v}</m> is also in <m>V</m>.</p></li><li><p><m>\vec{u} + \vec{v} = \vec{v} + \vec{u}</m> (commutative)</p></li><li><p><m>(\vec{u} + \vec{v}) + \vec{w} = \vec{u} + (\vec{v} + \vec{w})</m> (associative)</p></li><li><p>There is a zero vector <m>\vec{0}</m> in <m>V</m> such that <m>\vec{u} + \vec{0} = \vec{u}</m>.</p></li><li><p>For each <m>\vec{u}</m> in <m>V</m>, there is a vector <m>-\vec{u}</m> in <m>V</m> such that <m>\vec{u} + (-\vec{u}) = \vec{0}</m>.</p></li><li><p>If <m>\vec{u}</m> is in <m>V</m> and <m>c</m> is a scalar, then <m>c\vec{u}</m> is also in <m>V</m>.</p></li><li><p><m>c(\vec{u} + \vec{v}) = c\vec{u} + c\vec{v}</m> (distributive)</p></li><li><p><m>(c + d)\vec{u} = c\vec{u} + d\vec{u}</m> (distributive)</p></li><li><p><m>(cd)\vec{u} = c(d\vec{u})</m> (associative)</p></li><li><p><m>1\vec{u} = \vec{u}</m></p></li></ol>
+      </p></statement>
+  </definition>
+
+  <p>
+    That's a lot! We're not going to spend much time analyzing all of these. The goal is just to get some exposure to them. The main thing to notice is that <alert>we're using the word <q>vector</q> in a different way than before</alert>. Now a vector is just anything that lives in a vector space!
+  </p>
+
+  <p>
+    Let's connect this to something very familiar. For any <m>n \geq 1</m>, <m>\R^n</m> is a vector space! These are also called <em>Euclidean spaces</em>. The vectors are just our normal vectors.
+  </p>
+
+  <example xml:id="ex-rn-vector-space">
+    <title>Checking Some of the Axioms</title>
+    <introduction>
+      <p>
+        Verify axioms 1, 4, and 6 for <m>V = \R^n</m>. (All ten are true, but we'll just look at these three.)
+      </p>
+    </introduction>
+    <task>
+      <title>Axiom 1</title>
+      <statement><p>If <m>\vec{u}</m> and <m>\vec{v}</m> are in <m>\R^n</m>, is <m>\vec{u} + \vec{v}</m> also in <m>\R^n</m>?</p></statement>
+      <solution><p>
+          Take any two vectors, and add them:
+          <me>\vec{u} + \vec{v} = \begin{bmatrix} u_1 \\ \vdots \\ u_n \end{bmatrix} + \begin{bmatrix} v_1 \\ \vdots \\ v_n \end{bmatrix} = \begin{bmatrix} u_1 + v_1 \\ \vdots \\ u_n + v_n \end{bmatrix}</me>
+          This is a vector with <m>n</m> components, so it's also in <m>\R^n</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Axiom 4</title>
+      <statement><p>Is there a zero vector?</p></statement>
+      <solution><p>Yes, it's the vector with all zeros. When you add it to any <m>\vec{u}</m>, you get <m>\vec{u}</m> back.</p></solution>
+    </task>
+    <task>
+      <title>Axiom 6</title>
+      <statement><p>If <m>\vec{u}</m> is in <m>\R^n</m> and <m>c</m> is a scalar, is <m>c\vec{u}</m> also in <m>\R^n</m>?</p></statement>
+      <solution><p>
+          Multiply each component by <m>c</m>:
+          <me>c\vec{u} = c\begin{bmatrix} u_1 \\ \vdots \\ u_n \end{bmatrix} = \begin{bmatrix} cu_1 \\ \vdots \\ cu_n \end{bmatrix}</me>
+          This is also in <m>\R^n</m>.
+        </p></solution>
+    </task>
+  </example>
+
+  <p>
+    This probably seemed a little bit silly, because we already knew all of this! But these things become less obvious in other vector spaces, like the ones on the next page.
+  </p>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-vector-spaces">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p>A vector space is a set of <q>vectors</q> that you can add together and multiply by scalars, where the ten axioms are true.</p></li>
+        <li><p><m>\R^n</m> is a vector space.</p></li>
+        <li><p>A vector doesn't have to be a list of numbers. It's anything that lives in a vector space!</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-vector-spaces" iframe="question-form.html?page=Vector+Spaces" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

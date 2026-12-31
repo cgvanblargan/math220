@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-normal-equations">
+  <title>Normal Equations for Solving Least Squares</title>
+
+  <p>
+    We know what a least-squares solution is. Now we learn a really nice way to always find it!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-normal-equations">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="RTdVXoO_ASc" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    First, let's think about what's happening. For any <m>\vec{x}</m> in <m>\R^n</m>, the vector <m>A\vec{x}</m> is in the column space of <m>A</m>. So we need to find the point in <m>\operatorname{Col}(A)</m> that is closest to <m>\vec{b}</m>. We already know how to find the closest point in a subspace. We project!
+  </p>
+
+  <image source="least-squares-projection" width="62%">
+      <shortdescription>The column space of A is drawn as a plane. The vector b sticks out of the plane. Its projection onto the plane is A times x-hat, and the error e goes from the tip of the projection to the tip of b at a right angle.</shortdescription>
+    </image>
+
+  <p>
+    So <m>A\hat{x}</m> is the projection of <m>\vec{b}</m> onto <m>\operatorname{Col}(A)</m>. This makes the error <m>\|\vec{e}\|</m> as small as possible.
+  </p>
+
+  <theorem xml:id="thm-normal-equations">
+    <title>The Normal Equations</title>
+    <statement><p>
+        The least-squares solution <m>\hat{x}</m> of <m>A\vec{x} = \vec{b}</m> satisfies the equation
+        <me>A^TA\vec{x} = A^T\vec{b}.</me>
+        This system of equations is called the <term>normal equations</term> for <m>A\vec{x} = \vec{b}</m>.
+      </p></statement>
+  </theorem>
+
+  <p>
+    Look at how close this is to <m>A\vec{x} = \vec{b}</m>! You just put an <m>A^T</m> on the left of both sides. This should be kind of surprising. It seems kind of random, right? If you're curious, open up the next example to see where it comes from.
+  </p>
+
+  <example xml:id="ex-why-normal-equations">
+    <title>Where Do the Normal Equations Come From?</title>
+    <introduction>
+      <p>
+        Let <m>W = \operatorname{Col}(A)</m>. We know that <m>A\hat{x}</m> is the projection of <m>\vec{b}</m> onto <m>W</m>, so let's label it <m>\hat{b}</m>.
+      </p>
+    </introduction>
+    <task>
+      <title>Step 1</title>
+      <statement><p>Suppose <m>\vec{a}_j</m> is a column of <m>A</m>, and <m>\vec{e}</m> is the error. What is <m>\vec{a}_j \cdot \vec{e}</m>?</p></statement>
+      <solution><p>
+          The error is always orthogonal to the space we're projecting onto. And <m>\vec{a}_j</m> is a column of <m>A</m>, so it lives in the column space! That means <m>\vec{a}_j \cdot \vec{e} = 0</m>.
+        </p>
+        <p>
+          The orthogonal decomposition says that <m>\vec{b} = \hat{b} + \vec{e}</m>, so <m>\vec{e} = \vec{b} - \hat{b}</m>. Plug that in to get <m>\vec{a}_j \cdot (\vec{b} - \hat{b}) = 0</m>.
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 2</title>
+      <statement><p>This is true for every column of <m>A</m>. Write all of these equations as one matrix equation.</p></statement>
+      <solution><p>
+          Put the columns of <m>A</m> into the <em>rows</em> of a matrix. That's just <m>A^T</m>! Each component of <m>A^T(\vec{b} - \hat{b})</m> is a column of <m>A</m> dotted with <m>\vec{b} - \hat{b}</m>, and those are all <m>0</m>. So
+          <me>A^T(\vec{b} - \hat{b}) = \vec{0}.</me>
+        </p></solution>
+    </task>
+    <task>
+      <title>Step 3</title>
+      <statement><p>Remember that <m>\hat{b} = A\hat{x}</m>. Plug it in, and simplify.</p></statement>
+      <solution><p>
+          <me>\begin{aligned} A^T(\vec{b} - A\hat{x}) \amp = \vec{0} \\ A^T\vec{b} - A^TA\hat{x} \amp = \vec{0} \\ A^TA\hat{x} \amp = A^T\vec{b} \end{aligned}</me>
+          These are the normal equations!
+        </p></solution>
+    </task>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-normal-equations">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>A\hat{x}</m> is the projection of <m>\vec{b}</m> onto <m>\operatorname{Col}(A)</m>.</p></li>
+        <li><p>To find the least-squares solution, solve the normal equations <m>A^TA\vec{x} = A^T\vec{b}</m>.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-normal-equations" iframe="question-form.html?page=Normal+Equations+for+Solving+Least+Squares" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

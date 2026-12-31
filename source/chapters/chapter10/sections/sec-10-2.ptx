@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-10-2" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Vector Spaces and Subspaces</title>
+
+  <introduction>
+    <p>
+      We zoom out and look at the bigger picture. What makes something a vector, and what makes something a subspace?
+    </p>
+  </introduction>
+
+  <xi:include href="./10-2/sec1-vector-spaces.ptx"/>
+  <xi:include href="./10-2/sec2-examples.ptx"/>
+  <xi:include href="./10-2/sec3-subspace-definition.ptx"/>
+  <xi:include href="./10-2/sec4-subspace-examples.ptx"/>
+  <xi:include href="./10-2/sec5-subspaces-rn.ptx"/>
+  <xi:include href="./10-2/practice.ptx"/>
+  <xi:include href="./10-2/homework.ptx"/>
+</section>

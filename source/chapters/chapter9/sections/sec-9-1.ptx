@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-9-1" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Projecting onto a Subspace</title>
+
+  <introduction>
+    <p>
+      We learn how to project onto planes and other subspaces, and we use this to find the closest point and the distance.
+    </p>
+  </introduction>
+
+  <xi:include href="./9-1/sec1-projection.ptx"/>
+  <xi:include href="./9-1/sec2-decomposition.ptx"/>
+  <xi:include href="./9-1/practice.ptx"/>
+  <xi:include href="./9-1/homework.ptx"/>
+</section>

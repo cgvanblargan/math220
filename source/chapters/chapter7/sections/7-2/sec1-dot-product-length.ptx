@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<subsection xml:id="subsec-length">
+  <title>The Dot Product and Length of Vectors</title>
+
+  <p>
+    We've seen the dot product before. Now we use it to find the length of a vector!
+  </p>
+
+  <!-- VIDEO -->
+  <figure xml:id="video-subsec-length">
+    <caption>Watch this first. The notes from the video are typed up below.</caption>
+    <video youtube="qjRsp7NSA5Q" width="100%" preview="default"/>
+  </figure>
+
+  <!-- NOTES -->
+  <p>
+    <alert>Video correction:</alert> At 0:24, I say to multiply <m>\vec{v}</m> as a column by <m>\vec{w}^T</m> as a row. It should be the other way around: <m>\vec{v}^T\vec{w}</m>, a row times a column!
+  </p>
+
+  <definition xml:id="def-dot-product-again">
+    <title>The Dot Product</title>
+    <statement><p>
+        The <term>dot product</term> of <m>\vec{v} = (v_1, \ldots, v_n)</m> and <m>\vec{w} = (w_1, \ldots, w_n)</m> is
+        <me>\vec{v} \cdot \vec{w} = v_1w_1 + \cdots + v_nw_n.</me>
+        It's also called the <em>scalar product</em> or the <em>inner product</em>, but we'll usually just call it the dot product.
+      </p></statement>
+  </definition>
+
+  <p>
+    For example, <m>(1, -2, 4) \cdot (0, 3, 5) = 1 \cdot 0 + (-2) \cdot 3 + 4 \cdot 5 = 14</m>. The answer is a <em>scalar</em>, which is why it's sometimes called the scalar product.
+  </p>
+
+  <example xml:id="ex-dot-product-matrix">
+    <title>A Dot Product is Also a Matrix Product</title>
+    <statement>
+      <p>
+        If <m>\vec{v}</m> and <m>\vec{w}</m> are column vectors, then <m>\vec{v}^T\vec{w}</m> also gives you the dot product. Try it out with <m>\vec{v} = \begin{bmatrix} 1 \\ -2 \\ 4 \end{bmatrix}</m> and <m>\vec{w} = \begin{bmatrix} 0 \\ 3 \\ 5 \end{bmatrix}</m>! Then see what happens if you multiply in the other order, <m>\vec{v}\vec{w}^T</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        A row times a column gives us a single number:
+        <me>\begin{aligned} \vec{v}^T\vec{w} \amp = \begin{bmatrix} 1 \amp -2 \amp 4 \end{bmatrix}\begin{bmatrix} 0 \\ 3 \\ 5 \end{bmatrix} \\[6pt] \amp = 0 - 6 + 20 \\[6pt] \amp = 14 \end{aligned}</me>
+        But a column times a row gives us a whole <m>3 \times 3</m> matrix, which is not the dot product!
+        <me>\begin{aligned} \vec{v}\vec{w}^T \amp = \begin{bmatrix} 1 \\ -2 \\ 4 \end{bmatrix}\begin{bmatrix} 0 \amp 3 \amp 5 \end{bmatrix} \\[6pt] \amp = \begin{bmatrix} 0 \amp 3 \amp 5 \\ 0 \amp -6 \amp -10 \\ 0 \amp 12 \amp 20 \end{bmatrix} \end{aligned}</me>
+      </p>
+    </solution>
+  </example>
+
+  <definition xml:id="def-length">
+    <title>The Length of a Vector</title>
+    <statement><p>
+        The <term>length</term> (or <term>magnitude</term>) of a vector <m>\vec{v}</m> is
+        <me>\|\vec{v}\| = \sqrt{\vec{v} \cdot \vec{v}}.</me>
+        Another way to say this is <m>\|\vec{v}\|^2 = \vec{v} \cdot \vec{v}</m>.
+      </p></statement>
+  </definition>
+
+  <example xml:id="ex-why-length">
+    <title>Why is This the Length?</title>
+    <statement>
+      <p>
+        Draw <m>\vec{v} = (v_1, v_2)</m> in <m>\R^2</m>, and use the Pythagorean theorem.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        We can draw a right triangle with sides <m>v_1</m> and <m>v_2</m>. The length of <m>\vec{v}</m> is the length of the hypotenuse.
+      </p>
+      <image source="length-pythagorean" width="45%">
+      <shortdescription>A right triangle in the first quadrant. The horizontal side has length v1, the vertical side has length v2, and the hypotenuse is the vector v.</shortdescription>
+    </image>
+      <p>
+        By the Pythagorean theorem,
+        <me>\begin{aligned} \|\vec{v}\|^2 \amp = v_1^2 + v_2^2 \\[6pt] \amp = v_1v_1 + v_2v_2 \\[6pt] \amp = \vec{v} \cdot \vec{v}. \end{aligned}</me>
+        You can do a similar argument in <m>\R^3</m>. So we generalize this to <m>\R^n</m>, and just say that this is what length <em>means</em> in higher dimensions!
+      </p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-length">
+    <title>Finding a Length</title>
+    <statement>
+      <p>
+        Find the length of <m>\vec{v} = (1, 2, 3)</m>.
+      </p>
+    </statement>
+    <solution>
+      <p><me>\begin{aligned} \|\vec{v}\|^2 \amp = \vec{v} \cdot \vec{v} \\[6pt] \amp = 1 \cdot 1 + 2 \cdot 2 + 3 \cdot 3 \\[6pt] \amp = 14 \end{aligned}</me>So <m>\|\vec{v}\| = \sqrt{14}</m>.</p>
+    </solution>
+  </example>
+
+  <fact xml:id="fact-scaled-length">
+    <title>Scaled Length</title>
+    <statement><p>
+        If <m>k</m> is a scalar, then <m>\|k\vec{v}\| = |k| \, \|\vec{v}\|</m>.
+      </p></statement>
+  </fact>
+
+  <image source="length-scaled" width="55%">
+      <shortdescription>The vector v, the vector 2v, which is twice as long in the same direction, and the vector -2v, which is twice as long in the opposite direction.</shortdescription>
+    </image>
+
+  <p>
+    Why did we bother putting absolute values around <m>k</m>? Because <m>k</m> could be negative, but length is never negative! The vector <m>2\vec{v}</m> is twice as long as <m>\vec{v}</m>, and so is <m>-2\vec{v}</m>. So <m>\|-2\vec{v}\| = 2\|\vec{v}\| = |-2| \, \|\vec{v}\|</m>.
+  </p>
+
+  <example xml:id="ex-why-scaled-length">
+    <title>Show That It's True</title>
+    <statement>
+      <p>
+        This seems true from the picture, but it's a really good exercise to show it on your own! Use the definition of length.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <me>\begin{aligned} \|k\vec{v}\|^2 \amp = (k\vec{v}) \cdot (k\vec{v}) \\ \amp = k^2(\vec{v} \cdot \vec{v}) \\ \amp = k^2\|\vec{v}\|^2 \end{aligned}</me>
+        Take the square root of both sides. Since <m>\sqrt{k^2} = |k|</m>, we get <m>\|k\vec{v}\| = |k| \, \|\vec{v}\|</m>.
+      </p>
+    </solution>
+  </example>
+
+  <example xml:id="ex-scaled-length">
+    <title>Using Scaled Length</title>
+    <statement>
+      <p>
+        Suppose <m>\vec{v} = (-3, 1, 4)</m>. Find <m>\|\vec{v}\|</m> and <m>\|-5\vec{v}\|</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <me>\begin{aligned} \|\vec{v}\| \amp = \sqrt{(-3)^2 + 1^2 + 4^2} \\[6pt] \amp = \sqrt{26} \end{aligned}</me>
+        Now we can use the property: <m>\|-5\vec{v}\| = 5\|\vec{v}\| = 5\sqrt{26}</m>. You could also do this from scratch. You would find the length of <m>-5\vec{v} = (15, -5, -20)</m>, and you would get the same answer!
+      </p>
+    </solution>
+  </example>
+
+  <!-- SUMMARY -->
+  <assemblage xml:id="summary-subsec-length">
+    <title>Summary of Main Ideas</title>
+    <p>
+      <ul>
+        <li><p><m>\|\vec{v}\| = \sqrt{\vec{v} \cdot \vec{v}}</m> and <m>\|\vec{v}\|^2 = \vec{v} \cdot \vec{v}</m></p></li>
+        <li><p><m>\|k\vec{v}\| = |k| \, \|\vec{v}\|</m></p></li>
+        <li><p>The dot product is a scalar, and length is never negative.</p></li>
+      </ul>
+    </p>
+  </assemblage>
+
+  <!-- QUESTION FORM -->
+  <interactive xml:id="question-form-subsec-length" iframe="question-form.html?page=The+Dot+Product+and+Length+of+Vectors" width="100%" aspect="1:1">
+    <shortdescription>Form to ask a question about this page</shortdescription>
+  </interactive>
+</subsection>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-7-1">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-7-1-check">
+    <title>Is It an Eigenvector?</title>
+    <introduction>
+      <p>
+        For each one, decide if the vector is an eigenvector. If it is, state the eigenvalue.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Is <m>\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}</m> an eigenvector of <m>\begin{bmatrix} 2 \amp 6 \amp 7 \\ 3 \amp 2 \amp 7 \\ 5 \amp 6 \amp 4 \end{bmatrix}</m>?</p></statement>
+      <solution><p>
+          <me>\begin{bmatrix} 2 \amp 6 \amp 7 \\ 3 \amp 2 \amp 7 \\ 5 \amp 6 \amp 4 \end{bmatrix}\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 9 \\ 10 \\ 9 \end{bmatrix}</me>
+          Is this a multiple of <m>\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}</m>? Look at the middle component. There's nothing you can multiply <m>0</m> by to get <m>10</m>! So it is <alert>not</alert> an eigenvector.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Suppose <m>A\begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix} = \begin{bmatrix} -3 \\ -6 \\ 3 \end{bmatrix}</m>. Is <m>\begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}</m> an eigenvector of <m>A</m>?</p></statement>
+      <solution><p>Yes! <m>\begin{bmatrix} -3 \\ -6 \\ 3 \end{bmatrix} = -3\begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}</m>, so it is an eigenvector with <m>\lambda = -3</m>.</p></solution>
+    </task>
+    <task>
+      <statement><p>Suppose <m>B\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}</m>. Is <m>\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}</m> an eigenvector of <m>B</m>?</p></statement>
+      <solution><p>No. We would have to multiply the first component by <m>1</m> and the second component by <m>\frac{1}{2}</m>. That's not the same scalar!</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-7-1-zero">
+    <title>Which One is True?</title>
+    <introduction>
+      <p>
+        One of these is true, and one is false. Explain why!
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>0</m> can be an eigenvalue.</p></statement>
+      <solution><p><alert>True.</alert> It means that <m>A\vec{v} = 0\vec{v} = \vec{0}</m> for some nonzero vector <m>\vec{v}</m>. So there is a nonzero vector in the null space, which happens exactly when <m>A</m> is singular.</p></solution>
+    </task>
+    <task>
+      <statement><p><m>\vec{0}</m> can be an eigenvector.</p></statement>
+      <solution><p><alert>False.</alert> We don't allow it, by definition. If we did, then the eigenvalue could be anything! For example, <m>A\vec{0} = \vec{0} = -11 \cdot \vec{0} = 5 \cdot \vec{0}</m>.</p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-7-1-eigenvalues">
+    <title>Finding Eigenvalues</title>
+    <introduction>
+      <p>
+        Find the eigenvalues of each matrix and their multiplicities.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\begin{bmatrix} 5 \amp -1 \amp -3 \\ 0 \amp 5 \amp -4 \\ 0 \amp 0 \amp 0 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          The matrix is in echelon form, so the determinant is the product of the diagonal entries:
+          <me>\begin{aligned} \amp \begin{vmatrix} 5-\lambda \amp -1 \amp -3 \\ 0 \amp 5-\lambda \amp -4 \\ 0 \amp 0 \amp -\lambda \end{vmatrix} \\[6pt] \amp = (5 - \lambda)(5 - \lambda)(-\lambda) \end{aligned}</me>
+          So <m>\lambda = 5</m> has multiplicity <m>2</m>, and <m>\lambda = 0</m> has multiplicity <m>1</m>.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>\begin{bmatrix} 4 \amp 1 \\ 2 \amp 3 \end{bmatrix}</m></p></statement>
+      <solution><p>
+          <me>\begin{aligned} \begin{vmatrix} 4-\lambda \amp 1 \\ 2 \amp 3-\lambda \end{vmatrix} \amp = (4 - \lambda)(3 - \lambda) - 2 \\ \amp = \lambda^2 - 7\lambda + 10 \\ \amp = (\lambda - 5)(\lambda - 2) \end{aligned}</me>
+          The eigenvalues are <m>\lambda = 5</m> and <m>\lambda = 2</m>. Each one has multiplicity <m>1</m>.
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-7-1-eigenvector">
+    <title>Finding an Eigenvector</title>
+    <introduction>
+      <p>
+        Find one specific eigenvector for the matrix <m>\begin{bmatrix} 3 \amp 0 \\ 0 \amp 2 \end{bmatrix}</m> corresponding to <m>\lambda = 3</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Set up the augmented matrix. What are the solutions?</p></statement>
+      <solution><p>
+          Subtract <m>3</m> along the diagonal:
+          <me>\left[\begin{array}{rr|r} 0 \amp 0 \amp 0 \\ 0 \amp -1 \amp 0 \end{array}\right]</me>
+          The first column has no pivot, so <m>v_1</m> is free. The second row says that <m>-v_2 = 0</m>, so <m>v_2 = 0</m>. The solutions are
+          <me>\vec{v} = \begin{bmatrix} v_1 \\ 0 \end{bmatrix} = v_1\begin{bmatrix} 1 \\ 0 \end{bmatrix}.</me>
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Pick one!</p></statement>
+      <solution><p>You can choose any <em>nonzero</em> multiple of <m>\begin{bmatrix} 1 \\ 0 \end{bmatrix}</m>. So <m>\begin{bmatrix} 1 \\ 0 \end{bmatrix}</m>, <m>\begin{bmatrix} -3 \\ 0 \end{bmatrix}</m>, and <m>\begin{bmatrix} 100 \\ 0 \end{bmatrix}</m> are all correct answers!</p></solution>
+    </task>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-practice-7-1" iframe="question-form.html?set=Practice+Problems" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>

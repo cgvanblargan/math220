@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-10-2">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-10-2-p1">
+    <title>Polynomials with Degree at Most 1</title>
+    <introduction>
+      <p>
+        Let <m>H</m> be the set of all polynomials with degree at most <m>1</m>, which is <m>\left\{ a_0 + a_1x \; \middle| \; a_0, a_1 \text{ are in } \R \right\}</m>. Determine if <m>H</m> is a subspace of <m>P_2</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Is the zero vector in <m>H</m>?</p></statement>
+      <solution><p>Yes. If <m>a_0 = 0</m> and <m>a_1 = 0</m>, we get <m>0 + 0x = 0</m>, which is the zero vector.</p></solution>
+    </task>
+    <task>
+      <statement><p>Is <m>H</m> closed under vector addition?</p></statement>
+      <solution><p>
+          <me>\begin{aligned} \amp (a_0 + a_1x) + (b_0 + b_1x) \\ \amp = (a_0 + b_0) + (a_1 + b_1)x \end{aligned}</me>
+          This still has degree at most <m>1</m>, so it's in <m>H</m>. Yes!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Is <m>H</m> closed under scalar multiplication?</p></statement>
+      <solution><p>
+          <me>c(a_0 + a_1x) = ca_0 + (ca_1)x</me>
+          This is also in <m>H</m>. So <alert>yes</alert>, <m>H</m> is a subspace of <m>P_2</m>.
+        </p></solution>
+    </task>
+  </exercise>
+
+  <exercise xml:id="prac-10-2-invertible">
+    <title>Invertible Matrices</title>
+    <statement>
+      <p>
+        Let <m>H</m> be the set of all <m>2 \times 2</m> matrices that are invertible. Determine if <m>H</m> is a subspace of <m>M_{2 \times 2}</m>.
+      </p>
+    </statement>
+    <solution>
+      <p>Check the zero vector first! Here, <m>\vec{0} = \begin{bmatrix} 0 \amp 0 \\ 0 \amp 0 \end{bmatrix}</m>, which is not invertible. So the zero vector is not in <m>H</m>, and <m>H</m> is <alert>not a subspace</alert>.</p>
+    </solution>
+  </exercise>
+
+  <exercise xml:id="prac-10-2-plane">
+    <title>Subspaces of the Plane</title>
+    <introduction>
+      <p>
+        Determine if each set is a subspace of <m>\R^2</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} b \\ 2b \end{bmatrix} + \begin{bmatrix} a \\ a \end{bmatrix} \; \middle| \; a, b \text{ are in } \R \right\}</m></p></statement>
+      <solution><p>
+          Factor out the <m>b</m> and the <m>a</m>. Every vector in this set looks like
+          <me>b\begin{bmatrix} 1 \\ 2 \end{bmatrix} + a\begin{bmatrix} 1 \\ 1 \end{bmatrix}.</me>
+          So the set is <m>\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \begin{bmatrix} 1 \\ 1 \end{bmatrix} \right\}</m>. Every span is a subspace, so <alert>yes</alert>!
+        </p></solution>
+    </task>
+    <task>
+      <statement><p><m>\left\{ \begin{bmatrix} 1 \\ 0 \end{bmatrix} + \begin{bmatrix} b \\ 2b \end{bmatrix} \; \middle| \; b \text{ is in } \R \right\}</m></p></statement>
+      <solution><p>
+          Every vector in this set looks like <m>\begin{bmatrix} 1 \\ 0 \end{bmatrix} + b\begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>. This is a line in the direction of <m>\begin{bmatrix} 1 \\ 2 \end{bmatrix}</m>, but it's shifted over so that it goes through <m>(1, 0)</m>. It does not go through the origin, so it doesn't contain the zero vector. It is <alert>not a subspace</alert>.
+        </p></solution>
+    </task>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-practice-10-2" iframe="question-form.html?set=Practice+Problems" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>

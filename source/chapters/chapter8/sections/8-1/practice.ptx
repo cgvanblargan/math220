@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<exercises xml:id="practice-8-1">
+  <title>Practice Problems</title>
+  <introduction>
+    <p>
+      These problems are for practice and are <alert>not handed in</alert>. Try each one on your own first, and then open the solution to check your work!
+    </p>
+  </introduction>
+
+  <exercise xml:id="prac-8-1-weights">
+    <title>Finding the Weights</title>
+    <introduction>
+      <p>
+        Suppose <m>\vec{v}_1 = \begin{bmatrix} \frac{3}{5} \\[2pt] \frac{4}{5} \end{bmatrix}</m> and <m>\vec{v}_2 = \begin{bmatrix} -\frac{4}{5} \\[2pt] \frac{3}{5} \end{bmatrix}</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement><p>Justify why <m>\{\vec{v}_1, \vec{v}_2\}</m> is an orthonormal basis for <m>\R^2</m>.</p></statement>
+      <solution><p>
+          First, show that it's an orthonormal set. The vectors are orthogonal, because <m>\vec{v}_1 \cdot \vec{v}_2 = -\frac{12}{25} + \frac{12}{25} = 0</m>. They both have length <m>1</m>, because <m>\frac{9}{25} + \frac{16}{25} = 1</m> for each one.
+        </p>
+        <p>
+          Next, explain why it's a basis for <m>\R^2</m>. An orthonormal set is automatically linearly independent. Two linearly independent vectors in <m>\R^2</m> span all of <m>\R^2</m>, so it's a basis.
+        </p></solution>
+    </task>
+    <task>
+      <statement><p>Write <m>\vec{w} = \begin{bmatrix} 5 \\ 10 \end{bmatrix}</m> as a linear combination of <m>\vec{v}_1</m> and <m>\vec{v}_2</m> using dot products.</p></statement>
+      <solution><p>
+          The weights are
+          <me>a_1 = \vec{w} \cdot \vec{v}_1 = 5 \cdot \frac{3}{5} + 10 \cdot \frac{4}{5} = 11</me>
+          <me>\begin{aligned} a_2 \amp = \vec{w} \cdot \vec{v}_2 \\[6pt] \amp = 5\left(-\frac{4}{5}\right) + 10 \cdot \frac{3}{5} \\[6pt] \amp = 2 \end{aligned}</me>
+          So <m>\vec{w} = 11\vec{v}_1 + 2\vec{v}_2</m>. No augmented matrix needed!
+        </p></solution>
+    </task>
+  </exercise>
+
+  <!-- QUESTION FORM -->
+  <conclusion>
+    <interactive xml:id="question-form-practice-8-1" iframe="question-form.html?set=Practice+Problems" width="100%" aspect="1:1">
+      <shortdescription>Form to ask a question about these problems</shortdescription>
+    </interactive>
+  </conclusion>
+</exercises>
