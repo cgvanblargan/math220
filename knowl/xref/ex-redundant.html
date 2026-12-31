@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.3.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding a Redundant Vector.</span>
+</h2>
+<div class="introduction">
+<div class="para">Describe <span class="process-math">\(\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ 2 \\ 1 \end{bmatrix} \right\}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-redundant-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like"><h3 class="heading"><span class="title">Step 1: Look at the first two vectors.</span></h3>
+<div class="para">What is the span of just the first two vectors?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-redundant-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para">The first two vectors don’t lie on the same line, because they are not scalar multiples of each other. So their span is a plane in <span class="process-math">\(\R^3\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-redundant-3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 2.3.3.a.1"><a tabindex="-1" href="#ex-redundant-3-3" title="Copy heading and permalink for Solution 2.3.3.a.1" aria-label="Copy heading and permalink for Solution 2.3.3.a.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.3.3.a: Step 1: Look at the first two vectors"><a tabindex="-1" href="#ex-redundant-3" title="Copy heading and permalink for Task 2.3.3.a: Step 1: Look at the first two vectors" aria-label="Copy heading and permalink for Task 2.3.3.a: Step 1: Look at the first two vectors">🔗</a></div>
+</article>
+<article class="task exercise-like"><h3 class="heading"><span class="title">Step 2: Check if the third vector adds anything.</span></h3>
+<div class="para">Can you write the third vector as a linear combination of the first two?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-redundant-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">We could solve the vector equation, but we can just eyeball this one:</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\begin{bmatrix} 4 \\ 2 \\ 1 \end{bmatrix} = 2\begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} + 1\begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">So the third vector is already in the span of the first two. It is redundant! Therefore</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix}, \begin{bmatrix} 4 \\ 2 \\ 1 \end{bmatrix} \right\} = \operatorname{span}\left\{ \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix} \right\},
+\end{equation*}
+</div>
+<div class="para">which is a plane in <span class="process-math">\(\R^3\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-redundant-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 2.3.3.b.1"><a tabindex="-1" href="#ex-redundant-4-3" title="Copy heading and permalink for Solution 2.3.3.b.1" aria-label="Copy heading and permalink for Solution 2.3.3.b.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 2.3.3.b: Step 2: Check if the third vector adds anything"><a tabindex="-1" href="#ex-redundant-4" title="Copy heading and permalink for Task 2.3.3.b: Step 2: Check if the third vector adds anything" aria-label="Copy heading and permalink for Task 2.3.3.b: Step 2: Check if the third vector adds anything">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Example 2.3.3: Finding a Redundant Vector"><a tabindex="-1" href="#ex-redundant" title="Copy heading and permalink for Example 2.3.3: Finding a Redundant Vector" aria-label="Copy heading and permalink for Example 2.3.3: Finding a Redundant Vector">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="subsec-linear-independence.html#ex-redundant">In Context</a></span>
+</body>
+</html>

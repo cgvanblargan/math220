@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shifting the null space</title>
+<!-- A = [1 -2], so Nul(A) is the line spanned by (2, 1). Drag w, and the solution set Nul(A) + w moves with it. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.6.0/jsxgraph.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.6.0/jsxgraphcore.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.45; color: #2c3e50; }
+  main { padding: 12px; border: 1px solid #76838c; border-radius: 4px; }
+  #box { width: 100%; max-width: 440px; aspect-ratio: 1; margin: 0 auto 10px; border: 1px solid #76838c; background: #fff; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; margin: 6px 0; }
+  .row label, .row .name { font-weight: bold; }
+  .v { color: #1a4e8a; } .w { color: #a3211a; } .r { color: #6a1b9a; }
+  .eq { text-align: center; font-weight: bold; margin: 6px 0; }
+  input[type=number] { width: 4.2em; font: inherit; padding: 3px 5px; border: 1px solid #76838c; border-radius: 3px; color: #2c3e50; background: #fff; }
+  input[type=range] { width: 170px; height: 24px; accent-color: #1a5276; }
+  output { min-width: 2.6em; font-weight: bold; }
+  button { font: inherit; font-size: 15px; background: #1a5276; color: #fff; border: 0; border-radius: 3px; padding: 6px 16px; cursor: pointer; }
+  button:hover { background: #154360; }
+  :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+  #combo { text-align: center; margin: 8px 0 4px; font-weight: bold; }
+  #msg { margin: 8px auto 0; max-width: 34em; padding: 8px 12px; background: #eef4f9; border-left: 4px solid #1a5276; }
+  .vec { font-style: normal; font-weight: bold; }
+</style>
+</head>
+<body>
+<main>
+  <div id="box" class="jxgbox" role="img" aria-describedby="eq0 eq1 msg"></div>
+  <p class="eq v" id="eq0">Dashed line: x₁ − 2x₂ = 0, which is Nul(A)</p>
+  <p class="eq r" id="eq1"></p>
+  <div class="row w"><span class="name">w = (</span><input type="number" id="wx" min="-6" max="6" step="1" aria-label="First entry of w"><span class="name">,</span><input type="number" id="wy" min="-6" max="6" step="1" aria-label="Second entry of w"><span class="name">)</span></div>
+  <div class="row"><button type="button" id="home">Move w back to the origin</button></div>
+  <p id="msg" role="status"></p>
+</main>
+<script>
+var w = [-2, 3], LIM = 6;
+var $ = function (id) { return document.getElementById(id); };
+var clamp = function (x) { return Math.max(-LIM, Math.min(LIM, Math.round(x) || 0)); };
+var num = function (x) { return String(x).replace("-", "\u2212"); };
+var B = JXG.JSXGraph.initBoard("box", { boundingbox: [-8, 8, 8, -8], axis: false, keepaspectratio: true, showNavigation: false,
+  showCopyright: false, pan: { enabled: false }, zoom: { wheel: false, pinch: false }, keyboard: { enabled: false } });
+var GRID = { fixed: true, highlight: false, strokeColor: "#dfe5ea", strokeWidth: 1, straightFirst: false, straightLast: false };
+for (var i = -7; i <= 7; i++) { B.create("segment", [[i, -8], [i, 8]], GRID); B.create("segment", [[-8, i], [8, i]], GRID); }
+var AX = { fixed: true, highlight: false, strokeColor: "#4a5560", strokeWidth: 1.5 };
+B.create("line", [[0, 0], [1, 0]], AX); B.create("line", [[0, 0], [0, 1]], AX);
+var T = function (x, y, t, c, z) { return B.create("text", [x, y, t], { fixed: true, highlight: false, fontSize: z || 17, anchorX: "middle", anchorY: "middle", cssStyle: "font-weight:bold", cssDefaultStyle: "font-family:Georgia,serif", strokeColor: c, highlightStrokeColor: c }); };
+B.create("text", [7.2, -0.6, "x₁"], { fixed: true, highlight: false, fontSize: 15 }); B.create("text", [0.25, 7.5, "x₂"], { fixed: true, highlight: false, fontSize: 15 });
+var P = function (f, g) { return B.create("point", [f, g], { visible: false, fixed: true }); };
+var O = P(0, 0), c = function () { return w[0] - 2 * w[1]; };
+// solid line: every solution, w plus everything in Nul(A)
+B.create("line", [P(function () { return w[0]; }, function () { return w[1]; }), P(function () { return w[0] + 2; }, function () { return w[1] + 1; })], { fixed: true, highlight: false, strokeColor: "#6a1b9a", strokeWidth: 5, strokeOpacity: 0.75 });
+// dashed line: Nul(A), which never moves
+B.create("line", [O, P(2, 1)], { fixed: true, highlight: false, strokeColor: "#1a4e8a", strokeWidth: 3, dash: 2 });
+// light arrows show that every point is shifted by the same w
+[-3, -2, -1, 1, 2, 3].forEach(function (m) {
+  B.create("arrow", [P(2 * m, m), P(function () { return 2 * m + w[0]; }, function () { return m + w[1]; })], { fixed: true, highlight: false, strokeColor: "#a3211a", strokeOpacity: 0.35, strokeWidth: 2, visible: function () { return w[0] !== 0 || w[1] !== 0; } });
+});
+var H = B.create("point", w.slice(), { name: "", size: 9, strokeColor: "#a3211a", fillColor: "#a3211a", fillOpacity: 0.25, strokeWidth: 2, highlightFillColor: "#a3211a", highlightStrokeColor: "#a3211a", showInfobox: false });
+B.create("arrow", [O, H], { fixed: true, highlight: false, strokeColor: "#a3211a", strokeWidth: 4, visible: function () { return w[0] !== 0 || w[1] !== 0; } });
+var side = function () { return c() > 0 ? -1 : 1; };                 // which side of Nul(A) the solution set is on
+T(5.9, function () { return 2.95 - side() * 1.15; }, "Nul(A)", "#1a4e8a");
+T(function () { var y = -5.6; return y; }, function () { return -2.8 - c() / 2 + side() * 1.1; }, "Nul(A) + w", "#6a1b9a");
+T(function () { return Math.max(-7.3, Math.min(7.3, w[0] + 0.8)); }, function () { return Math.max(-7.3, Math.min(7.3, w[1] + side() * 0.8)); }, "w", "#a3211a", 20);
+
+var last = "", busy = false;
+function message() {
+  if (w[0] === 0 && w[1] === 0) return "Now w is the zero vector, so nothing gets shifted. The two lines are the same, because this is the homogeneous equation!";
+  if (c() === 0) return "This w is in Nul(A), so it only slides the line along itself. The two lines are still the same!";
+  return "The solution set is parallel to Nul(A), but shifted over by w. It misses the origin, so it is not a subspace!";
+}
+function draw() {
+  if (busy) return; busy = true;
+  [["wx", 0], ["wy", 1]].forEach(function (k) { if (document.activeElement !== $(k[0])) $(k[0]).value = w[k[1]]; });
+  H.setPosition(JXG.COORDS_BY_USER, w); B.fullUpdate();
+  $("eq1").textContent = "Solid line: x\u2081 \u2212 2x\u2082 = " + num(c()) + ", which is Nul(A) + w";
+  $("box").setAttribute("aria-label", "Graph of two lines with the same slope: Nul(A) through the origin, and Nul(A) + w through w = (" + num(w[0]) + ", " + num(w[1]) + ").");
+  var m = message(); if (m !== last) { $("msg").textContent = m; last = m; }
+  busy = false; fit();
+}
+H.on("drag", function () { w = [clamp(H.X()), clamp(H.Y())]; draw(); });
+[["wx", 0], ["wy", 1]].forEach(function (k) {
+  $(k[0]).addEventListener("input", function () { if (this.value !== "" && this.value !== "-") { w[k[1]] = clamp(parseFloat(this.value)); draw(); } });
+  $(k[0]).addEventListener("blur", function () { this.value = w[k[1]]; });
+});
+$("home").addEventListener("click", function () { w = [0, 0]; draw(); });
+// Make the frame as tall as the graph and controls, so nothing is cut off on phones.
+function fit() {
+  try { var f = window.frameElement; if (f) { f.style.width = "100%"; f.style.aspectRatio = "auto"; f.style.height = document.querySelector("main").offsetHeight + 4 + "px"; } } catch (err) {}
+}
+window.addEventListener("resize", function () { var b = $("box"); B.resizeContainer(b.clientWidth, b.clientHeight, true); B.setBoundingBox([-8, 8, 8, -8], true); fit(); });
+new ResizeObserver(fit).observe(document.querySelector("main"));
+draw();
+</script>
+</body>
+</html>

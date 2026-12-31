@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.7</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding a General Solution.</span>
+</h2>
+<div class="introduction">
+<div class="para logical">
+<div class="para">Find the solution set of a linear system where the reduced augmented matrix is:</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\left[\begin{array}{rrrrr|r} \boxed{1} \amp 0 \amp -3 \amp 0 \amp 8 \amp 11 \\ 0 \amp \boxed{1} \amp -6 \amp 0 \amp 5 \amp 7 \\ 0 \amp 0 \amp 0 \amp \boxed{1} \amp -4 \amp 22 \end{array}\right]
+\end{equation*}
+</div>
+<div class="para">The columns go with <span class="process-math">\(x_1, x_2, x_3, x_4, x_5\text{,}\)</span> and the pivots are boxed.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-infinitely-many-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like"><h3 class="heading"><span class="title">Step 1: Solve for the variables in pivot positions.</span></h3>
+<div class="para">Turn each row into an equation, and solve for the variable that goes with the pivot.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-infinitely-many-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para">Each pivot goes with a variable. The pivots are in the columns for <span class="process-math">\(x_1\text{,}\)</span> <span class="process-math">\(x_2\text{,}\)</span> and <span class="process-math">\(x_4\text{,}\)</span> so we solve for those in terms of the other variables:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-infinitely-many-3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<ul class="disc" id="ex-infinitely-many-3-3-2-1">
+<li>
+<div class="para">Row 1: <span class="process-math">\(x_1 - 3x_3 + 8x_5 = 11\text{,}\)</span> so <span class="process-math">\(x_1 = 11 + 3x_3 - 8x_5\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-infinitely-many-3-3-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ex-infinitely-many-3-3-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li>
+<div class="para">Row 2: <span class="process-math">\(x_2 - 6x_3 + 5x_5 = 7\text{,}\)</span> so <span class="process-math">\(x_2 = 7 + 6x_3 - 5x_5\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-infinitely-many-3-3-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ex-infinitely-many-3-3-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li>
+<div class="para">Row 3: <span class="process-math">\(x_4 - 4x_5 = 22\text{,}\)</span> so <span class="process-math">\(x_4 = 22 + 4x_5\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-infinitely-many-3-3-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ex-infinitely-many-3-3-2-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="para">Here <span class="process-math">\(x_3\)</span> and <span class="process-math">\(x_5\)</span> can be <em class="emphasis">any</em> real numbers. Once you choose <span class="process-math">\(x_3\)</span> and <span class="process-math">\(x_5\text{,}\)</span> that determines <span class="process-math">\(x_1\text{,}\)</span> <span class="process-math">\(x_2\text{,}\)</span> and <span class="process-math">\(x_4\text{,}\)</span> and you have a solution. So there are infinitely many solutions!</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-infinitely-many-3-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.7.a.1"><a tabindex="-1" href="#ex-infinitely-many-3-3" title="Copy heading and permalink for Solution 1.3.7.a.1" aria-label="Copy heading and permalink for Solution 1.3.7.a.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 1.3.7.a: Step 1: Solve for the variables in pivot positions"><a tabindex="-1" href="#ex-infinitely-many-3" title="Copy heading and permalink for Task 1.3.7.a: Step 1: Solve for the variables in pivot positions" aria-label="Copy heading and permalink for Task 1.3.7.a: Step 1: Solve for the variables in pivot positions">🔗</a></div>
+</article>
+<article class="task exercise-like"><h3 class="heading"><span class="title">Step 2: Write the general solution.</span></h3>
+<div class="para">Write the solution set in tuple form, <span class="process-math">\((x_1, x_2, x_3, x_4, x_5)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-infinitely-many-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">The <dfn class="terminology">general solution</dfn> is</div>
+<div class="displaymath process-math">
+\begin{equation*}
+(11 + 3x_3 - 8x_5,\; 7 + 6x_3 - 5x_5,\; x_3,\; 22 + 4x_5,\; x_5)
+\end{equation*}
+</div>
+<div class="para">where <span class="process-math">\(x_3\)</span> and <span class="process-math">\(x_5\)</span> are any real numbers.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-infinitely-many-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">The third coordinate is just <span class="process-math">\(x_3\text{,}\)</span> and the fifth coordinate is just <span class="process-math">\(x_5\text{.}\)</span> This might seem a little odd, but we didn’t solve for those variables. We get to choose them!!<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-infinitely-many-4-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.7.b.1"><a tabindex="-1" href="#ex-infinitely-many-4-3" title="Copy heading and permalink for Solution 1.3.7.b.1" aria-label="Copy heading and permalink for Solution 1.3.7.b.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 1.3.7.b: Step 2: Write the general solution"><a tabindex="-1" href="#ex-infinitely-many-4" title="Copy heading and permalink for Task 1.3.7.b: Step 2: Write the general solution" aria-label="Copy heading and permalink for Task 1.3.7.b: Step 2: Write the general solution">🔗</a></div>
+</article>
+<article class="task exercise-like"><h3 class="heading"><span class="title">Step 3: Find some specific solutions.</span></h3>
+<div class="para">The general solution describes every solution at once. To get a specific solution, choose numbers for <span class="process-math">\(x_3\)</span> and <span class="process-math">\(x_5\text{.}\)</span> Find the solution with <span class="process-math">\(x_3 = 2\)</span> and <span class="process-math">\(x_5 = 1\text{,}\)</span> and the solution with <span class="process-math">\(x_3 = 1\)</span> and <span class="process-math">\(x_5 = 0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-infinitely-many-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">With <span class="process-math">\(x_3 = 2\)</span> and <span class="process-math">\(x_5 = 1\text{:}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+(11 + 6 - 8,\; 7 + 12 - 5,\; 2,\; 22 + 4,\; 1) = (9, 14, 2, 26, 1)
+\end{equation*}
+</div>
+<div class="para">With <span class="process-math">\(x_3 = 1\)</span> and <span class="process-math">\(x_5 = 0\text{:}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+(11 + 3,\; 7 + 6,\; 1,\; 22,\; 0) = (14, 13, 1, 22, 0)
+\end{equation*}
+</div>
+<div class="para">We could do this for any pair of <span class="process-math">\(x_3\)</span> and <span class="process-math">\(x_5\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-infinitely-many-5-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.3.7.c.1"><a tabindex="-1" href="#ex-infinitely-many-5-3" title="Copy heading and permalink for Solution 1.3.7.c.1" aria-label="Copy heading and permalink for Solution 1.3.7.c.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 1.3.7.c: Step 3: Find some specific solutions"><a tabindex="-1" href="#ex-infinitely-many-5" title="Copy heading and permalink for Task 1.3.7.c: Step 3: Find some specific solutions" aria-label="Copy heading and permalink for Task 1.3.7.c: Step 3: Find some specific solutions">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Example 1.3.7: Finding a General Solution"><a tabindex="-1" href="#ex-infinitely-many" title="Copy heading and permalink for Example 1.3.7: Finding a General Solution" aria-label="Copy heading and permalink for Example 1.3.7: Finding a General Solution">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="subsec-infinitely-many.html#ex-infinitely-many">In Context</a></span>
+</body>
+</html>

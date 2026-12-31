@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask a question about this page</title>
+<style>
+  /* Same look as the Math 250 form. Focus outlines and a white background are kept for accessibility. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #fff; color: #2c3e50; }
+  main { padding: 12px 16px; }
+  h2 { font-size: 14px; color: #1a5276; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  h2 .badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; background: #1a5276; color: #fff; border-radius: 50%; font-size: 13px; flex-shrink: 0; }
+  #note { font-size: 12px; color: #555; font-style: italic; margin-bottom: 10px; }
+  .field { margin-bottom: 10px; }
+  label { display: block; font-size: 13px; margin-bottom: 4px; line-height: 1.4; }
+  label em { font-size: 12px; color: #666; font-style: italic; }
+  input, textarea { width: 100%; font-family: Georgia, 'Times New Roman', serif; font-size: 13px; color: #2c3e50; background: #fff; border: 1px solid #76838c; border-radius: 3px; padding: 6px 9px; }
+  input { height: 32px; }
+  textarea { height: 70px; resize: vertical; line-height: 1.5; }
+  .submit-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  button { background: #1a5276; color: #fff; border: none; border-radius: 3px; padding: 7px 20px; font-family: Georgia, serif; font-size: 13px; cursor: pointer; }
+  button:hover { background: #154360; }
+  :focus-visible { outline: 2px solid #1a5276; outline-offset: 2px; }
+  [aria-invalid="true"] { border: 2px solid #922b21; }
+  #status { font-size: 13px; font-style: italic; }
+  #status.ok { color: #1b6b3a; }
+  #status.error { color: #922b21; }
+  #direct { font-size: 12px; margin-top: 8px; }
+  a { color: #1a5276; }
+</style>
+</head>
+<body>
+<main>
+  <h2><span class="badge" aria-hidden="true">?</span><span id="head">Have a question about this section?</span></h2>
+  <p id="note"></p>
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="page">Which subsection are you on? <em id="pagehint">(e.g. 1.1.4, or the name shown in the navigation bar)</em></label>
+      <input type="text" id="page" required aria-describedby="status">
+    </div>
+    <div class="field">
+      <label for="question">What is your question? <em id="questionhint">(If about a specific block, include its name, e.g. Example 1.1.3)</em></label>
+      <textarea id="question" required aria-describedby="status"></textarea>
+    </div>
+    <div class="submit-row">
+      <button type="submit">Submit</button>
+      <span id="status" role="status"></span>
+    </div>
+  </form>
+  <p id="direct" hidden>Trouble sending? <a id="directlink" target="_blank" rel="noopener">Open the Google Form (new tab)</a></p>
+</main>
+<script>
+// ---------- SETTINGS: the only part to change ----------
+var FORM_ID        = "1FAIpQLSfQFgRFL_AZldLl5REZWPvQnC1l1SkNYZHDr7p-hN5ZBK8SPA";   // the long code in the form's link, between /d/e/ and /viewform
+var ENTRY_PAGE     = "entry.915480055";   // such as entry.123456789
+var ENTRY_QUESTION = "entry.885042557";   // such as entry.987654321
+var NOTE           = "";   // optional line, such as when questions get answered
+// -------------------------------------------------------
+
+var $ = function (id) { return document.getElementById(id); };
+var ready = FORM_ID && ENTRY_PAGE && ENTRY_QUESTION;
+var base = "https://docs.google.com/forms/d/e/" + FORM_ID + "/";
+
+// Fill in the page, such as "1.1.1 What is a Linear System?". The number is read from the
+// page itself, so it stays right if pages move.
+// On the Practice Problems and Homework pages, it uses the section number, such as "6.3 Homework".
+var set = new URLSearchParams(location.search).get("set") || "";
+function pageName() {
+  var name = new URLSearchParams(location.search).get("page") || "";
+  if (set) {
+    try {
+      var h = window.parent.document.querySelector("section.exercises > .heading .codenumber");
+      if (h && h.textContent.trim()) return h.textContent.trim().split(".").slice(0, 2).join(".") + " " + set;
+    } catch (err) {}
+    return set;
+  }
+  try {
+    var n = window.parent.document.querySelector("section.subsection > .heading .codenumber");
+    if (n && n.textContent.trim()) name = n.textContent.trim() + " " + name;
+  } catch (err) {}
+  return name.trim();
+}
+$("page").value = pageName();
+if (set) {
+  $("head").textContent = "Have a question about these problems?";
+  $("pagehint").textContent = "(e.g. 6.3 Homework)";
+  $("questionhint").textContent = "(Please include the problem number!)";
+}
+if (NOTE) { $("note").textContent = NOTE; } else { $("note").remove(); }
+if (ready) { $("directlink").href = base + "viewform"; $("direct").hidden = false; }
+
+function say(text, kind) { $("status").textContent = text; $("status").className = kind || ""; fit(); }
+
+$("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var missing = null;
+  ["page", "question"].forEach(function (id) {
+    var empty = !$(id).value.trim();
+    if (empty) { $(id).setAttribute("aria-invalid", "true"); missing = missing || id; }
+    else { $(id).removeAttribute("aria-invalid"); }
+  });
+  if (missing) {
+    say(missing === "page" ? "Please enter the subsection you are on." : "Please fill in your question.", "error");
+    $(missing).focus();
+    return;
+  }
+  if (!ready) { say("This form isn't connected yet, so nothing was sent.", "error"); return; }
+  var data = new URLSearchParams();
+  data.set(ENTRY_PAGE, $("page").value.trim());
+  data.set(ENTRY_QUESTION, $("question").value.trim());
+  say("Sending...");
+  fetch(base + "formResponse", { method: "POST", mode: "no-cors", body: data })
+    .then(function () { $("question").value = ""; say("Thanks! Your question was sent.", "ok"); })
+    .catch(function () { say("Your question did not send. Your text is still here, so please try again.", "error"); });
+});
+
+// Fit the frame to the page width and the form height, so nothing is cut off on phones.
+function fit() {
+  try {
+    var f = window.frameElement;
+    if (f) { f.style.width = "100%"; f.style.aspectRatio = "auto"; f.style.height = document.querySelector("main").offsetHeight + 4 + "px"; }
+  } catch (err) {}
+}
+window.addEventListener("load", fit);
+window.addEventListener("resize", fit);
+new ResizeObserver(fit).observe(document.querySelector("main"));
+</script>
+</body>
+</html>

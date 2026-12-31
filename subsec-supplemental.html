@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Supplemental Notes: Putting Rank and Nullity Together</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: '('; suffix: ') '; }
+@counter-style ptx-marker-2 { system: extends decimal; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-3 { system: extends lower-roman; prefix: ''; suffix: '. '; }
+</style>
+<link rel="stylesheet" type="text/css" href="external/math220.css">
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: false,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+lang: "en-US",
+});
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta name="twitter:title" content="Matrices: Notes for Math 220: Penn State University">
+<meta property="og:title" content="Matrices: Notes for Math 220: Penn State University">
+<meta property="book:title" content="Matrices: Notes for Math 220: Penn State University">
+<meta name="twitter:description" content="Online notes for Matrices (Math 220) at Penn State University.">
+<meta property="og:description" content="Online notes for Matrices (Math 220) at Penn State University.">
+<meta name="twitter:card" content="summary">
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.60"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.60"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
+<!--** No external communication:                              **-->
+<!--**     log level is 0, Runestone Services are disabled     **-->
+<script type="text/javascript">
+eBookConfig = {};
+eBookConfig.useRunestoneServices = false;
+eBookConfig.host = 'http://127.0.0.1:8000';
+eBookConfig.course = 'PTX_Course_Title_Here';
+eBookConfig.basecourse = 'PTX_Base_Course';
+eBookConfig.isLoggedIn = false;
+eBookConfig.email = '';
+eBookConfig.logLevel = 0;
+eBookConfig.username = '';
+eBookConfig.enableScratchAC = false;
+eBookConfig.runestone_version = '8.4.8';
+</script>
+<!--*** Runestone Services ***-->
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
+<script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script>
+</head>
+<body id="vanblargan-matrices-math220" class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead" role="banner"><div class="ptx-banner"><div class="title-container">
+<div class="heading ptx-banner-heading"><a href="math220-notes.html"><span class="title">Matrices: Notes for Math 220</span> <span class="subtitle">Penn State University</span></a></div>
+<p class="byline">Caroline VanBlargan</p>
+</div></div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
+<button id="ptx-toc-toggle" type="button" aria-controls="ptx-sidebar" class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="ptx-search-box">
+<div class="ptx-search-widget"><button id="ptx-search-button" type="button" class="ptx-search-button button" title="Search Book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<dialog id="ptx-search-dialog" class="ptx-dialog ptx-search-dialog"><div class="ptx-search-dialog-controls">
+<input aria-label="Search term" id="ptx-search-terms" class="ptx-search-terms" type="text" name="terms" placeholder="Search terms"><button aria-label="Close" id="ptx-search-close" class="ptx-search-close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div id="ptx-search-status" class="ptx-search-status" aria-live="polite" aria-atomic="true"></div>
+<h2 class="heading ptx-search-results-heading">Search Results: </h2>
+<div id="ptx-search-empty" class="ptx-search-empty"><span>No results.</span></div>
+<ol id="ptx-search-results" class="ptx-search-results"></ol></dialog>
+</div>
+<span class="nav-other-controls"><button id="ptx-read-aloud-button" class="ptx-read-aloud-button button" title="Read aloud" aria-expanded="false"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf1bc;</span><span class="name">Read aloud</span></button><div id="ptx-read-aloud-player" class="ptx-read-aloud-player" hidden="hidden" role="group" aria-label="Read aloud">
+<button id="ptx-read-aloud-prev" class="button" title="Previous sentence"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe045;</span></button><button id="ptx-read-aloud-toggle" class="ptx-read-aloud-toggle button" title="Play"><span class="ptx-read-aloud-icon-play"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe037;</span></span><span class="ptx-read-aloud-icon-pause"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe034;</span></span></button><button id="ptx-read-aloud-next" class="button" title="Next sentence"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe044;</span></button><a id="ptx-read-aloud-continue" class="ptx-read-aloud-continue button" hidden="hidden">Continue<span class="icon material-symbols-outlined" aria-hidden="true">&#xe037;</span></a><button id="ptx-read-aloud-settings-button" class="ptx-read-aloud-settings-button button" title="Reading settings"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe429;</span></button>
+</div>
+<dialog class="ptx-dialog ptx-read-aloud-settings-popup" id="ptx-read-aloud-settings-popup"><div class="ptx-readability-options-popup-controls">
+<h2 class="heading">Read aloud settings</h2>
+<button class="ptx-read-aloud-settings-close-button button" id="ptx-read-aloud-settings-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-readability-options-group">
+<label for="ptx-read-aloud-voice"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe91f;</span><span>Voice</span></label><select id="ptx-read-aloud-voice"></select><label class="ptx-readability-slider-label" for="ptx-read-aloud-rate"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe9e4;</span><span>Reading speed</span><output id="ptx-read-aloud-rate-value" for="ptx-read-aloud-rate">1×</output></label><input type="range" id="ptx-read-aloud-rate" min="0.5" max="2" step="0.1" value="1"><label for="ptx-read-aloud-asides"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d7;</span><span>Collapsed content</span></label><select id="ptx-read-aloud-asides"><option value="skip">Announce, do not read</option>
+<option value="read">Read automatically</option></select><label for="ptx-read-aloud-autoscroll"><input type="checkbox" id="ptx-read-aloud-autoscroll" checked><span>Follow along (auto-scroll)</span></label><label for="ptx-read-aloud-autocontinue"><input type="checkbox" id="ptx-read-aloud-autocontinue"><span>Continue to the next page automatically</span></label>
+</div></dialog><button id="ptx-readability-options-button" class="ptx-readability-options-button button" title="Readability settings"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf6f1;</span><span class="name">Readability settings</span></button><dialog class="ptx-dialog ptx-readability-options-popup" id="ptx-readability-options-popup"><div class="ptx-readability-options-popup-controls">
+<h2 class="heading">Readability settings</h2>
+<button class="ptx-readability-options-close-button button" id="ptx-readability-options-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-line-height"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe240;</span><span>Line height</span><output id="ptx-readability-line-height-value" for="ptx-readability-line-height">1.35</output></label><input type="range" id="ptx-readability-line-height" min="1.10" max="3" step="0.05" value="1.35">
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-font-size"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe245;</span><span>Content font size</span><output id="ptx-readability-font-size-value" for="ptx-readability-font-size">100%</output></label><input type="range" id="ptx-readability-font-size" min="0.8" max="1.5" step="0.05" value="1">
+</div>
+<fieldset class="ptx-readability-options-group ptx-readability-options-group-theme">
+<legend>Theme</legend>
+<label for="ptx-readability-theme-system"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-system" value="system"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe1ab;</span><span>System</span></label><label for="ptx-readability-theme-light"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-light" value="light"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe518;</span><span>Light</span></label><label for="ptx-readability-theme-dark"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-dark" value="dark"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe51c;</span><span>Dark</span></label>
+</fieldset>
+<fieldset class="ptx-readability-options-group">
+<legend>Assistive technologies</legend>
+<label for="ptx-readability-accessible-permalinks"><input type="checkbox" id="ptx-readability-accessible-permalinks"><span>🔗</span><span>Expose permalinks</span></label>
+</fieldset>
+<div class="ptx-readability-options-group"><button type="button" class="ptx-readability-reset-button button" id="ptx-readability-reset-button"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf053;</span><span class="name">Reset All</span></button></div></dialog></span><span class="treebuttons"><a class="previous-button button" href="subsec-nullity.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="sec-3-4.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="practice-3-4.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span>
+</div></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\R}{\mathbb R}
+\newcommand{\Ro}[1]{\mathrm{R#1}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" role="complementary" class="ptx-sidebar"><nav id="ptx-toc" tabindex="-1" aria-label="Contents" class="ptx-toc depth3 focused" data-preexpanded-levels="0" data-max-levels="3"><ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-frontmatter">
+<div class="toc-title-box"><a href="frontmatter.html" class="internal"><span class="title">Front Matter</span></a></div>
+<ul id="ptx-toc-group-frontmatter" class="structural toc-item-list">
+<li class="toc-item toc-colophon"><div class="toc-title-box"><a href="front-colophon.html" class="internal"><span class="title">Colophon</span></a></div></li>
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="preface.html" class="internal"><span class="title">Preface</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-linear-systems.html" class="internal"><span class="codenumber">1</span> <span class="title">Systems of Linear Equations</span></a></div>
+<ul id="ptx-toc-group-ch-linear-systems" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="ch-linear-systems-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-1-1.html" class="internal"><span class="codenumber">1.1</span> <span class="title">Linear Systems and Matrices</span></a></div>
+<ul id="ptx-toc-group-sec-1-1" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-1-1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-linear-systems.html" class="internal"><span class="codenumber">1.1.1</span> <span class="title">What is a Linear System?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-matrices.html" class="internal"><span class="codenumber">1.1.2</span> <span class="title">Matrices</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-row-operations.html" class="internal"><span class="codenumber">1.1.3</span> <span class="title">Elementary Row Operations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-exploring.html" class="internal"><span class="codenumber">1.1.4</span> <span class="title">Exploring Solving a System with Row Operations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-echelon-forms.html" class="internal"><span class="codenumber">1.1.5</span> <span class="title">Echelon Form and Reduced Echelon Form</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-1-1.html" class="internal"><span class="codenumber">1.1.6</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-1-1.html" class="internal"><span class="codenumber">1.1.7</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-1-2.html" class="internal"><span class="codenumber">1.2</span> <span class="title">Gauss-Jordan Elimination</span></a></div>
+<ul id="ptx-toc-group-sec-1-2" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-1-2-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-pivots.html" class="internal"><span class="codenumber">1.2.1</span> <span class="title">Pivots</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-gauss-jordan.html" class="internal"><span class="codenumber">1.2.2</span> <span class="title">The Gauss-Jordan Algorithm</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-interpolating.html" class="internal"><span class="codenumber">1.2.3</span> <span class="title">Interpolating Polynomials and More Gauss-Jordan</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-1-2.html" class="internal"><span class="codenumber">1.2.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-1-2.html" class="internal"><span class="codenumber">1.2.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-1-3.html" class="internal"><span class="codenumber">1.3</span> <span class="title">Solution Sets of Linear Systems</span></a></div>
+<ul id="ptx-toc-group-sec-1-3" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-1-3-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-inconsistent.html" class="internal"><span class="codenumber">1.3.1</span> <span class="title">Identifying Inconsistent Systems</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-infinitely-many.html" class="internal"><span class="codenumber">1.3.2</span> <span class="title">Systems with Infinitely Many Solutions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-unique-summary.html" class="internal"><span class="codenumber">1.3.3</span> <span class="title">Unique Solutions and Summary of Solution Sets</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-1-3.html" class="internal"><span class="codenumber">1.3.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-1-3.html" class="internal"><span class="codenumber">1.3.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-vectors.html" class="internal"><span class="codenumber">2</span> <span class="title">Vectors, Span, and Linear Independence</span></a></div>
+<ul id="ptx-toc-group-ch-vectors" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="ch-vectors-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-2-1.html" class="internal"><span class="codenumber">2.1</span> <span class="title">Vectors and Linear Combinations</span></a></div>
+<ul id="ptx-toc-group-sec-2-1" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-2-1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-vectors.html" class="internal"><span class="codenumber">2.1.1</span> <span class="title">Vectors and Vector Addition</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-scalar-multiplication.html" class="internal"><span class="codenumber">2.1.2</span> <span class="title">Scalar Multiplication and Algebraic Properties</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-linear-combinations.html" class="internal"><span class="codenumber">2.1.3</span> <span class="title">Linear Combinations and Vector Equations</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-2-1.html" class="internal"><span class="codenumber">2.1.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-2-1.html" class="internal"><span class="codenumber">2.1.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-2-2.html" class="internal"><span class="codenumber">2.2</span> <span class="title">Span</span></a></div>
+<ul id="ptx-toc-group-sec-2-2" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-2-2-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-span.html" class="internal"><span class="codenumber">2.2.1</span> <span class="title">Span</span></a></div></li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="subsec-what-span-looks-like.html" class="internal"><span class="codenumber">2.2.2</span> <span class="title">What Does a Span Look Like?</span></a></div>
+<ul id="ptx-toc-group-subsec-what-span-looks-like" class="structural toc-item-list">
+<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="subsec-what-span-looks-like.html#subsubsec-span-r2" class="internal"><span class="codenumber">2.2.2.1</span> <span class="title">Span in <span class="process-math">\(\R^2\)</span></span></a></div></li>
+<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="subsec-what-span-looks-like.html#subsubsec-span-r3" class="internal"><span class="codenumber">2.2.2.2</span> <span class="title">Span in <span class="process-math">\(\R^3\)</span></span></a></div></li>
+<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="subsec-what-span-looks-like.html#subsubsec-span-examples" class="internal"><span class="codenumber">2.2.2.3</span> <span class="title">What is This Span?</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-2-2.html" class="internal"><span class="codenumber">2.2.3</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-2-2.html" class="internal"><span class="codenumber">2.2.4</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-2-3.html" class="internal"><span class="codenumber">2.3</span> <span class="title">Linear Independence</span></a></div>
+<ul id="ptx-toc-group-sec-2-3" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-2-3-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-linear-independence.html" class="internal"><span class="codenumber">2.3.1</span> <span class="title">Linear Independence</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-pivot-test.html" class="internal"><span class="codenumber">2.3.2</span> <span class="title">Pivot Test for Linear Independence</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-2-3.html" class="internal"><span class="codenumber">2.3.3</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-2-3.html" class="internal"><span class="codenumber">2.3.4</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-2-4.html" class="internal"><span class="codenumber">2.4</span> <span class="title">Basis and Dimension</span></a></div>
+<ul id="ptx-toc-group-sec-2-4" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-2-4-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-basis.html" class="internal"><span class="codenumber">2.4.1</span> <span class="title">Basis for Subspaces</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-pivots-describe-span.html" class="internal"><span class="codenumber">2.4.2</span> <span class="title">Using Pivots to Describe a Span</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-what-basis-means.html" class="internal"><span class="codenumber">2.4.3</span> <span class="title">What Does a Basis Really Mean?</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-2-4.html" class="internal"><span class="codenumber">2.4.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-2-4.html" class="internal"><span class="codenumber">2.4.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="ch-matrix-equations.html" class="internal"><span class="codenumber">3</span> <span class="title">Matrix Equations</span></a></div>
+<ul class="structural toc-item-list contains-active" id="ptx-toc-group-ch-matrix-equations">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="ch-matrix-equations-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-3-1.html" class="internal"><span class="codenumber">3.1</span> <span class="title">The Matrix-Vector Product and Matrix Equations</span></a></div>
+<ul id="ptx-toc-group-sec-3-1" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-3-1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-matrix-vector-product.html" class="internal"><span class="codenumber">3.1.1</span> <span class="title">The Matrix-Vector Product</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-product-properties.html" class="internal"><span class="codenumber">3.1.2</span> <span class="title">More Practice and Properties of the Matrix-Vector Product</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-matrix-equation.html" class="internal"><span class="codenumber">3.1.3</span> <span class="title">The Matrix Equation</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-3-1.html" class="internal"><span class="codenumber">3.1.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-3-1.html" class="internal"><span class="codenumber">3.1.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-3-2.html" class="internal"><span class="codenumber">3.2</span> <span class="title">Population Models</span></a></div>
+<ul id="ptx-toc-group-sec-3-2" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-3-2-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-butterflies.html" class="internal"><span class="codenumber">3.2.1</span> <span class="title">A Linear Population Model</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-difference-equations.html" class="internal"><span class="codenumber">3.2.2</span> <span class="title">Linear Difference Equations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-transition-matrix.html" class="internal"><span class="codenumber">3.2.3</span> <span class="title">Setting Up a Population Transition Matrix</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-3-2.html" class="internal"><span class="codenumber">3.2.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-3-2.html" class="internal"><span class="codenumber">3.2.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-3-3.html" class="internal"><span class="codenumber">3.3</span> <span class="title">Column Space and Rank</span></a></div>
+<ul id="ptx-toc-group-sec-3-3" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-3-3-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-column-space.html" class="internal"><span class="codenumber">3.3.1</span> <span class="title">The Column Space</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-rank.html" class="internal"><span class="codenumber">3.3.2</span> <span class="title">Rank of a Matrix</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-3-3.html" class="internal"><span class="codenumber">3.3.3</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-3-3.html" class="internal"><span class="codenumber">3.3.4</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section contains-active">
+<div class="toc-title-box"><a href="sec-3-4.html" class="internal"><span class="codenumber">3.4</span> <span class="title">The Null Space</span></a></div>
+<ul class="structural toc-item-list contains-active" id="ptx-toc-group-sec-3-4">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-3-4-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-parametric-vector-form.html" class="internal"><span class="codenumber">3.4.1</span> <span class="title">Parametric Vector Form</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-null-space.html" class="internal"><span class="codenumber">3.4.2</span> <span class="title">Homogeneous Equations and the Null Space</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-nullity.html" class="internal"><span class="codenumber">3.4.3</span> <span class="title">Nullity and the Rank-Nullity Theorem</span></a></div></li>
+<li class="toc-item toc-subsection active"><div class="toc-title-box"><a href="subsec-supplemental.html" class="internal"><span class="codenumber">3.4.4</span> <span class="title">Supplemental Notes: Putting Rank and Nullity Together</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-3-4.html" class="internal"><span class="codenumber">3.4.5</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-3-4.html" class="internal"><span class="codenumber">3.4.6</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-3-5.html" class="internal"><span class="codenumber">3.5</span> <span class="title">Non-Homogeneous Systems</span></a></div>
+<ul id="ptx-toc-group-sec-3-5" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-3-5-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-non-homogeneous.html" class="internal"><span class="codenumber">3.5.1</span> <span class="title">Solving Non-Homogeneous Systems</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-geometry-solutions.html" class="internal"><span class="codenumber">3.5.2</span> <span class="title">The Geometry of Solution Sets</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-3-5.html" class="internal"><span class="codenumber">3.5.3</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-3-5.html" class="internal"><span class="codenumber">3.5.4</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-linear-transformations.html" class="internal"><span class="codenumber">4</span> <span class="title">Linear Transformations</span></a></div>
+<ul id="ptx-toc-group-ch-linear-transformations" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="ch-linear-transformations-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-4-1.html" class="internal"><span class="codenumber">4.1</span> <span class="title">Linear Transformations</span></a></div>
+<ul id="ptx-toc-group-sec-4-1" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-4-1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-linear-transformations.html" class="internal"><span class="codenumber">4.1.1</span> <span class="title">Transformations and Linear Transformations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-linear-properties.html" class="internal"><span class="codenumber">4.1.2</span> <span class="title">Properties of Linear Transformations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-standard-matrix.html" class="internal"><span class="codenumber">4.1.3</span> <span class="title">The Standard Matrix of a Linear Transformation</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-4-1.html" class="internal"><span class="codenumber">4.1.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-4-1.html" class="internal"><span class="codenumber">4.1.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-4-2.html" class="internal"><span class="codenumber">4.2</span> <span class="title">Geometric Transformations</span></a></div>
+<ul id="ptx-toc-group-sec-4-2" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-4-2-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-stretches-shears.html" class="internal"><span class="codenumber">4.2.1</span> <span class="title">Geometric Transformations: Stretches and Shears</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-reflections-rotations.html" class="internal"><span class="codenumber">4.2.2</span> <span class="title">Geometric Transformations: Reflections, Projections, and Rotations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-composition.html" class="internal"><span class="codenumber">4.2.3</span> <span class="title">Composition of Geometric Transformations</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-4-2.html" class="internal"><span class="codenumber">4.2.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-4-2.html" class="internal"><span class="codenumber">4.2.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-4-3.html" class="internal"><span class="codenumber">4.3</span> <span class="title">Rank, Onto, and One-to-One</span></a></div>
+<ul id="ptx-toc-group-sec-4-3" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-4-3-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-lt-rank-nullity.html" class="internal"><span class="codenumber">4.3.1</span> <span class="title">Rank and Nullity of a Linear Transformation</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-onto-one-to-one.html" class="internal"><span class="codenumber">4.3.2</span> <span class="title">Onto and One-to-One Transformations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-determining-onto.html" class="internal"><span class="codenumber">4.3.3</span> <span class="title">Determining Onto and One-to-One with Rank and Nullity</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-4-3.html" class="internal"><span class="codenumber">4.3.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-4-3.html" class="internal"><span class="codenumber">4.3.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-matrix-operations.html" class="internal"><span class="codenumber">5</span> <span class="title">Matrix Operations and Inverses</span></a></div>
+<ul id="ptx-toc-group-ch-matrix-operations" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="ch-matrix-operations-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-5-1.html" class="internal"><span class="codenumber">5.1</span> <span class="title">Matrix Multiplication</span></a></div>
+<ul id="ptx-toc-group-sec-5-1" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-5-1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-matrix-addition.html" class="internal"><span class="codenumber">5.1.1</span> <span class="title">Matrix Addition and Scalar Multiplication</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-multiplication-composition.html" class="internal"><span class="codenumber">5.1.2</span> <span class="title">Matrix Multiplication for Composition of Linear Transformations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-computing-2x2.html" class="internal"><span class="codenumber">5.1.3</span> <span class="title">Computing Matrix Multiplication for 2x2 Matrices</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-multiplication-any-size.html" class="internal"><span class="codenumber">5.1.4</span> <span class="title">Matrix Multiplication for Any Size Matrix</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-multiplication-properties.html" class="internal"><span class="codenumber">5.1.5</span> <span class="title">Properties of Matrix Multiplication and Matrix Powers</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-5-1.html" class="internal"><span class="codenumber">5.1.6</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-5-1.html" class="internal"><span class="codenumber">5.1.7</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-5-2.html" class="internal"><span class="codenumber">5.2</span> <span class="title">Inverses and Transposes</span></a></div>
+<ul id="ptx-toc-group-sec-5-2" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-5-2-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-inverse.html" class="internal"><span class="codenumber">5.2.1</span> <span class="title">The Inverse of a Matrix</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-inverse-properties.html" class="internal"><span class="codenumber">5.2.2</span> <span class="title">Properties of Inverses</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-transpose.html" class="internal"><span class="codenumber">5.2.3</span> <span class="title">The Transpose of a Matrix</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-5-2.html" class="internal"><span class="codenumber">5.2.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-5-2.html" class="internal"><span class="codenumber">5.2.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-5-3.html" class="internal"><span class="codenumber">5.3</span> <span class="title">Invertible Matrices</span></a></div>
+<ul id="ptx-toc-group-sec-5-3" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-5-3-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-row-space.html" class="internal"><span class="codenumber">5.3.1</span> <span class="title">The Row Space and the Rank of the Transpose</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-invertible-singular.html" class="internal"><span class="codenumber">5.3.2</span> <span class="title">Invertible and Singular Matrices</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-inverse-2x2.html" class="internal"><span class="codenumber">5.3.3</span> <span class="title">The Inverse of a 2x2 Matrix</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-solving-inverse.html" class="internal"><span class="codenumber">5.3.4</span> <span class="title">Solving Systems with the Inverse</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-imt.html" class="internal"><span class="codenumber">5.3.5</span> <span class="title">The Invertible Matrix Theorem</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-5-3.html" class="internal"><span class="codenumber">5.3.6</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-5-3.html" class="internal"><span class="codenumber">5.3.7</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-5-4.html" class="internal"><span class="codenumber">5.4</span> <span class="title">Elementary Matrices and Computing Inverses</span></a></div>
+<ul id="ptx-toc-group-sec-5-4" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-5-4-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-elementary-matrices.html" class="internal"><span class="codenumber">5.4.1</span> <span class="title">Elementary Matrices</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-computing-inverse.html" class="internal"><span class="codenumber">5.4.2</span> <span class="title">Computing the Inverse of a Matrix</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-5-4.html" class="internal"><span class="codenumber">5.4.3</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-5-4.html" class="internal"><span class="codenumber">5.4.4</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-determinants.html" class="internal"><span class="codenumber">6</span> <span class="title">Determinants</span></a></div>
+<ul id="ptx-toc-group-ch-determinants" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="ch-determinants-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-6-1.html" class="internal"><span class="codenumber">6.1</span> <span class="title">The Idea of Determinants and the 2x2 Formula</span></a></div>
+<ul id="ptx-toc-group-sec-6-1" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-6-1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-determinant-idea.html" class="internal"><span class="codenumber">6.1.1</span> <span class="title">The Idea of Determinants</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-determinant-higher.html" class="internal"><span class="codenumber">6.1.2</span> <span class="title">The Idea of Determinants in Higher Dimensions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-determinant-2x2.html" class="internal"><span class="codenumber">6.1.3</span> <span class="title">The Determinant Formula for 2x2 Matrices</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-determinant-zero.html" class="internal"><span class="codenumber">6.1.4</span> <span class="title">When the Determinant is 0</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-6-1.html" class="internal"><span class="codenumber">6.1.5</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-6-1.html" class="internal"><span class="codenumber">6.1.6</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-6-2.html" class="internal"><span class="codenumber">6.2</span> <span class="title">Elementary Matrices, Products, and Row Operations</span></a></div>
+<ul id="ptx-toc-group-sec-6-2" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-6-2-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-determinant-elementary.html" class="internal"><span class="codenumber">6.2.1</span> <span class="title">The Determinant of Elementary Matrices</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-determinant-products.html" class="internal"><span class="codenumber">6.2.2</span> <span class="title">The Determinant of Products</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-determinant-row-ops.html" class="internal"><span class="codenumber">6.2.3</span> <span class="title">Effect of Row Operations on the Determinant</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-6-2.html" class="internal"><span class="codenumber">6.2.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-6-2.html" class="internal"><span class="codenumber">6.2.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-6-3.html" class="internal"><span class="codenumber">6.3</span> <span class="title">Computing Determinants and Other Properties</span></a></div>
+<ul id="ptx-toc-group-sec-6-3" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-6-3-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-determinant-row-reduction.html" class="internal"><span class="codenumber">6.3.1</span> <span class="title">Computing the Determinant Using Row Reduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-cofactor.html" class="internal"><span class="codenumber">6.3.2</span> <span class="title">Computing the Determinant Using Cofactor Expansion</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-determinant-properties.html" class="internal"><span class="codenumber">6.3.3</span> <span class="title">Other Properties of Determinants</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-6-3.html" class="internal"><span class="codenumber">6.3.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-6-3.html" class="internal"><span class="codenumber">6.3.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-eigenvalues.html" class="internal"><span class="codenumber">7</span> <span class="title">Eigenvalues and Orthogonality</span></a></div>
+<ul id="ptx-toc-group-ch-eigenvalues" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="ch-eigenvalues-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-7-1.html" class="internal"><span class="codenumber">7.1</span> <span class="title">Eigenvalues and Eigenvectors</span></a></div>
+<ul id="ptx-toc-group-sec-7-1" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-7-1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-eigenvectors.html" class="internal"><span class="codenumber">7.1.1</span> <span class="title">The Meaning of Eigenvectors and Eigenvalues</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-characteristic-equation.html" class="internal"><span class="codenumber">7.1.2</span> <span class="title">Computing the Eigenvalues of a Matrix</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-multiplicity.html" class="internal"><span class="codenumber">7.1.3</span> <span class="title">Multiplicities of Eigenvalues</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-finding-eigenvectors.html" class="internal"><span class="codenumber">7.1.4</span> <span class="title">Finding Eigenvectors</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-7-1.html" class="internal"><span class="codenumber">7.1.5</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-7-1.html" class="internal"><span class="codenumber">7.1.6</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-7-2.html" class="internal"><span class="codenumber">7.2</span> <span class="title">Length, Projections, and Orthogonality</span></a></div>
+<ul id="ptx-toc-group-sec-7-2" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-7-2-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-length.html" class="internal"><span class="codenumber">7.2.1</span> <span class="title">The Dot Product and Length of Vectors</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-unit-vectors.html" class="internal"><span class="codenumber">7.2.2</span> <span class="title">Unit Vectors and the Distance Between Vectors</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-projections.html" class="internal"><span class="codenumber">7.2.3</span> <span class="title">Projections onto Vectors</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-orthogonality.html" class="internal"><span class="codenumber">7.2.4</span> <span class="title">Orthogonality and Orthonormal Sets</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-7-2.html" class="internal"><span class="codenumber">7.2.5</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-7-2.html" class="internal"><span class="codenumber">7.2.6</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-eigenbases.html" class="internal"><span class="codenumber">8</span> <span class="title">Eigenbases and Populations</span></a></div>
+<ul id="ptx-toc-group-ch-eigenbases" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="ch-eigenbases-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-8-1.html" class="internal"><span class="codenumber">8.1</span> <span class="title">Orthonormal Bases</span></a></div>
+<ul id="ptx-toc-group-sec-8-1" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-8-1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-orthonormal-basis.html" class="internal"><span class="codenumber">8.1.1</span> <span class="title">Orthonormal Basis</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-orthonormal-example.html" class="internal"><span class="codenumber">8.1.2</span> <span class="title">Writing a Vector in Terms of an Orthonormal Basis</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-8-1.html" class="internal"><span class="codenumber">8.1.3</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-8-1.html" class="internal"><span class="codenumber">8.1.4</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-8-2.html" class="internal"><span class="codenumber">8.2</span> <span class="title">Eigenspaces and Eigenbases</span></a></div>
+<ul id="ptx-toc-group-sec-8-2" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-8-2-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-eigenspaces.html" class="internal"><span class="codenumber">8.2.1</span> <span class="title">Eigenspaces</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-eigenbasis.html" class="internal"><span class="codenumber">8.2.2</span> <span class="title">Eigenbasis</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-8-2.html" class="internal"><span class="codenumber">8.2.3</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-8-2.html" class="internal"><span class="codenumber">8.2.4</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-8-3.html" class="internal"><span class="codenumber">8.3</span> <span class="title">Eigenvectors and Populations</span></a></div>
+<ul id="ptx-toc-group-sec-8-3" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-8-3-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-eigen-iterates.html" class="internal"><span class="codenumber">8.3.1</span> <span class="title">Using an Eigenbasis in Iterates of a Linear Transformation</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-eigen-population-example.html" class="internal"><span class="codenumber">8.3.2</span> <span class="title">An Example with a Population Matrix</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-long-term.html" class="internal"><span class="codenumber">8.3.3</span> <span class="title">Long-Term Behavior of a Population Matrix</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-long-term-example.html" class="internal"><span class="codenumber">8.3.4</span> <span class="title">An Example of Finding Long-Term Behavior</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-8-3.html" class="internal"><span class="codenumber">8.3.5</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-8-3.html" class="internal"><span class="codenumber">8.3.6</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-least-squares.html" class="internal"><span class="codenumber">9</span> <span class="title">Least Squares and Diagonalization</span></a></div>
+<ul id="ptx-toc-group-ch-least-squares" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="ch-least-squares-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-9-1.html" class="internal"><span class="codenumber">9.1</span> <span class="title">Projecting onto a Subspace</span></a></div>
+<ul id="ptx-toc-group-sec-9-1" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-9-1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-subspace-projection.html" class="internal"><span class="codenumber">9.1.1</span> <span class="title">Projecting onto a Subspace</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-orthogonal-decomposition.html" class="internal"><span class="codenumber">9.1.2</span> <span class="title">Orthogonal Decomposition</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-9-1.html" class="internal"><span class="codenumber">9.1.3</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-9-1.html" class="internal"><span class="codenumber">9.1.4</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-9-2.html" class="internal"><span class="codenumber">9.2</span> <span class="title">Least Squares</span></a></div>
+<ul id="ptx-toc-group-sec-9-2" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-9-2-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-least-squares-intro.html" class="internal"><span class="codenumber">9.2.1</span> <span class="title">Introduction to Least-Squares Approximation</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-normal-equations.html" class="internal"><span class="codenumber">9.2.2</span> <span class="title">Normal Equations for Solving Least Squares</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-least-squares-example.html" class="internal"><span class="codenumber">9.2.3</span> <span class="title">A Least-Squares Example</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-9-2.html" class="internal"><span class="codenumber">9.2.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-9-2.html" class="internal"><span class="codenumber">9.2.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-9-3.html" class="internal"><span class="codenumber">9.3</span> <span class="title">Orthogonal Matrices and Diagonalization</span></a></div>
+<ul id="ptx-toc-group-sec-9-3" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-9-3-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-orthogonal-matrices.html" class="internal"><span class="codenumber">9.3.1</span> <span class="title">Orthogonal Matrices</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-diagonalization.html" class="internal"><span class="codenumber">9.3.2</span> <span class="title">Diagonalization of a Matrix</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-computing-diagonalization.html" class="internal"><span class="codenumber">9.3.3</span> <span class="title">Computing the Diagonalization of a Matrix</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-9-3.html" class="internal"><span class="codenumber">9.3.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-9-3.html" class="internal"><span class="codenumber">9.3.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-svd-vector-spaces.html" class="internal"><span class="codenumber">10</span> <span class="title">The SVD and Vector Spaces</span></a></div>
+<ul id="ptx-toc-group-ch-svd-vector-spaces" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="ch-svd-vector-spaces-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-10-1.html" class="internal"><span class="codenumber">10.1</span> <span class="title">The Singular Value Decomposition</span></a></div>
+<ul id="ptx-toc-group-sec-10-1" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-10-1-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-svd.html" class="internal"><span class="codenumber">10.1.1</span> <span class="title">The Singular Value Decomposition (SVD)</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-low-rank.html" class="internal"><span class="codenumber">10.1.2</span> <span class="title">Using the SVD to Find a Low-Rank Approximation of a Matrix</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-svd-picture.html" class="internal"><span class="codenumber">10.1.3</span> <span class="title">Optional: Compressing a Picture with the SVD</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-10-1.html" class="internal"><span class="codenumber">10.1.4</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-10-1.html" class="internal"><span class="codenumber">10.1.5</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-10-2.html" class="internal"><span class="codenumber">10.2</span> <span class="title">Vector Spaces and Subspaces</span></a></div>
+<ul id="ptx-toc-group-sec-10-2" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="sec-10-2-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-vector-spaces.html" class="internal"><span class="codenumber">10.2.1</span> <span class="title">Vector Spaces</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-vector-space-examples.html" class="internal"><span class="codenumber">10.2.2</span> <span class="title">Examples of Vector Spaces</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-subspace-definition.html" class="internal"><span class="codenumber">10.2.3</span> <span class="title">Definition of a Subspace</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-subspace-examples.html" class="internal"><span class="codenumber">10.2.4</span> <span class="title">Examples of Subspaces</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="subsec-subspaces-rn.html" class="internal"><span class="codenumber">10.2.5</span> <span class="title">Subspaces of Euclidean Spaces</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="practice-10-2.html" class="internal"><span class="codenumber">10.2.6</span> <span class="title">Practice Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="homework-10-2.html" class="internal"><span class="codenumber">10.2.7</span> <span class="title">Homework</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-backmatter">
+<div class="toc-title-box"><a href="backmatter.html" class="internal"><span class="title">Backmatter</span></a></div>
+<ul id="ptx-toc-group-backmatter" class="structural toc-item-list">
+<li class="toc-item toc-solutions"><div class="toc-title-box"><a href="homework-answers.html" class="internal"><span class="codenumber">A.</span> <span class="title">Answers to Homework</span></a></div></li>
+<li class="toc-item toc-colophon"><div class="toc-title-box"><a href="back-colophon.html" class="internal"><span class="title">Colophon</span></a></div></li>
+</ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content">
+<section class="subsection" id="subsec-supplemental">
+<h1 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.4.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Supplemental Notes: Putting Rank and Nullity Together</span>
+</h1>
+<div class="para" id="subsec-supplemental-2">
+<em class="alert">These notes are important for the homework!</em> There is no video for this page. The definitions in this section are short, but they connect to almost everything we’ve learned so far. Here, we go through the questions you’ll be asked, and how to think about each one.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-supplemental-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<section class="paragraphs" id="subsec-supplemental-3"><h2 class="heading"><span class="title">Two spaces with two different homes.</span></h2>
+<div class="para logical" id="subsec-supplemental-3-2">
+<div class="para">The column space and the null space of a matrix are very different! Suppose <span class="process-math">\(A\)</span> is <span class="process-math">\(m \times n\text{,}\)</span> and think about the equation <span class="process-math">\(A\vec{x} = \vec{b}\text{:}\)</span>
+</div>
+<ul class="disc" id="subsec-supplemental-3-2-4">
+<li id="subsec-supplemental-3-2-4-1">
+<div class="para" id="subsec-supplemental-3-2-4-1-1">
+<span class="process-math">\(\operatorname{Col}(A)\)</span> is made of <span class="process-math">\(\vec{b}\)</span>’s: all of the <span class="process-math">\(\vec{b}\)</span>’s that you can get from <span class="process-math">\(A\vec{x}\text{.}\)</span> It lives in <span class="process-math">\(\R^m\text{,}\)</span> where <span class="process-math">\(m\)</span> is the number of <em class="alert">rows</em>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-supplemental-3-2-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-supplemental-3-2-4-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec-supplemental-3-2-4-2">
+<div class="para" id="subsec-supplemental-3-2-4-2-1">
+<span class="process-math">\(\operatorname{Nul}(A)\)</span> is made of <span class="process-math">\(\vec{x}\)</span>’s: all of the <span class="process-math">\(\vec{x}\)</span>’s with <span class="process-math">\(A\vec{x} = \vec{0}\text{.}\)</span> It lives in <span class="process-math">\(\R^n\text{,}\)</span> where <span class="process-math">\(n\)</span> is the number of <em class="alert">columns</em>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-supplemental-3-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-supplemental-3-2-4-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="para">We also find them in very different ways, so let’s find both for the same matrix.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-supplemental-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Two spaces with two different homes"><a tabindex="-1" href="#subsec-supplemental-3" title="Copy heading and permalink for Paragraphs: Two spaces with two different homes" aria-label="Copy heading and permalink for Paragraphs: Two spaces with two different homes">🔗</a></div>
+</section>
+<article class="example example-like" id="ex-both-spaces"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.4.21</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding Both Spaces.</span>
+</h2>
+<div class="introduction" id="ex-both-spaces-2">
+<div class="para" id="ex-both-spaces-2-1">Let <span class="process-math">\(A =  \begin{bmatrix} 1 \amp 2 \amp 4 \\ 0 \amp 0 \amp 1 \\ -2 \amp -4 \amp 0 \end{bmatrix}\text{.}\)</span> Find a basis for <span class="process-math">\(\operatorname{Col}(A)\)</span> and a basis for <span class="process-math">\(\operatorname{Nul}(A)\text{,}\)</span> and describe each space.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-both-spaces-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="ex-both-spaces-3"><h3 class="heading"><span class="title">Step 1: Row reduce.</span></h3>
+<div class="para" id="ex-both-spaces-3-2-1">We need this for both of them. Get the matrix into reduced echelon form.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-both-spaces-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-both-spaces-3-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical" id="ex-both-spaces-3-3-1">
+<div class="displaymath process-math" id="ex-both-spaces-3-3-1-1">
+\begin{equation*}
+\begin{bmatrix} 1 \amp 2 \amp 4 \\ 0 \amp 0 \amp 1 \\ -2 \amp -4 \amp 0 \end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">Using <span class="process-math">\(\Ro{3} \to \Ro{3} + 2\Ro{1}\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="ex-both-spaces-3-3-1-3">
+\begin{equation*}
+\leadsto \begin{bmatrix} 1 \amp 2 \amp 4 \\ 0 \amp 0 \amp 1 \\ 0 \amp 0 \amp 8 \end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">Using <span class="process-math">\(\Ro{3} \to \Ro{3} - 8\Ro{2}\)</span> and <span class="process-math">\(\Ro{1} \to \Ro{1} - 4\Ro{2}\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="ex-both-spaces-3-3-1-6">
+\begin{equation*}
+\leadsto \begin{bmatrix} \boxed{1} \amp 2 \amp 0 \\ 0 \amp 0 \amp \boxed{1} \\ 0 \amp 0 \amp 0 \end{bmatrix}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-both-spaces-3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 3.4.21.a.1"><a tabindex="-1" href="#ex-both-spaces-3-3" title="Copy heading and permalink for Solution 3.4.21.a.1" aria-label="Copy heading and permalink for Solution 3.4.21.a.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 3.4.21.a: Step 1: Row reduce"><a tabindex="-1" href="#ex-both-spaces-3" title="Copy heading and permalink for Task 3.4.21.a: Step 1: Row reduce" aria-label="Copy heading and permalink for Task 3.4.21.a: Step 1: Row reduce">🔗</a></div>
+</article>
+<article class="task exercise-like" id="ex-both-spaces-4"><h3 class="heading"><span class="title">Step 2: The column space.</span></h3>
+<div class="para" id="ex-both-spaces-4-2-1">Find a basis for the column space, and describe it.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-both-spaces-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-both-spaces-4-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical" id="ex-both-spaces-4-3-1">
+<div class="para">The pivots are in columns 1 and 3, so we use columns 1 and 3 of the <em class="emphasis">original</em> matrix:</div>
+<div class="displaymath process-math" id="ex-both-spaces-4-3-1-2">
+\begin{equation*}
+\text{basis for } \operatorname{Col}(A) = \left\{ \begin{bmatrix} 1 \\ 0 \\ -2 \end{bmatrix}, \begin{bmatrix} 4 \\ 1 \\ 0 \end{bmatrix} \right\}
+\end{equation*}
+</div>
+<div class="para">The second column is redundant, because it is <span class="process-math">\(2\)</span> times the first. There are <span class="process-math">\(2\)</span> vectors in the basis, so the rank is <span class="process-math">\(2\text{,}\)</span> and <span class="process-math">\(\operatorname{Col}(A)\)</span> is a plane living in <span class="process-math">\(\R^3\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-both-spaces-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 3.4.21.b.1"><a tabindex="-1" href="#ex-both-spaces-4-3" title="Copy heading and permalink for Solution 3.4.21.b.1" aria-label="Copy heading and permalink for Solution 3.4.21.b.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 3.4.21.b: Step 2: The column space"><a tabindex="-1" href="#ex-both-spaces-4" title="Copy heading and permalink for Task 3.4.21.b: Step 2: The column space" aria-label="Copy heading and permalink for Task 3.4.21.b: Step 2: The column space">🔗</a></div>
+</article>
+<article class="task exercise-like" id="ex-both-spaces-5"><h3 class="heading"><span class="title">Step 3: The null space.</span></h3>
+<div class="para" id="ex-both-spaces-5-2-1">Find a basis for the null space, and describe it.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-both-spaces-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-both-spaces-5-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical" id="ex-both-spaces-5-3-1">
+<div class="para">There is no shortcut here! We can’t just pick out columns. We have to solve <span class="process-math">\(A\vec{x} = \vec{0}\)</span> and write it in parametric vector form. The basic variables are <span class="process-math">\(x_1\)</span> and <span class="process-math">\(x_3\text{,}\)</span> and <span class="process-math">\(x_2\)</span> is free:</div>
+<ul class="disc" id="ex-both-spaces-5-3-1-5">
+<li id="ex-both-spaces-5-3-1-5-1">
+<div class="para" id="ex-both-spaces-5-3-1-5-1-1">
+<span class="process-math">\(x_1 + 2x_2 = 0\text{,}\)</span> so <span class="process-math">\(x_1 = -2x_2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-both-spaces-5-3-1-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ex-both-spaces-5-3-1-5-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="ex-both-spaces-5-3-1-5-2">
+<div class="para" id="ex-both-spaces-5-3-1-5-2-1">
+<span class="process-math">\(\displaystyle x_3 = 0\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-both-spaces-5-3-1-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ex-both-spaces-5-3-1-5-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="displaymath process-math" id="ex-both-spaces-5-3-1-6">
+\begin{equation*}
+\vec{x} = \begin{bmatrix} -2x_2 \\ x_2 \\ 0 \end{bmatrix} = x_2\begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}
+\end{equation*}
+</div>
+<div class="displaymath process-math" id="ex-both-spaces-5-3-1-7">
+\begin{equation*}
+\text{basis for } \operatorname{Nul}(A) = \left\{ \begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix} \right\}
+\end{equation*}
+</div>
+<div class="para">There is <span class="process-math">\(1\)</span> vector in the basis, so the nullity is <span class="process-math">\(1\text{,}\)</span> and <span class="process-math">\(\operatorname{Nul}(A)\)</span> is a line living in <span class="process-math">\(\R^3\text{.}\)</span> As a check, the rank plus the nullity is <span class="process-math">\(2 + 1 = 3\text{,}\)</span> which is the number of columns!</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-both-spaces-5-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 3.4.21.c.1"><a tabindex="-1" href="#ex-both-spaces-5-3" title="Copy heading and permalink for Solution 3.4.21.c.1" aria-label="Copy heading and permalink for Solution 3.4.21.c.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 3.4.21.c: Step 3: The null space"><a tabindex="-1" href="#ex-both-spaces-5" title="Copy heading and permalink for Task 3.4.21.c: Step 3: The null space" aria-label="Copy heading and permalink for Task 3.4.21.c: Step 3: The null space">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Example 3.4.21: Finding Both Spaces"><a tabindex="-1" href="#ex-both-spaces" title="Copy heading and permalink for Example 3.4.21: Finding Both Spaces" aria-label="Copy heading and permalink for Example 3.4.21: Finding Both Spaces">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="check-where-null-lives"><h2 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.4.22</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Quick Check: Where Does It Live?</span>
+</h2>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="check-where-null-lives-2-1">Suppose <span class="process-math">\(A\)</span> is a <span class="process-math">\(4 \times 5\)</span> matrix. Where does the null space of <span class="process-math">\(A\)</span> live?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#check-where-null-lives-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-check-where-null-lives" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-check-where-null-lives_opt_a" data-correct="">
+<div class="para" id="check-where-null-lives-3-1-1-1"><span class="process-math">\(\R^5\)</span></div>
+</li>
+<li data-component="feedback" id="rs-check-where-null-lives_opt_a">
+<div class="para" id="check-where-null-lives-3-1-2-1">Yes! The null space is made of <span class="process-math">\(\vec{x}\)</span>’s, and <span class="process-math">\(\vec{x}\)</span> has one component for each of the <span class="process-math">\(5\)</span> columns.</div>
+</li>
+<li data-component="answer" id="rs-check-where-null-lives_opt_b">
+<div class="para" id="check-where-null-lives-3-2-1-1"><span class="process-math">\(\R^4\)</span></div>
+</li>
+<li data-component="feedback" id="rs-check-where-null-lives_opt_b">
+<div class="para" id="check-where-null-lives-3-2-2-1">Close! That’s where the <em class="emphasis">column space</em> lives. The null space is made of <span class="process-math">\(\vec{x}\)</span>’s, and <span class="process-math">\(\vec{x}\)</span> has one component for each <em class="emphasis">column</em>.</div>
+</li>
+<li data-component="answer" id="rs-check-where-null-lives_opt_c">
+<div class="para" id="check-where-null-lives-3-3-1-1">It depends on the nullity.</div>
+</li>
+<li data-component="feedback" id="rs-check-where-null-lives_opt_c">
+<div class="para" id="check-where-null-lives-3-3-2-1">Careful! The nullity tells you the <em class="emphasis">dimension</em> of the null space, but not where it lives. Where it lives only depends on the size of <span class="process-math">\(A\text{.}\)</span>
+</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Checkpoint 3.4.22: Quick Check: Where Does It Live?"><a tabindex="-1" href="#check-where-null-lives" title="Copy heading and permalink for Checkpoint 3.4.22: Quick Check: Where Does It Live?" aria-label="Copy heading and permalink for Checkpoint 3.4.22: Quick Check: Where Does It Live?">🔗</a></div>
+</article>
+<div class="para" id="subsec-supplemental-6">When you <em class="alert">describe a space</em>, say its dimension and where it lives. Zero-dimensional spaces are points, <span class="process-math">\(1\)</span>-dimensional spaces are lines, and <span class="process-math">\(2\)</span>-dimensional spaces are planes. After that, just say the number, like “a <span class="process-math">\(4\)</span>-dimensional space living in <span class="process-math">\(\R^6\text{.}\)</span>” If it fills up the entire space, say that: “all of <span class="process-math">\(\R^3\text{.}\)</span>”<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-supplemental-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<section class="paragraphs" id="subsec-supplemental-7"><h2 class="heading"><span class="title">Is <span class="process-math">\(A\vec{x} = \vec{b}\)</span> always consistent? Compare the rank to the rows.</span></h2>
+<div class="para logical" id="subsec-supplemental-7-2">
+<div class="para">We know that <span class="process-math">\(A\vec{x} = \vec{b}\)</span> is consistent when <span class="process-math">\(\vec{b}\)</span> is in <span class="process-math">\(\operatorname{Col}(A)\text{.}\)</span> So it is <em class="emphasis">always</em> consistent when <span class="process-math">\(\operatorname{Col}(A)\)</span> fills up the entire space it lives in. The dimension is the rank, and it lives in <span class="process-math">\(\R^m\text{,}\)</span> so we compare the rank to the number of rows:</div>
+<ul class="disc" id="subsec-supplemental-7-2-7">
+<li id="subsec-supplemental-7-2-7-1">
+<div class="para" id="subsec-supplemental-7-2-7-1-1">If the rank <em class="alert">equals</em> the number of rows, then <span class="process-math">\(\operatorname{Col}(A)\)</span> is all of <span class="process-math">\(\R^m\text{,}\)</span> and <span class="process-math">\(A\vec{x} = \vec{b}\)</span> is always consistent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-supplemental-7-2-7-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-supplemental-7-2-7-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec-supplemental-7-2-7-2">
+<div class="para" id="subsec-supplemental-7-2-7-2-1">If the rank is <em class="alert">less than</em> the number of rows, then <span class="process-math">\(\operatorname{Col}(A)\)</span> does not fill up the space. So some <span class="process-math">\(\vec{b}\)</span>’s work, and some don’t.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-supplemental-7-2-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-supplemental-7-2-7-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-supplemental-7-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Is A\vec{x} = \vec{b} always consistent? Compare the rank to the rows"><a tabindex="-1" href="#subsec-supplemental-7" title="Copy heading and permalink for Paragraphs: Is A\vec{x} = \vec{b} always consistent? Compare the rank to the rows" aria-label="Copy heading and permalink for Paragraphs: Is A\vec{x} = \vec{b} always consistent? Compare the rank to the rows">🔗</a></div>
+</section>
+<article class="example example-like" id="ex-always-consistent"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.4.23</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Using the Rank.</span>
+</h2>
+<div class="introduction" id="ex-always-consistent-2">
+<div class="para" id="ex-always-consistent-2-1">For each matrix, give a geometric description of <span class="process-math">\(\operatorname{Col}(A)\text{.}\)</span> Then determine if <span class="process-math">\(A\vec{x} = \vec{b}\)</span> is always consistent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-always-consistent-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="ex-always-consistent-3"><h3 class="heading"><span class="codenumber">(a)</span></h3>
+<div class="para" id="ex-always-consistent-3-1-1">
+<span class="process-math">\(A\)</span> is a <span class="process-math">\(4 \times 5\)</span> matrix, and the maximum number of linearly independent columns is <span class="process-math">\(4\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-always-consistent-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-always-consistent-3-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="ex-always-consistent-3-2-1">The number of linearly independent columns is the rank, so the rank is <span class="process-math">\(4\text{,}\)</span> and <span class="process-math">\(\operatorname{Col}(A)\)</span> is <span class="process-math">\(4\)</span>-dimensional. There are <span class="process-math">\(4\)</span> rows, so it lives in <span class="process-math">\(\R^4\text{.}\)</span> A <span class="process-math">\(4\)</span>-dimensional space living in <span class="process-math">\(\R^4\)</span> is all of <span class="process-math">\(\R^4\text{!}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-always-consistent-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ex-always-consistent-3-2-2">Every vector in <span class="process-math">\(\R^4\)</span> is in <span class="process-math">\(\operatorname{Col}(A)\text{,}\)</span> so <span class="process-math">\(A\vec{x} = \vec{b}\)</span> is <em class="alert">always consistent</em>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-always-consistent-3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 3.4.23.a.1"><a tabindex="-1" href="#ex-always-consistent-3-2" title="Copy heading and permalink for Solution 3.4.23.a.1" aria-label="Copy heading and permalink for Solution 3.4.23.a.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 3.4.23.a"><a tabindex="-1" href="#ex-always-consistent-3" title="Copy heading and permalink for Task 3.4.23.a" aria-label="Copy heading and permalink for Task 3.4.23.a">🔗</a></div>
+</article>
+<article class="task exercise-like" id="ex-always-consistent-4"><h3 class="heading"><span class="codenumber">(b)</span></h3>
+<div class="para" id="ex-always-consistent-4-1-1">
+<span class="process-math">\(A\)</span> is a <span class="process-math">\(4 \times 2\)</span> matrix, and all of the columns are linearly independent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-always-consistent-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-always-consistent-4-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="ex-always-consistent-4-2-1">There are <span class="process-math">\(2\)</span> columns, and they are linearly independent, so the rank is <span class="process-math">\(2\text{.}\)</span> There are <span class="process-math">\(4\)</span> rows, so <span class="process-math">\(\operatorname{Col}(A)\)</span> is a plane living in <span class="process-math">\(\R^4\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-always-consistent-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ex-always-consistent-4-2-2">A plane does not fill up <span class="process-math">\(\R^4\text{,}\)</span> so <span class="process-math">\(A\vec{x} = \vec{b}\)</span> is <em class="alert">not always consistent</em>. We can also see this because the rank (<span class="process-math">\(2\)</span>) is less than the number of rows (<span class="process-math">\(4\)</span>).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-always-consistent-4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 3.4.23.b.1"><a tabindex="-1" href="#ex-always-consistent-4-2" title="Copy heading and permalink for Solution 3.4.23.b.1" aria-label="Copy heading and permalink for Solution 3.4.23.b.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 3.4.23.b"><a tabindex="-1" href="#ex-always-consistent-4" title="Copy heading and permalink for Task 3.4.23.b" aria-label="Copy heading and permalink for Task 3.4.23.b">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Example 3.4.23: Using the Rank"><a tabindex="-1" href="#ex-always-consistent" title="Copy heading and permalink for Example 3.4.23: Using the Rank" aria-label="Copy heading and permalink for Example 3.4.23: Using the Rank">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="check-always-consistent"><h2 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.4.24</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Quick Check: Always Consistent?</span>
+</h2>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="check-always-consistent-2-1">Suppose <span class="process-math">\(A\)</span> is a <span class="process-math">\(3 \times 5\)</span> matrix with rank <span class="process-math">\(3\text{.}\)</span> Is <span class="process-math">\(A\vec{x} = \vec{b}\)</span> consistent for every <span class="process-math">\(\vec{b}\)</span> in <span class="process-math">\(\R^3\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#check-always-consistent-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-check-always-consistent" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-check-always-consistent_opt_a" data-correct="">
+<div class="para" id="check-always-consistent-3-1-1-1">Yes, because the rank equals the number of rows.</div>
+</li>
+<li data-component="feedback" id="rs-check-always-consistent_opt_a">
+<div class="para" id="check-always-consistent-3-1-2-1">Yes! <span class="process-math">\(\operatorname{Col}(A)\)</span> is a <span class="process-math">\(3\)</span>-dimensional space living in <span class="process-math">\(\R^3\text{,}\)</span> so it is all of <span class="process-math">\(\R^3\text{.}\)</span>
+</div>
+</li>
+<li data-component="answer" id="rs-check-always-consistent_opt_b">
+<div class="para" id="check-always-consistent-3-2-1-1">No, because the rank is less than the number of columns.</div>
+</li>
+<li data-component="feedback" id="rs-check-always-consistent_opt_b">
+<div class="para" id="check-always-consistent-3-2-2-1">Careful! For this question, compare the rank to the number of <em class="emphasis">rows</em>. Having fewer pivots than columns tells you that there are free variables, but it does not make a system inconsistent.</div>
+</li>
+<li data-component="answer" id="rs-check-always-consistent_opt_c">
+<div class="para" id="check-always-consistent-3-3-1-1">We can’t tell without seeing the matrix.</div>
+</li>
+<li data-component="feedback" id="rs-check-always-consistent_opt_c">
+<div class="para" id="check-always-consistent-3-3-2-1">We actually can! The rank and the size of the matrix are enough. Where does <span class="process-math">\(\operatorname{Col}(A)\)</span> live, and what is its dimension?</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Checkpoint 3.4.24: Quick Check: Always Consistent?"><a tabindex="-1" href="#check-always-consistent" title="Copy heading and permalink for Checkpoint 3.4.24: Quick Check: Always Consistent?" aria-label="Copy heading and permalink for Checkpoint 3.4.24: Quick Check: Always Consistent?">🔗</a></div>
+</article>
+<section class="paragraphs" id="subsec-supplemental-10"><h2 class="heading"><span class="title">Are the solutions unique? Compare the rank to the columns.</span></h2>
+<div class="para logical" id="subsec-supplemental-10-2">
+<div class="para">Free variables come from pivot-free columns. So this time, we compare the rank to the number of columns:</div>
+<ul class="disc" id="subsec-supplemental-10-2-1">
+<li id="subsec-supplemental-10-2-1-1">
+<div class="para" id="subsec-supplemental-10-2-1-1-1">If the rank <em class="alert">equals</em> the number of columns, then every column has a pivot. The nullity is <span class="process-math">\(0\text{,}\)</span> the columns are linearly independent, and <span class="process-math">\(\operatorname{Nul}(A)\)</span> is just a point, the zero vector. When <span class="process-math">\(A\vec{x} = \vec{b}\)</span> has a solution, it is unique.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-supplemental-10-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-supplemental-10-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="subsec-supplemental-10-2-1-2">
+<div class="para" id="subsec-supplemental-10-2-1-2-1">If the rank is <em class="alert">less than</em> the number of columns, then there is a free variable. The nullity is bigger than <span class="process-math">\(0\text{,}\)</span> and the columns are linearly dependent. When <span class="process-math">\(A\vec{x} = \vec{b}\)</span> has a solution, it has infinitely many.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-supplemental-10-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#subsec-supplemental-10-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-supplemental-10-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Are the solutions unique? Compare the rank to the columns"><a tabindex="-1" href="#subsec-supplemental-10" title="Copy heading and permalink for Paragraphs: Are the solutions unique? Compare the rank to the columns" aria-label="Copy heading and permalink for Paragraphs: Are the solutions unique? Compare the rank to the columns">🔗</a></div>
+</section>
+<article class="exercise exercise-like" id="check-independent-columns"><h2 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.4.25</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Quick Check: Can They Be Independent?</span>
+</h2>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="check-independent-columns-2-1">Suppose <span class="process-math">\(A\)</span> is a <span class="process-math">\(3 \times 5\)</span> matrix. Can the columns of <span class="process-math">\(A\)</span> be linearly independent?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#check-independent-columns-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-check-independent-columns" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-check-independent-columns_opt_a" data-correct="">
+<div class="para" id="check-independent-columns-3-1-1-1">No, never.</div>
+</li>
+<li data-component="feedback" id="rs-check-independent-columns_opt_a">
+<div class="para" id="check-independent-columns-3-1-2-1">Right! There are only <span class="process-math">\(3\)</span> rows, so there are at most <span class="process-math">\(3\)</span> pivots. That means at least <span class="process-math">\(2\)</span> of the <span class="process-math">\(5\)</span> columns are pivot-free, so the columns are always linearly dependent.</div>
+</li>
+<li data-component="answer" id="rs-check-independent-columns_opt_b">
+<div class="para" id="check-independent-columns-3-2-1-1">Yes, if the rank is <span class="process-math">\(3\text{.}\)</span>
+</div>
+</li>
+<li data-component="feedback" id="rs-check-independent-columns_opt_b">
+<div class="para" id="check-independent-columns-3-2-2-1">Not quite. Rank <span class="process-math">\(3\)</span> means that there are only <span class="process-math">\(3\)</span> linearly independent columns, but there are <span class="process-math">\(5\)</span> columns. For all of the columns to be linearly independent, the rank would have to be <span class="process-math">\(5\text{.}\)</span>
+</div>
+</li>
+<li data-component="answer" id="rs-check-independent-columns_opt_c">
+<div class="para" id="check-independent-columns-3-3-1-1">Yes, if the rank is <span class="process-math">\(5\text{.}\)</span>
+</div>
+</li>
+<li data-component="feedback" id="rs-check-independent-columns_opt_c">
+<div class="para" id="check-independent-columns-3-3-2-1">You’re comparing the rank to the right number, the number of columns! But can the rank of this matrix be <span class="process-math">\(5\text{?}\)</span> There are only <span class="process-math">\(3\)</span> rows, and each row has at most one pivot.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Checkpoint 3.4.25: Quick Check: Can They Be Independent?"><a tabindex="-1" href="#check-independent-columns" title="Copy heading and permalink for Checkpoint 3.4.25: Quick Check: Can They Be Independent?" aria-label="Copy heading and permalink for Checkpoint 3.4.25: Quick Check: Can They Be Independent?">🔗</a></div>
+</article>
+<section class="paragraphs" id="subsec-supplemental-12"><h2 class="heading"><span class="title">What can you figure out from the null space?</span></h2>
+<div class="para" id="subsec-supplemental-12-2">A lot! If you know the null space, you know the nullity. Then the rank-nullity theorem gives you the rank, and the rank tells you about the column space.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-supplemental-12-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: What can you figure out from the null space?"><a tabindex="-1" href="#subsec-supplemental-12" title="Copy heading and permalink for Paragraphs: What can you figure out from the null space?" aria-label="Copy heading and permalink for Paragraphs: What can you figure out from the null space?">🔗</a></div>
+</section>
+<article class="example example-like" id="ex-from-null-space"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.4.26</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Answering Questions from the Null Space.</span>
+</h2>
+<div class="introduction" id="ex-from-null-space-2">
+<div class="para logical" id="ex-from-null-space-2-1">
+<div class="para">Suppose <span class="process-math">\(A\)</span> is a <span class="process-math">\(4 \times 5\)</span> matrix such that the solution set to <span class="process-math">\(A\vec{x} = \vec{0}\)</span> consists of the vectors in the form</div>
+<div class="displaymath process-math" id="ex-from-null-space-2-1-4">
+\begin{equation*}
+\vec{x} = s\begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \\ 5 \end{bmatrix} + t\begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \\ 0 \end{bmatrix}
+\end{equation*}
+</div>
+<div class="para">for any real numbers <span class="process-math">\(s, t\text{.}\)</span> Notice that these vectors have <span class="process-math">\(5\)</span> components, since <span class="process-math">\(A\)</span> has <span class="process-math">\(5\)</span> columns.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-from-null-space-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<article class="task exercise-like" id="ex-from-null-space-3"><h3 class="heading"><span class="codenumber">(a)</span></h3>
+<div class="para" id="ex-from-null-space-3-1-1">Find a basis for the null space, and give a geometric description of it.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-from-null-space-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-from-null-space-3-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="ex-from-null-space-3-2-1">The solution set is already in parametric vector form! So a basis is <span class="process-math">\(\left\{ \begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \\ 5 \end{bmatrix}, \begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \\ 0 \end{bmatrix} \right\}\text{,}\)</span> and <span class="process-math">\(\operatorname{Nul}(A)\)</span> is a plane living in <span class="process-math">\(\R^5\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-from-null-space-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 3.4.26.a.1"><a tabindex="-1" href="#ex-from-null-space-3-2" title="Copy heading and permalink for Solution 3.4.26.a.1" aria-label="Copy heading and permalink for Solution 3.4.26.a.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 3.4.26.a"><a tabindex="-1" href="#ex-from-null-space-3" title="Copy heading and permalink for Task 3.4.26.a" aria-label="Copy heading and permalink for Task 3.4.26.a">🔗</a></div>
+</article>
+<article class="task exercise-like" id="ex-from-null-space-4"><h3 class="heading"><span class="codenumber">(b)</span></h3>
+<div class="para" id="ex-from-null-space-4-1-1">What is the nullity of <span class="process-math">\(A\text{?}\)</span> What is the rank of <span class="process-math">\(A\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-from-null-space-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-from-null-space-4-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="ex-from-null-space-4-2-1">The nullity is <span class="process-math">\(2\text{,}\)</span> because the null space is <span class="process-math">\(2\)</span>-dimensional. There are <span class="process-math">\(5\)</span> columns, so <span class="process-math">\(\operatorname{rank}(A) + 2 = 5\text{,}\)</span> and the rank is <span class="process-math">\(3\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-from-null-space-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 3.4.26.b.1"><a tabindex="-1" href="#ex-from-null-space-4-2" title="Copy heading and permalink for Solution 3.4.26.b.1" aria-label="Copy heading and permalink for Solution 3.4.26.b.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 3.4.26.b"><a tabindex="-1" href="#ex-from-null-space-4" title="Copy heading and permalink for Task 3.4.26.b" aria-label="Copy heading and permalink for Task 3.4.26.b">🔗</a></div>
+</article>
+<article class="task exercise-like" id="ex-from-null-space-5"><h3 class="heading"><span class="codenumber">(c)</span></h3>
+<div class="para" id="ex-from-null-space-5-1-1">Are the columns of <span class="process-math">\(A\)</span> linearly independent or linearly dependent?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-from-null-space-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-from-null-space-5-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="ex-from-null-space-5-2-1">
+<em class="alert">Linearly dependent.</em> There are <span class="process-math">\(5\)</span> columns, but the rank is only <span class="process-math">\(3\text{.}\)</span> The rank would need to be <span class="process-math">\(5\)</span> for the columns to be linearly independent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-from-null-space-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 3.4.26.c.1"><a tabindex="-1" href="#ex-from-null-space-5-2" title="Copy heading and permalink for Solution 3.4.26.c.1" aria-label="Copy heading and permalink for Solution 3.4.26.c.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 3.4.26.c"><a tabindex="-1" href="#ex-from-null-space-5" title="Copy heading and permalink for Task 3.4.26.c" aria-label="Copy heading and permalink for Task 3.4.26.c">🔗</a></div>
+</article>
+<article class="task exercise-like" id="ex-from-null-space-6"><h3 class="heading"><span class="codenumber">(d)</span></h3>
+<div class="para" id="ex-from-null-space-6-1-1">Give a geometric description of the column space of <span class="process-math">\(A\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-from-null-space-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-from-null-space-6-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="ex-from-null-space-6-2-1">The dimension is the rank, which is <span class="process-math">\(3\text{.}\)</span> There are <span class="process-math">\(4\)</span> rows, so it lives in <span class="process-math">\(\R^4\text{.}\)</span> So <span class="process-math">\(\operatorname{Col}(A)\)</span> is a <span class="process-math">\(3\)</span>-dimensional space living in <span class="process-math">\(\R^4\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-from-null-space-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 3.4.26.d.1"><a tabindex="-1" href="#ex-from-null-space-6-2" title="Copy heading and permalink for Solution 3.4.26.d.1" aria-label="Copy heading and permalink for Solution 3.4.26.d.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 3.4.26.d"><a tabindex="-1" href="#ex-from-null-space-6" title="Copy heading and permalink for Task 3.4.26.d" aria-label="Copy heading and permalink for Task 3.4.26.d">🔗</a></div>
+</article>
+<article class="task exercise-like" id="ex-from-null-space-7"><h3 class="heading"><span class="codenumber">(e)</span></h3>
+<div class="para" id="ex-from-null-space-7-1-1">Suppose <span class="process-math">\(\vec{b}\)</span> is any vector in <span class="process-math">\(\R^4\text{.}\)</span> Is <span class="process-math">\(A\vec{x} = \vec{b}\)</span> always consistent?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-from-null-space-7-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-from-null-space-7-2" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="ex-from-null-space-7-2-1">
+<em class="alert">No.</em> <span class="process-math">\(\operatorname{Col}(A)\)</span> does not fill up the space that it lives in, so some vectors <span class="process-math">\(\vec{b}\)</span> are not in it. We can also see this because the rank (<span class="process-math">\(3\)</span>) is less than the number of rows (<span class="process-math">\(4\)</span>).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-from-null-space-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 3.4.26.e.1"><a tabindex="-1" href="#ex-from-null-space-7-2" title="Copy heading and permalink for Solution 3.4.26.e.1" aria-label="Copy heading and permalink for Solution 3.4.26.e.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 3.4.26.e"><a tabindex="-1" href="#ex-from-null-space-7" title="Copy heading and permalink for Task 3.4.26.e" aria-label="Copy heading and permalink for Task 3.4.26.e">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Example 3.4.26: Answering Questions from the Null Space"><a tabindex="-1" href="#ex-from-null-space" title="Copy heading and permalink for Example 3.4.26: Answering Questions from the Null Space" aria-label="Copy heading and permalink for Example 3.4.26: Answering Questions from the Null Space">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="check-rank-from-null"><h2 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.4.27</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Quick Check: From the Null Space to the Rank.</span>
+</h2>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement">
+<div class="para" id="check-rank-from-null-2-1">Suppose <span class="process-math">\(A\)</span> is a <span class="process-math">\(6 \times 4\)</span> matrix, and <span class="process-math">\(\operatorname{Nul}(A)\)</span> is a line. What is the rank of <span class="process-math">\(A\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#check-rank-from-null-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<ul data-component="multiplechoice" class="exercise-interactives" id="rs-check-rank-from-null" data-multipleanswers="false" data-random="">
+<li data-component="answer" id="rs-check-rank-from-null_opt_a" data-correct="">
+<div class="para" id="check-rank-from-null-3-1-1-1"><span class="process-math">\(3\)</span></div>
+</li>
+<li data-component="feedback" id="rs-check-rank-from-null_opt_a">
+<div class="para" id="check-rank-from-null-3-1-2-1">Yes! A line is <span class="process-math">\(1\)</span>-dimensional, so the nullity is <span class="process-math">\(1\text{.}\)</span> There are <span class="process-math">\(4\)</span> columns, so the rank is <span class="process-math">\(4 - 1 = 3\text{.}\)</span>
+</div>
+</li>
+<li data-component="answer" id="rs-check-rank-from-null_opt_b">
+<div class="para" id="check-rank-from-null-3-2-1-1"><span class="process-math">\(5\)</span></div>
+</li>
+<li data-component="feedback" id="rs-check-rank-from-null_opt_b">
+<div class="para" id="check-rank-from-null-3-2-2-1">It looks like you used the <span class="process-math">\(6\)</span> rows. In the rank-nullity theorem, the rank and nullity add up to the number of <em class="emphasis">columns</em>.</div>
+</li>
+<li data-component="answer" id="rs-check-rank-from-null_opt_c">
+<div class="para" id="check-rank-from-null-3-3-1-1"><span class="process-math">\(1\)</span></div>
+</li>
+<li data-component="feedback" id="rs-check-rank-from-null_opt_c">
+<div class="para" id="check-rank-from-null-3-3-2-1">That’s the nullity! A line is <span class="process-math">\(1\)</span>-dimensional, so the <em class="emphasis">nullity</em> is <span class="process-math">\(1\text{.}\)</span> Now use the rank-nullity theorem to find the rank.</div>
+</li>
+<li data-component="answer" id="rs-check-rank-from-null_opt_d">
+<div class="para" id="check-rank-from-null-3-4-1-1"><span class="process-math">\(4\)</span></div>
+</li>
+<li data-component="feedback" id="rs-check-rank-from-null_opt_d">
+<div class="para" id="check-rank-from-null-3-4-2-1">If the rank were <span class="process-math">\(4\text{,}\)</span> then every column would have a pivot, and the null space would just be a point. But here it is a line.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Checkpoint 3.4.27: Quick Check: From the Null Space to the Rank"><a tabindex="-1" href="#check-rank-from-null" title="Copy heading and permalink for Checkpoint 3.4.27: Quick Check: From the Null Space to the Rank" aria-label="Copy heading and permalink for Checkpoint 3.4.27: Quick Check: From the Null Space to the Rank">🔗</a></div>
+</article>
+<figure class="table table-like" id="table-rank-summary"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.4.28<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>What the rank tells you, for an <span class="process-math">\(m \times n\)</span> matrix <span class="process-math">\(A\)</span><div class="autopermalink" aria-hidden="true" data-description="Table 3.4.28: What the rank tells you, for an m \times n matrix A"><a tabindex="-1" href="#table-rank-summary" title="Copy heading and permalink for Table 3.4.28: What the rank tells you, for an m \times n matrix A" aria-label="Copy heading and permalink for Table 3.4.28: What the rank tells you, for an m \times n matrix A">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<tr class="header-horizontal">
+<th scope="col" class="l m b1 r0 l0 t1" style="max-width:156px;">
+<div class="para" id="table-rank-summary-2-4-1-1">Compare<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#table-rank-summary-2-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="l m b1 r0 l0 t1" style="max-width:222px;">
+<div class="para" id="table-rank-summary-2-4-2-1">If they are equal<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#table-rank-summary-2-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+<th scope="col" class="l m b1 r0 l0 t1" style="max-width:222px;">
+<div class="para" id="table-rank-summary-2-4-3-1">If the rank is smaller<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#table-rank-summary-2-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</th>
+</tr>
+<tr>
+<td class="l m b1 r0 l0 t0" style="max-width:156px;">
+<div class="para" id="table-rank-summary-2-5-1-1">Rank and <em class="alert">rows</em> (<span class="process-math">\(m\)</span>)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#table-rank-summary-2-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</td>
+<td class="l m b1 r0 l0 t0" style="max-width:222px;">
+<div class="para" id="table-rank-summary-2-5-2-1">
+<span class="process-math">\(\operatorname{Col}(A)\)</span> is all of <span class="process-math">\(\R^m\text{.}\)</span> <span class="process-math">\(A\vec{x} = \vec{b}\)</span> is always consistent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#table-rank-summary-2-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</td>
+<td class="l m b1 r0 l0 t0" style="max-width:222px;">
+<div class="para" id="table-rank-summary-2-5-3-1">
+<span class="process-math">\(\operatorname{Col}(A)\)</span> does not fill up <span class="process-math">\(\R^m\text{.}\)</span> <span class="process-math">\(A\vec{x} = \vec{b}\)</span> is not always consistent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#table-rank-summary-2-5-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="l m b1 r0 l0 t0" style="max-width:156px;">
+<div class="para" id="table-rank-summary-2-6-1-1">Rank and <em class="alert">columns</em> (<span class="process-math">\(n\)</span>)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#table-rank-summary-2-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</td>
+<td class="l m b1 r0 l0 t0" style="max-width:222px;">
+<div class="para" id="table-rank-summary-2-6-2-1">The nullity is <span class="process-math">\(0\text{,}\)</span> and the columns are linearly independent. Solutions are unique, when they exist.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#table-rank-summary-2-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</td>
+<td class="l m b1 r0 l0 t0" style="max-width:222px;">
+<div class="para" id="table-rank-summary-2-6-3-1">The nullity is <span class="process-math">\(n - \text{rank}\text{,}\)</span> and the columns are linearly dependent. If there is a solution, there are infinitely many.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#table-rank-summary-2-6-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</td>
+</tr>
+</table></div>
+</figure>
+<article class="assemblage assemblage-like" id="summary-subsec-supplemental"><h2 class="heading"><span class="title">Summary of Main Ideas.</span></h2>
+<div class="para logical" id="summary-subsec-supplemental-2">
+<ul class="disc" id="summary-subsec-supplemental-2-1">
+<li id="summary-subsec-supplemental-2-1-1">
+<div class="para" id="summary-subsec-supplemental-2-1-1-1">
+<span class="process-math">\(\operatorname{Col}(A)\)</span> lives in <span class="process-math">\(\R^m\)</span> (rows), and its dimension is the rank. <span class="process-math">\(\operatorname{Nul}(A)\)</span> lives in <span class="process-math">\(\R^n\)</span> (columns), and its dimension is the nullity.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#summary-subsec-supplemental-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#summary-subsec-supplemental-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="summary-subsec-supplemental-2-1-2">
+<div class="para" id="summary-subsec-supplemental-2-1-2-1">Always consistent? Compare the rank to the <em class="alert">rows</em>. Unique or independent? Compare the rank to the <em class="alert">columns</em>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#summary-subsec-supplemental-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#summary-subsec-supplemental-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="summary-subsec-supplemental-2-1-3">
+<div class="para" id="summary-subsec-supplemental-2-1-3-1">If you know the rank or the nullity, the rank-nullity theorem gives you the other one. From there, you can figure out almost everything else!<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#summary-subsec-supplemental-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#summary-subsec-supplemental-2-1-3" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#summary-subsec-supplemental-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Assemblage: Summary of Main Ideas"><a tabindex="-1" href="#summary-subsec-supplemental" title="Copy heading and permalink for Assemblage: Summary of Main Ideas" aria-label="Copy heading and permalink for Assemblage: Summary of Main Ideas">🔗</a></div>
+</article><div class="interactive-iframe-container"><iframe src="external/question-form.html?page=Supplemental+Notes:+Putting+Rank+and+Nullity+Together" id="question-form-subsec-supplemental" title="Form to ask a question about this page" style="width:600px; height:600px; display: block; "></iframe></div>
+<div class="interactive-iframe-container__opener"><a href="question-form-subsec-supplemental.html" title="Open in new tab" aria-label="Open in new tab" target="_blank"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe89e;</span></a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection 3.4.4: Supplemental Notes: Putting Rank and Nullity Together"><a tabindex="-1" href="#subsec-supplemental" title="Copy heading and permalink for Subsection 3.4.4: Supplemental Notes: Putting Rank and Nullity Together" aria-label="Copy heading and permalink for Subsection 3.4.4: Supplemental Notes: Putting Rank and Nullity Together">🔗</a></div>
+</section>
+</div>
+<div id="ptx-content-footer" class="ptx-content-footer">
+<a class="previous-button button" href="subsec-nullity.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="practice-3-4.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" alt="Runestone Academy logo" src="data:image/png;base64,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"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" alt="MathJax logo" src="data:image/png;base64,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"></a>
+</div>
+</body>
+</html>
